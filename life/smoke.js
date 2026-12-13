@@ -56,6 +56,9 @@ const FAST = [
   ["year-of-light.js", []],
   ["remind.js", []],
   ["aurora-hall.js", []],
+  ["house-light.js", []],
+  ["start-day.js", []],
+  ["i18n.js", []],
 ];
 
 const FULL = [
