@@ -165,6 +165,8 @@ ${nodes}
   .door{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px}
   .door a{padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(13,10,38,.7);font-size:13px;color:#e0cfb6;text-decoration:none}
   .foot{margin-top:32px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
@@ -176,7 +178,8 @@ ${nodes}
     <div class="band"></div>
   </header>
 
-  <main>
+  <a class="skip" href="#main">к содержанию →</a>
+<main id="main">
     <div class="map">
 ${svg}
     </div>

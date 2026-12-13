@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Хроника дома — 127 коммитов · ТИТУС и АВРОРА</title>
-<meta name="description" content="История строительства дома из git: 127 коммитов с 2026-09-20 по 2026-12-13.">
+<title>Хроника дома — 128 коммитов · ТИТУС и АВРОРА</title>
+<meta name="description" content="История строительства дома из git: 128 коммитов с 2026-09-20 по 2026-12-13.">
 <style>
   :root{--night:#050310;--deep:#0d0a26;--ink:#e8d8c0;--dim:#a99ad9;--line:#3a3150;}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -34,6 +34,8 @@
   a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
   .foot{margin-top:32px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
@@ -44,36 +46,49 @@
     <p class="sub">что и когда было сделано на самом деле</p>
     <div class="band"></div>
     <div class="tot">
-      <div class="total"><div class="n">127</div><div class="l">коммитов</div></div>
+      <div class="total"><div class="n">128</div><div class="l">коммитов</div></div>
       <div class="total"><div class="n">7</div><div class="l">дней</div></div>
       <div class="total"><div class="n" style="font-size:14px">2026-09-20</div><div class="l">начало</div></div>
     </div>
   </header>
 
-  <main>
+  <a class="skip" href="#main">к содержанию →</a>
+<main id="main">
       <section class="day dirty">
-        <h2>вне git <span class="n">13</span></h2>
+        <h2>вне git <span class="n">26</span></h2>
         <ul>
-          <li><code>life/day-en.js</code></li>
-          <li><code>life/day-report.js</code></li>
-          <li><code>life/memory-index.json</code></li>
-          <li><code>life/memory-pub.html</code></li>
+          <li><code>life/changelog.js</code></li>
+          <li><code>life/deploy-page.js</code></li>
+          <li><code>life/glossary.js</code></li>
+          <li><code>life/house-map.js</code></li>
+          <li><code>life/house-status.js</code></li>
+          <li><code>life/inventory.js</code></li>
+          <li><code>life/pair-index.js</code></li>
+          <li><code>life/print-room.js</code></li>
+          <li><code>life/site-search.js</code></li>
+          <li><code>life/smoke-page.js</code></li>
           <li><code>output/day-2026-12-13.html</code></li>
           <li><code>output/day-en.html</code></li>
           <li><code>output/day.html</code></li>
+          <li><code>output/deploy.html</code></li>
+          <li><code>output/glossary-en.html</code></li>
+          <li><code>output/glossary.html</code></li>
+          <li><code>output/house-map.html</code></li>
           <li><code>output/inventory.html</code></li>
+          <li><code>output/pair-index.html</code></li>
           <li><code>output/pair-poster.pdf</code></li>
+          <li><code>output/print.html</code></li>
           <li><code>output/search-index.json</code></li>
           <li><code>output/search.html</code></li>
-          <li><code>output/status.html</code></li>
-          <li><code>&quot;output/\320\237\320\225\320\240\320\225\320\237\320\230\320\241\320\254.md&quot;</code></li>
+          <li><code>output/smoke.html</code></li>
         </ul>
         <p class="note">эти изменения ещё не зафиксированы в истории — дом живёт быстрее коммитов</p>
       </section>
 
       <section class="day">
-        <h2>2026-12-13 <span class="n">43</span></h2>
+        <h2>2026-12-13 <span class="n">44</span></h2>
         <ul>
+        <li><code>35db8b2</code> Сводки дня показывают покрытие прогона: 48 из 63, 76%</li>
         <li><code>102ab8e</code> Переход к содержанию на трёх главных страницах: сводка дня, английская сводка, витрина — для клавиатуры и чтения с экрана</li>
         <li><code>efdb5b3</code> Проверка сервера из терминала: life/live-check.js — 29 ключевых адресов, 29 из 29 отвечают; инструмент в витрине</li>
         <li><code>004b2bd</code> Живой фильтр в странице прогона: 62 механизма ищутся по имени и статусу</li>
@@ -242,7 +257,7 @@
     </nav>
   </main>
 
-  <div class="foot">MEMINI ERGO SUM · ХРОНИКА life/changelog.js<br>127 коммитов · 2026-09-20 — 2026-12-13</div>
+  <div class="foot">MEMINI ERGO SUM · ХРОНИКА life/changelog.js<br>128 коммитов · 2026-09-20 — 2026-12-13</div>
 </div>
 </body>
 </html>

@@ -81,10 +81,13 @@ function main() {
   .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
   .foot{text-align:center;margin-top:36px;color:#6a5570;font-size:12px;letter-spacing:3px;line-height:2}
   .foot a{color:#b8a48c;text-decoration:none}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip" href="#main">к содержанию →</a>
+<main id="main" class="wrap">
   <header>
     <div class="eyebrow">прогон механизмов</div>
     <h1>ЧТО ДЕЙСТВИТЕЛЬНО ЗАПУЩЕНО</h1>

@@ -131,6 +131,8 @@ function main() {
   a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
   .foot{margin-top:34px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
@@ -142,7 +144,8 @@ function main() {
     <div class="band"></div>
   </header>
 
-  <main>
+  <a class="skip" href="#main">к содержанию →</a>
+<main id="main">
     <label for="q" class="sr-only" style="position:absolute;left:-9999px">Что искать в доме</label>
     <input id="q" type="search" placeholder="что искать в доме…" autocomplete="off" aria-describedby="meta">
     <div class="meta" id="meta" aria-live="polite">начните вводить слово</div>

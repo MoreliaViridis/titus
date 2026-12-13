@@ -76,10 +76,13 @@ function writePage(rows, bad) {
   .foot{text-align:center;margin-top:34px;color:#6a5570;font-size:12px;letter-spacing:3px;line-height:2}
   .foot a{color:#b8a48c;text-decoration:none}
   .foot a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip" href="#main">к содержанию →</a>
+<main id="main" class="wrap">
   <header>
     <div class="eyebrow">состояние дома</div>
     <h1>ВСЕ СТРАЖИ НА ОДНОЙ ДОСКЕ</h1>
