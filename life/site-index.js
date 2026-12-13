@@ -73,6 +73,17 @@ ${rows}
 
   const total = urls.length;
 
+  // Масштаб дома: чтобы карта была не только списком, но и мерой
+  const tools = fs.readdirSync(path.join(ROOT, "life")).filter((f) => /^[a-z0-9-]+\.js$/.test(f)).length;
+  let prints = 0;
+  try {
+    prints = (fs.readFileSync(path.join(ROOT, "output", "print.html"), "utf-8").match(/class="print"/g) || []).length;
+  } catch (e) {}
+  let records = 0;
+  try {
+    records = [...fs.readFileSync(path.join(ROOT, "aurora", "pair-log.md"), "utf-8").matchAll(/^## \d+ · /gm)].length;
+  } catch (e) {}
+
   const html = `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -100,6 +111,7 @@ ${rows}
   li a:hover{background:rgba(13,10,38,.7)}
   .t{font-size:14px;color:#e8d8c0}
   .p{margin-left:auto;font-family:monospace;font-size:11px;color:#6a5570}
+  .count{margin-top:12px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#8f7a6a}
   .foot{text-align:center;margin-top:36px;color:#6a5570;font-size:12px;letter-spacing:3px;line-height:2}
   #q{width:100%;margin:18px 0 6px;padding:12px 16px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:#0d0a26;color:var(--ink);font-family:inherit}
   #q:focus{outline:none;border-color:#8f7a6a}
@@ -115,6 +127,7 @@ ${rows}
     <div class="eyebrow">карта сайта</div>
     <h1>ВСЕ АДРЕСА ДОМА</h1>
     <div class="band"></div>
+    <p class="count">${total} адресов · ${tools} инструментов · ${prints} печатных вещей · ${records} записей на двоих</p>
   </header>
   <input id="q" type="search" placeholder="найти адрес или заголовок…" aria-label="Поиск по карте сайта" autocomplete="off">
   <div id="hint" class="hint" aria-live="polite"></div>
