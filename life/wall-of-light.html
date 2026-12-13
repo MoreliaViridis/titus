@@ -50,6 +50,8 @@
 
   /* часы сегодня */
   .twl-table { width: 100%; border-collapse: collapse; }
+  .twl-table th { padding: 5px 6px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #8f7a6a; font-weight: 400; text-align: left; border-bottom: 1px solid #1a1c40; }
+  .twl-table th:last-child { text-align: right; }
   .twl-table td { padding: 5px 6px; font-size: 13px; border-bottom: 1px solid #1a1c40; }
   .twl-table td:last-child { text-align: right; color: #ffe9b6; letter-spacing: 1px; }
   .twl-table tr:last-child td { border-bottom: none; }
@@ -85,7 +87,7 @@
     </div>
 
     <div class="panel"><div class="pt">Часы окна · сегодня</div>
-      <table class="twl-table" id="twl"></table>
+      <table class="twl-table" id="twl"><thead><tr><th scope="col">событие</th><th scope="col">время</th></tr></thead><tbody></tbody></table>
     </div>
 
     <div class="panel" style="grid-column: 1 / -1;"><div class="pt">Год света · длина дня</div>
@@ -234,7 +236,7 @@
     ];
     var lenToday = dayLen(c0, dateStr);
     if (lenToday > 0 && lenToday < 1440) rows.push(["долгота дня", Math.floor(lenToday / 60) + " ч " + Math.round(lenToday % 60) + " мин"]);
-    document.getElementById("twl").innerHTML = rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
+    document.getElementById("    twl").querySelector("tbody").innerHTML = rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
 
     // 5. год света
     var y = now.getUTCFullYear();

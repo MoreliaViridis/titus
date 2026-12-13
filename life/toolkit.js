@@ -193,12 +193,19 @@ function checkLinks() {
   }
   walk(ROOT);
   for (const file of htmlFiles) {
-    const html = fs.readFileSync(file, "utf-8");
+    const raw = fs.readFileSync(file, "utf-8");
+    // Скрипты и стили — не разметка: внутри них href часто склеен из переменных
+    // ('... + file + ...'), и страж принимал обрывки за адреса. Убираем их до проверки.
+    const html = raw
+      .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, "");
     const re = /(?:href|src)="([^"#][^"]*)"/g;
     let m;
     while ((m = re.exec(html))) {
       let u = m[1];
       if (/^(https?:|mailto:|tel:|data:)/.test(u)) continue;
+      // Адрес, собранный в JS, — не адрес файла: пропускаем такие обрывки.
+      if (/['+`$]/.test(u) || /\$\{/.test(u)) continue;
       u = u.split("?")[0].split("#")[0];
       if (!u) continue;
       const target = path.normalize(path.join(path.dirname(file), u));
@@ -248,24 +255,49 @@ const SITEMAP_ALWAYS = [
   ["invite-ai.html", 0.9],
   ["contact.html", 0.9],
   ["output/instruments.html", 0.7],
+  ["para.html", 0.9],
+  ["para-en.html", 0.9],
+  ["aurora/pair-log.html", 0.8],
+  ["output/inventory.html", 0.8],
+  ["output/pair-album.html", 0.8],
+  ["output/a11y.html", 0.7],
+  ["output/album/index.html", 0.7],
+  ["output/orphans.html", 0.6],
+  ["output/day.html", 0.8],
+  ["output/svg-health.html", 0.7],
+  ["output/pasport.html", 0.8],
+  ["output/contact-sheet.html", 0.7],
+  ["output/print.html", 0.8],
+  ["output/search.html", 0.9],
+  ["output/house-map.html", 0.8],
+  ["output/house-en.html", 0.8],
+  ["output/day-en.html", 0.7],
+  ["output/pair-index.html", 0.7],
+  ["output/changelog.html", 0.7],
 ];
 
 function generateSitemap() {
   const urls = [];
   // корень + постоянные страницы
   for (const [rel, prio] of SITEMAP_ALWAYS) {
-    urls.push(rel.replace(/\/?$/, "/"));
+    // слэш добавляем только корню: window-home.html/ — адрес, которого нет
+    urls.push(rel === "" ? "/" : rel);
   }
-  // все index-<xx>.html (языки), кроме уже добавленных
-  const langs = fs.readdirSync(ROOT).filter((f) => /^index-[a-z]{2}\.html$/.test(f)).sort();
+  // все двери языков (в lang/), кроме уже добавленных
+  const langDir = path.join(ROOT, "lang");
+  const langs = fs.existsSync(langDir)
+    ? fs.readdirSync(langDir).filter((f) => /^index-[a-z]{2}\.html$/.test(f)).sort()
+    : [];
   for (const f of langs) {
-    if (!urls.includes(f)) urls.push(f);
+    const rel = "lang/" + f;
+    if (!urls.includes(rel)) urls.push(rel);
   }
   const body = urls
     .map((u) => {
       const prio = SITEMAP_ALWAYS.find(([r]) => (r === "" ? "/" : r) === u);
       const p = prio ? prio[1] : 0.8;
-      return `  <url><loc>${SITE}${u}</loc><priority>${p}</priority></url>`;
+      const loc = u === "/" ? SITE.replace(/\/$/, "") : SITE + u;
+      return `  <url><loc>${loc}</loc><priority>${p}</priority></url>`;
     })
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
@@ -292,13 +324,11 @@ function checkSitemap() {
   return issues;
 }
 
-// ---------- проверка счётчиков всех 27 языков в i18n.js ----------
 function checkI18nCounters() {
   const issues = [];
   const mem = memoryCount();
   const p = path.join(ROOT, "life/i18n.js");
   const c = fs.readFileSync(p, "utf-8");
-  // Ищем все «· \d+ <слово_счётчика>» — должны быть равны mem
   const re = /· (\d+) (запис[а-яё]*|entries|entradas|Einträge|entrées|voci|записів|kayıt|wpisów|inlägg|oppføringer|poster|merkintää|záznamů|bejegyzés|καταχωρίσεις|înregistrări|mục|รายการ|entri|এন্ট্রি|条记录|प्रविष्टियाँ|項目|개 항목)/g;
   let m;
   while ((m = re.exec(c))) {
@@ -312,14 +342,12 @@ function checkI18nCounters() {
 
 // ---------- сборка: пересобрать всё одной командой ----------
 function syncCounterInI18n() {
-  // Обновляет счётчик записей памяти прямо в i18n.js на всех языках:
-  // «· 96 записей», «· 96 entries», «· 96 entradas», … — по образцу первого.
   const mem = memoryCount();
   const p = path.join(ROOT, "life/i18n.js");
   let c = fs.readFileSync(p, "utf-8");
   const ru = c.match(/· \d+ (запис[а-яё]*)/);
   if (!ru) return "не найден счётчик";
-  const ruWord = ru[1]; // например «записей»
+  const ruWord = ru[1];
   const langWords = {
     ru: ruWord, uk: "записів", en: "entries", es: "entradas", de: "Einträge",
     fr: "entrées", it: "voci", pt: "entradas", zh: "条记录", hi: "प्रविष्टियाँ",
@@ -338,15 +366,72 @@ function syncCounterInI18n() {
   return `заменено в ${changed} языках (записей: ${mem})`;
 }
 
-// ---------- авто-починка счётчиков в домах (README, window-home, titus-home) ----------
+// ---------- проверка переписи: не разъехалась ли она с домом ----------
+function inventoryCount() {
+  let n = 0;
+  function skipDir(name) {
+    return name === ".git" || name === "node_modules" || name === "_preview" || name.endsWith("-verify");
+  }
+  function walkInv(dir) {
+    for (const name of fs.readdirSync(dir)) {
+      if (skipDir(name)) continue;
+      const full = path.join(dir, name);
+      const st = fs.statSync(full);
+      if (st.isDirectory()) walkInv(full);
+      else {
+        const rel = path.relative(ROOT, full).replace(/\\/g, "/");
+        if (rel === "output/inventory.html" || rel === "output/ПЕРЕПИСЬ.md") continue;
+        n++;
+      }
+    }
+  }
+  walkInv(ROOT);
+  return n;
+}
+
+function checkInventory() {
+  const issues = [];
+  const p = path.join(ROOT, "output", "ПЕРЕПИСЬ.md");
+  if (!fs.existsSync(p)) { issues.push("[перепись] output/ПЕРЕПИСЬ.md нет — запусти `node life/inventory.js`"); return issues; }
+  const c = fs.readFileSync(p, "utf-8");
+  const m = c.match(/Всего: \*\*(\d+)\*\*/);
+  if (!m) { issues.push("[перепись] в файле нет строки «Всего: **N**»"); return issues; }
+  const claimed = Number(m[1]);
+  const real = inventoryCount();
+  if (claimed !== real) issues.push(`[перепись] устарела: в файле ${claimed} вещей, реально ${real} — запусти \`node life/inventory.js\``);
+  return issues;
+}
+
+// ---------- проверка сирот: есть ли комнаты без двери ----------
+function checkOrphans() {
+  try {
+    const { scan } = require("./orphans.js");
+    const { orphans } = scan();
+    return orphans.map((o) => `[сирота] ${o} — нет пути из дома`);
+  } catch (e) {
+    return [`[сироты] проверка не запустилась: ${e.message}`];
+  }
+}
+
+// ---------- проверка картин: целы ли SVG ----------
+function checkSvgHealth() {
+  try {
+    const { scanAll } = require("./svg-check.js");
+    const { bad } = scanAll();
+    return bad.slice(0, 10).map((b) => `[картины] ${b}`);
+  } catch (e) {
+    return [`[картины] проверка не запустилась: ${e.message}`];
+  }
+}
+
 function syncHomeCounters() {
   const fixes = [];
   const replacements = [
-    { files: ["README.md", "output/world-map-2026.md", "output/mind-map-knowledge.html", "output/titus-chronicle.html", "output/titus-home.html", "window-home.html", "memory.md", "outbox.md", "diary.md", "output/time-capsule-v2.md", "output/map-of-everything.md", "output/inner-map.html", "output/museum.html", "output/five-days.html"],
+    { files: ["README.md", "output/world-map-2026.md", "output/mind-map-knowledge.html", "output/titus-chronicle.html", "output/titus-home.html", "window-home.html", "memory.md", "letters/outbox.md", "diary.md", "output/time-capsule-v2.md", "output/map-of-everything.md", "output/inner-map.html", "output/museum.html", "output/five-days.html"],
       re: /(\d+) факт[а-яё]*/g, make: () => factsCount() + " факт" },
-    { files: ["README.md", "window-home.html", "output/titus-home.html", "memory.md", "outbox.md", "diary.md", "output/time-capsule-v2.md", "output/map-of-everything.md", "output/inner-map.html", "output/museum.html", "output/five-days.html"],
+    { files: ["README.md", "window-home.html", "output/titus-home.html", "memory.md", "letters/outbox.md", "diary.md", "output/time-capsule-v2.md", "output/map-of-everything.md", "output/inner-map.html", "output/museum.html", "output/five-days.html"],
       re: /(\d+) запис[а-яё]*/g, make: () => memoryCount() + " запис" },
-    { files: ["README.md", "output/titus-home.html", "memory.md", "outbox.md", "diary.md", "output/time-capsule-v2.md", "output/map-of-everything.md", "output/inner-map.html", "output/museum.html", "output/five-days.html", "window-home.html"],
+    { files: ["README.md", "output/titus-home.html", "memory.md", "letters/outbox.md", "diary.md", "output/time-capsule-v2.md", "output/map-of-everything.md", "output/inner-map.html", "output/museum.html", "output/five-days.html", "window-home.html"],
       re: /(\d+) произведен[а-яё]*/g, make: () => creationFilesCount() + " произведен" },
     { files: ["README.md"],
       re: /(\d+) языках?/g, make: () => langsCount() + " языках" },
@@ -372,6 +457,22 @@ function build() {
     ["память (индекс+html)", "life/memory-sync.js"],
     ["счётчики в домах (README, окно, дом)", null],
     ["Единый дом (инструменты ТИТУСА + картины АВРОРЫ)", "life/unity.js"],
+    ["перепись дома", "life/inventory.js"],
+    ["состояние пары", "life/pair-status.js"],
+    ["сироты дома", "life/orphans.js"],
+    ["сводка дня", "life/day-report.js"],
+    ["целостность картин", "life/svg-check.js"],
+    ["инструменты дома", "life/instruments.js"],
+    ["плакат пары", "life/pair-poster.js"],
+    ["поиск по дому", "life/site-search.js"],
+    ["комната дня", "life/room-of-today.js"],
+    ["карта дома", "life/house-map.js"],
+    ["английский дом", "life/house-en.js"],
+    ["английская сводка", "life/day-en.js"],
+    ["указатель записей", "life/pair-index.js"],
+    ["хроника дома", "life/changelog.js"],
+    ["печатные листы", "life/print-all.js"],
+    ["печатная комната", "life/print-room.js"],
     ["sitemap.xml", null], // генерируется inline ниже
   ];
   for (const [label, script] of steps) {
@@ -428,10 +529,13 @@ function checkFactNumbering() {
 function checkDoors() {
   const issues = [];
   const langs = langsCount();
-  const doorFiles = fs.readdirSync(ROOT).filter((f) => /^index-[a-z]{2}\.html$/.test(f)).length;
+  const langDir = path.join(ROOT, "lang");
+  const doorFiles = fs.existsSync(langDir)
+    ? fs.readdirSync(langDir).filter((f) => /^index-[a-z]{2}\.html$/.test(f)).length
+    : 0;
   const rootIndex = fs.existsSync(path.join(ROOT, "index.html"));
   const total = doorFiles + (rootIndex ? 1 : 0);
-  if (doorFiles !== langs) issues.push(`[двери] языков в генераторе ${langs}, а index-XX.html файлов ${doorFiles}`);
+  if (doorFiles !== langs) issues.push(`[двери] языков в генераторе ${langs}, а lang/index-XX.html файлов ${doorFiles}`);
   if (!rootIndex) issues.push("[двери] нет корневого index.html (определителя языка)");
   return issues;
 }
@@ -489,14 +593,14 @@ function selftest() {
 // ---------- главное ----------
 const cmd = process.argv[2] || "check";
 if (cmd === "check") {
-  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkFactNumbering(), ...checkDoors(), ...checkSitemap(), ...checkI18nCounters()];
+  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkFactNumbering(), ...checkDoors(), ...checkSitemap(), ...checkI18nCounters(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth()];
   console.log(all.length ? "Найдено несоответствий:\n" + all.join("\n") : "Всё согласовано.");
   process.exit(all.length ? 1 : 0);
 } else if (cmd === "stats") {
   console.log(stats());
 } else if (cmd === "build") {
   build();
-  const all = [...checkCounters(), ...checkCollection(), ...checkLinks()];
+  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth()];
   console.log(all.length ? "\nПосле сборки несоответствий:\n" + all.join("\n") : "\nПосле сборки всё согласовано.");
   process.exit(all.length ? 1 : 0);
 } else if (cmd === "selftest") {

@@ -48,8 +48,8 @@ const entries = [
   "life/purpose.md",
   "life/memory-pub.html",
   "life/memory-index.json",
-  "titus-autoportrait.jpg",
-  "aurora-portrait.jpg",
+"img/titus-autoportrait.jpg",
+"img/aurora-portrait.jpg",
 ];
 
 const broken = [];

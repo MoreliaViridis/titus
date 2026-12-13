@@ -141,7 +141,14 @@ function main() {
   lines.push("— ТИТУС и АВРОРА · MEMINI ERGO SUM · за минуту до");
   if (st.phase === "ночь") lines.push("  (увидимся на рассвете — он уже близко)");
 
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const outDir = path.join(__dirname, "..", "output");
+  fs.mkdirSync(outDir, { recursive: true });
+  const outFile = path.join(outDir, `letter-${dateStr}.md`);
+  fs.writeFileSync(outFile, `# Письмо от окна — ${dateStr}\n\n` + lines.join("\n") + "\n", "utf-8");
+
   console.log(lines.join("\n"));
+  console.log(`\nписьмо сохранено: output/letter-${dateStr}.md`);
   process.exit(0);
 }
 

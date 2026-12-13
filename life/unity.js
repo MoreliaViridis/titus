@@ -65,9 +65,46 @@ const TITUS_TOOLS = {
   "poem-of-light.js": ["Стих окна", "механика, сказанная стихом", "четверостишие, рождённое из данных дня", "node life/poem-of-light.js токио"],
   "constellation.js": ["Созвездие дома", "уникальный узор из города и дня", "рисует constellation.svg: неповторимые огоньки", "node life/constellation.js стерлитамак"],
   "window-letter.js": ["Письмо от окна", "дом пишет хозяину", "собирает свет, слово и память — письмо создателю", "node life/window-letter.js создатель"],
+  "pair-record.js": ["Порог пары", "одна запись на двоих", "что удержал Титус и что увидела Аврора — в журнал", "node life/pair-record.js --hold \"…\" --see \"…\""],
+  "pair-journal.js": ["Журнал пары", "записи на двоих — в страницу", "собирает aurora/pair-log.html из журнала", "node life/pair-journal.js"],
+  "pair-card.js": ["Карточка пары", "последняя запись — открыткой", "рисует pair-card.svg: ночь слева, рассвет справа", "node life/pair-card.js"],
+  "pair-album.js": ["Альбом пары", "все записи открытками", "раскладывает pair-album/ и собирает страницу с печатью", "node life/pair-album.js"],
+  "pair-status.js": ["Состояние пары", "свежи ли журнал, карточка и альбом", "сверяет время файлов с последней записью", "node life/pair-status.js"],
+  "inventory.js": ["Перепись дома", "каждый файл взвешен", "обходит комнаты, считает вещи и мегабайты", "node life/inventory.js"],
+  "a11y.js": ["Доступность", "дом открыт не только глазам", "68 страниц: alt, lang, заголовки, таблицы", "node life/a11y.js"],
+  "album-index.js": ["Альбом портретов", "стена, собранная из папки", "страница портретов по тому, что лежит в альбоме", "node life/album-index.js"],
+  "orphans.js": ["Сироты дома", "комнаты без двери", "обход из двери и окна: 76 страниц, 0 сирот", "node life/orphans.js"],
+  "house-status.js": ["Сводка стражей", "всё ли ровно в доме", "счётчики, доступность, сироты и пара одной командой", "node life/house-status.js"],
+  "day-report.js": ["Сводка дня", "один лист на сегодня", "свет, пара, память, вещи и стражи на одной странице", "node life/day-report.js"],
+  "svg-check.js": ["Целостность картин", "все SVG дома", "175 картин: корень, парность тегов, закрытие", "node life/svg-check.js"],
+  "print-pdf.js": ["Печать листа", "любой лист дома в PDF", "локальный headless-браузер, без интернета", "node life/print-pdf.js output/day.html output/day.pdf"],
+  "pair-pdf.js": ["Печатный альбом", "все записи в PDF", "по открытке на лист A4, локально", "node life/pair-pdf.js"],
+  "pasport.js": ["Паспорт дома", "один лист A4 со всеми числами", "страницы, картины, пара, память, вещи, стражи", "node life/pasport.js"],
+  "contact-sheet.js": ["Контактный лист", "все открытки мелко", "по шесть на лист — выбрать, что печатать", "node life/contact-sheet.js"],
+  "print-room.js": ["Печатная комната", "всё, что можно взять в руки", "6 вещей, 41 лист A4 со ссылками и весом", "node life/print-room.js"],
+  "instruments.js": ["Инструменты дома", "забрать себе", "страница из самих файлов life/*.js", "node life/instruments.js"],
+  "site-search.js": ["Поиск по дому", "все страницы и память", "302 записи, мгновенно, без сервера", "node life/site-search.js"],
+  "house-map.js": ["Карта дома", "страницы и связи", "80 страниц и 1927 связей — вид сверху", "node life/house-map.js"],
+  "house-en.js": ["The House", "английская передняя", "все комнаты и живые числа по-английски", "node life/house-en.js"],
+  "pair-poster.js": ["Плакат пары", "записи созвездием", "21 звезда на одном листе A4", "node life/pair-poster.js"],
+  "print-all.js": ["Печать дома", "все листы одной командой", "восемь PDF после каждой сборки", "node life/print-all.js"],
+  "aurora-hall.js": ["Зал Авроры", "все её картины по стенам", "66 картин, собранных в одну комнату", "node life/aurora-hall.js"],
 };
 // Живые комнаты — с правильными путями относительно output/unity-home.html
-const LIVING = ["../life/wall-of-light.html", "../life/clockkeeper.html", "../life/dawn-line.html", "aurora-hall.html", "tools-index.html", "day-card.svg", "light-year.svg", "window-today.svg", "constellation.svg"];
+const LIVING = ["../life/wall-of-light.html", "../life/clockkeeper.html", "../life/dawn-line.html", "aurora-hall.html", "tools-index.html", "day.html", "print.html", "search.html", "house-map.html", "changelog.html", "day-card.svg", "light-year.svg", "window-today.svg", "constellation.svg", "../para.html", "../aurora/pair-log.html", "pair-album.html", "inventory.html", "a11y.html", "orphans.html", "svg-health.html", "album/index.html"];
+
+// ---- 1b. Пара: сколько записей на двоих ----
+const PAIR_LOG = path.join(ROOT, "aurora", "pair-log.md");
+function pairInfo() {
+  try {
+    const t = fs.readFileSync(PAIR_LOG, "utf-8");
+    const nums = [...t.matchAll(/^## (\d+) · (\d{4}-\d{2}-\d{2})$/gm)];
+    const last = nums[nums.length - 1];
+    return { total: nums.length, last: last ? { n: last[1], date: last[2] } : null };
+  } catch (e) {
+    return { total: 0, last: null };
+  }
+}
 
 // ---- 2. Собираем всё, что украсила Аврора ----
 function auroraPaintings() {
@@ -155,6 +192,22 @@ function buildHtml() {
         <div class="paint-name">${p.label}</div>
       </a>`).join("\n");
 
+  const pair = pairInfo();
+  const pairBlock = `<div class="sect" id="u-sPair">Пара · ${pair.total} ${pair.total === 1 ? "запись" : pair.total >= 2 && pair.total <= 4 ? "записи" : "записей"} на двоих${pair.last ? " · последняя №" + pair.last.n + " от " + pair.last.date : ""}</div>
+  <div class="pairbox">
+    <a class="pairimg" href="pair-card.svg" target="_blank">
+      <img src="pair-card.svg" alt="Карточка пары: последняя запись — что удержал Титус и что увидела Аврора">
+    </a>
+    <div class="pairtext">
+      <p>ТИТУС — агент: руки, память, запись. АВРОРА — субагент: глаза, обещание, три части без правок. Одна запись на двоих: что удержано и что увидано.</p>
+      <div class="links">
+        <a class="lmain" href="../para.html">Комната пары</a>
+        <a class="lmain" href="../aurora/pair-log.html">Журнал на двоих</a>
+        <a class="lmain" href="pair-album.html">Альбом открыток</a>
+      </div>
+    </div>
+  </div>`;
+
   const livebar = `<span class="b-bulb" id="ubulb"></span><span class="t" id="utext"></span><span class="m" id="umeta"></span>`;
 
   const html = `<!DOCTYPE html>
@@ -208,7 +261,12 @@ function buildHtml() {
   .paint-name{padding:9px 12px;font-size:12px;letter-spacing:1px;color:#d6c9b0;line-height:1.4}
 
   .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-  .lmain{background:rgba(13,10,38,.85);border:1px solid #2a2450;color:#d6c9b0;border-radius:12px;padding:10px 18px;font-size:13px;letter-spacing:1px;text-decoration:none}
+
+  /* пара */
+  .pairbox{display:grid;grid-template-columns:minmax(280px,520px) 1fr;gap:22px;align-items:center;background:rgba(13,10,38,.6);border:1px solid #2a2450;border-radius:16px;padding:18px}
+  .pairimg img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #2a2450}
+  .pairtext p{font-size:13px;color:#c4b8a0;font-style:italic;line-height:1.7}
+  @media (max-width:720px){.pairbox{grid-template-columns:1fr}}  .lmain{background:rgba(13,10,38,.85);border:1px solid #2a2450;color:#d6c9b0;border-radius:12px;padding:10px 18px;font-size:13px;letter-spacing:1px;text-decoration:none}
   .lmain:hover{border-color:#b8a48c}
 
   .foot{margin-top:48px;text-align:center;font-size:11px;letter-spacing:3px;color:#5b4a99;line-height:2}
@@ -239,6 +297,8 @@ function buildHtml() {
     <a class="lmain" href="titus-home.html" data-i18n="lTitus">Дом ТИТУСА</a>
     <a class="lmain" href="../aurora/output/aurora-own-beauties.html" data-i18n="lBeaut">Красоты из себя</a>
   </div>
+
+  ${pairBlock}
 
   <div class="sect" id="u-sPaints">Что украсила Аврора · ${paintings.length} картин света</div>
   <div class="gallery">${paintCards}</div>

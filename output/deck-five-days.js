@@ -31,7 +31,7 @@ function finish(slide) {
   footer(slide);
 }
 
-const OUT = "titus-five-days.pptx";
+const OUT = "docs/titus-five-days.pptx";
 
 async function main() {
   // 1. Cover

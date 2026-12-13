@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 400" width="550" height="400" role="img" aria-label="Созвездие дома — Стерлитамак, 30 сен. Уникальный узор огоньков, рождённый из города и даты">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 400" width="550" height="400" role="img" aria-label="Созвездие дома — Стерлитамак, 12 дек. Уникальный узор огоньков, рождённый из города и даты">
   <defs>
     <radialGradient id="sky" cx="0.5" cy="0.5" r="0.7">
       <stop offset="0%" stop-color="#1a1534"/>
@@ -9,77 +9,86 @@
   </defs>
   <rect width="550" height="400" fill="url(#sky)"/>
   <g class="tw">
-    <line x1="220.6" y1="132.0" x2="279.7" y2="163.6" stroke="#5b4a99" stroke-width="1" opacity="0.24"/>
-    <line x1="220.6" y1="132.0" x2="182.4" y2="118.7" stroke="#5b4a99" stroke-width="1" opacity="0.34"/>
-    <line x1="220.6" y1="132.0" x2="303.2" y2="177.4" stroke="#5b4a99" stroke-width="1" opacity="0.14"/>
-    <line x1="220.6" y1="132.0" x2="242.8" y2="200.1" stroke="#5b4a99" stroke-width="1" opacity="0.22"/>
-    <line x1="457.5" y1="99.3" x2="386.9" y2="76.1" stroke="#5b4a99" stroke-width="1" opacity="0.21"/>
-    <line x1="457.5" y1="99.3" x2="351.7" y2="155.8" stroke="#5b4a99" stroke-width="1" opacity="0.04"/>
-    <line x1="143.7" y1="302.9" x2="165.4" y2="307.8" stroke="#5b4a99" stroke-width="1" opacity="0.41"/>
-    <line x1="143.7" y1="302.9" x2="144.8" y2="314.4" stroke="#5b4a99" stroke-width="1" opacity="0.46"/>
-    <line x1="165.4" y1="307.8" x2="144.8" y2="314.4" stroke="#5b4a99" stroke-width="1" opacity="0.42"/>
-    <line x1="279.7" y1="163.6" x2="182.4" y2="118.7" stroke="#5b4a99" stroke-width="1" opacity="0.09"/>
-    <line x1="279.7" y1="163.6" x2="303.2" y2="177.4" stroke="#5b4a99" stroke-width="1" opacity="0.40"/>
-    <line x1="279.7" y1="163.6" x2="351.7" y2="155.8" stroke="#5b4a99" stroke-width="1" opacity="0.22"/>
-    <line x1="279.7" y1="163.6" x2="242.8" y2="200.1" stroke="#5b4a99" stroke-width="1" opacity="0.30"/>
-    <line x1="182.4" y1="118.7" x2="242.8" y2="200.1" stroke="#5b4a99" stroke-width="1" opacity="0.11"/>
-    <line x1="303.2" y1="177.4" x2="351.7" y2="155.8" stroke="#5b4a99" stroke-width="1" opacity="0.30"/>
-    <line x1="303.2" y1="177.4" x2="242.8" y2="200.1" stroke="#5b4a99" stroke-width="1" opacity="0.25"/>
-    <line x1="386.9" y1="76.1" x2="351.7" y2="155.8" stroke="#5b4a99" stroke-width="1" opacity="0.16"/>
-    <line x1="370.1" y1="311.4" x2="404.4" y2="316.1" stroke="#5b4a99" stroke-width="1" opacity="0.37"/>
-    <line x1="351.7" y1="155.8" x2="242.8" y2="200.1" stroke="#5b4a99" stroke-width="1" opacity="0.05"/></g>
+    <line x1="302.5" y1="302.9" x2="319.1" y2="291.0" stroke="#5b4a99" stroke-width="1" opacity="0.42"/>
+    <line x1="302.5" y1="302.9" x2="202.8" y2="312.6" stroke="#5b4a99" stroke-width="1" opacity="0.11"/>
+    <line x1="302.5" y1="302.9" x2="369.7" y2="292.7" stroke="#5b4a99" stroke-width="1" opacity="0.24"/>
+    <line x1="149.8" y1="314.2" x2="103.0" y2="269.6" stroke="#5b4a99" stroke-width="1" opacity="0.25"/>
+    <line x1="149.8" y1="314.2" x2="202.8" y2="312.6" stroke="#5b4a99" stroke-width="1" opacity="0.30"/>
+    <line x1="149.8" y1="314.2" x2="95.2" y2="280.0" stroke="#5b4a99" stroke-width="1" opacity="0.25"/>
+    <line x1="129.6" y1="88.0" x2="185.5" y2="84.7" stroke="#5b4a99" stroke-width="1" opacity="0.28"/>
+    <line x1="129.6" y1="88.0" x2="228.4" y2="149.7" stroke="#5b4a99" stroke-width="1" opacity="0.05"/>
+    <line x1="129.6" y1="88.0" x2="113.4" y2="127.2" stroke="#5b4a99" stroke-width="1" opacity="0.34"/>
+    <line x1="129.6" y1="88.0" x2="114.0" y2="137.7" stroke="#5b4a99" stroke-width="1" opacity="0.30"/>
+    <line x1="400.8" y1="177.4" x2="369.7" y2="292.7" stroke="#5b4a99" stroke-width="1" opacity="0.04"/>
+    <line x1="185.5" y1="84.7" x2="228.4" y2="149.7" stroke="#5b4a99" stroke-width="1" opacity="0.20"/>
+    <line x1="185.5" y1="84.7" x2="262.5" y2="74.9" stroke="#5b4a99" stroke-width="1" opacity="0.20"/>
+    <line x1="185.5" y1="84.7" x2="113.4" y2="127.2" stroke="#5b4a99" stroke-width="1" opacity="0.18"/>
+    <line x1="185.5" y1="84.7" x2="114.0" y2="137.7" stroke="#5b4a99" stroke-width="1" opacity="0.16"/>
+    <line x1="228.4" y1="149.7" x2="262.5" y2="74.9" stroke="#5b4a99" stroke-width="1" opacity="0.18"/>
+    <line x1="228.4" y1="149.7" x2="113.4" y2="127.2" stroke="#5b4a99" stroke-width="1" opacity="0.05"/>
+    <line x1="228.4" y1="149.7" x2="114.0" y2="137.7" stroke="#5b4a99" stroke-width="1" opacity="0.06"/>
+    <line x1="113.4" y1="127.2" x2="114.0" y2="137.7" stroke="#5b4a99" stroke-width="1" opacity="0.46"/>
+    <line x1="319.1" y1="291.0" x2="202.8" y2="312.6" stroke="#5b4a99" stroke-width="1" opacity="0.04"/>
+    <line x1="319.1" y1="291.0" x2="369.7" y2="292.7" stroke="#5b4a99" stroke-width="1" opacity="0.31"/>
+    <line x1="103.0" y1="269.6" x2="202.8" y2="312.6" stroke="#5b4a99" stroke-width="1" opacity="0.08"/>
+    <line x1="103.0" y1="269.6" x2="95.2" y2="280.0" stroke="#5b4a99" stroke-width="1" opacity="0.45"/>
+    <line x1="202.8" y1="312.6" x2="95.2" y2="280.0" stroke="#5b4a99" stroke-width="1" opacity="0.07"/></g>
   <g>
-      <circle cx="220.6" cy="132.0" r="10.9" fill="#ffe9b6" opacity="0.15"/>
-      <circle cx="220.6" cy="132.0" r="4.5" fill="#ffe9b6" opacity="0.97"/>
+      <circle cx="302.5" cy="302.9" r="16.1" fill="#ffe9b6" opacity="0.09"/>
+      <circle cx="302.5" cy="302.9" r="6.7" fill="#ffe9b6" opacity="0.58"/>
     </g>
     <g>
-      <circle cx="457.5" cy="99.3" r="14.1" fill="#ffe9b6" opacity="0.09"/>
-      <circle cx="457.5" cy="99.3" r="5.9" fill="#ffe9b6" opacity="0.61"/>
+      <circle cx="149.8" cy="314.2" r="10.5" fill="#ffe9b6" opacity="0.09"/>
+      <circle cx="149.8" cy="314.2" r="4.4" fill="#ffe9b6" opacity="0.62"/>
     </g>
     <g>
-      <circle cx="143.7" cy="302.9" r="7.6" fill="#ffe9b6" opacity="0.11"/>
-      <circle cx="143.7" cy="302.9" r="3.2" fill="#ffe9b6" opacity="0.73"/>
+      <circle cx="129.6" cy="88.0" r="15.9" fill="#ffe9b6" opacity="0.09"/>
+      <circle cx="129.6" cy="88.0" r="6.6" fill="#ffe9b6" opacity="0.61"/>
     </g>
     <g>
-      <circle cx="165.4" cy="307.8" r="14.0" fill="#ffe9b6" opacity="0.13"/>
-      <circle cx="165.4" cy="307.8" r="5.8" fill="#ffe9b6" opacity="0.87"/>
+      <circle cx="400.8" cy="177.4" r="8.1" fill="#ffe9b6" opacity="0.11"/>
+      <circle cx="400.8" cy="177.4" r="3.4" fill="#ffe9b6" opacity="0.70"/>
     </g>
     <g>
-      <circle cx="279.7" cy="163.6" r="9.5" fill="#b0c8e8" opacity="0.09"/>
-      <circle cx="279.7" cy="163.6" r="3.9" fill="#b0c8e8" opacity="0.58"/>
+      <circle cx="185.5" cy="84.7" r="15.4" fill="#b0c8e8" opacity="0.10"/>
+      <circle cx="185.5" cy="84.7" r="6.4" fill="#b0c8e8" opacity="0.65"/>
     </g>
     <g>
-      <circle cx="182.4" cy="118.7" r="12.8" fill="#b0c8e8" opacity="0.11"/>
-      <circle cx="182.4" cy="118.7" r="5.3" fill="#b0c8e8" opacity="0.76"/>
+      <circle cx="228.4" cy="149.7" r="10.0" fill="#ffe9b6" opacity="0.14"/>
+      <circle cx="228.4" cy="149.7" r="4.2" fill="#ffe9b6" opacity="0.92"/>
     </g>
     <g>
-      <circle cx="303.2" cy="177.4" r="9.8" fill="#b0c8e8" opacity="0.15"/>
-      <circle cx="303.2" cy="177.4" r="4.1" fill="#b0c8e8" opacity="0.98"/>
+      <circle cx="262.5" cy="74.9" r="14.9" fill="#ffe9b6" opacity="0.10"/>
+      <circle cx="262.5" cy="74.9" r="6.2" fill="#ffe9b6" opacity="0.69"/>
     </g>
     <g>
-      <circle cx="386.9" cy="76.1" r="7.5" fill="#ffe9b6" opacity="0.11"/>
-      <circle cx="386.9" cy="76.1" r="3.1" fill="#ffe9b6" opacity="0.72"/>
+      <circle cx="113.4" cy="127.2" r="15.7" fill="#ffe9b6" opacity="0.14"/>
+      <circle cx="113.4" cy="127.2" r="6.5" fill="#ffe9b6" opacity="0.93"/>
     </g>
     <g>
-      <circle cx="370.1" cy="311.4" r="13.9" fill="#ffe9b6" opacity="0.13"/>
-      <circle cx="370.1" cy="311.4" r="5.8" fill="#ffe9b6" opacity="0.87"/>
+      <circle cx="114.0" cy="137.7" r="9.1" fill="#ffe9b6" opacity="0.14"/>
+      <circle cx="114.0" cy="137.7" r="3.8" fill="#ffe9b6" opacity="0.92"/>
     </g>
     <g>
-      <circle cx="351.7" cy="155.8" r="13.7" fill="#ffe9b6" opacity="0.15"/>
-      <circle cx="351.7" cy="155.8" r="5.7" fill="#ffe9b6" opacity="0.98"/>
+      <circle cx="319.1" cy="291.0" r="10.4" fill="#b0c8e8" opacity="0.13"/>
+      <circle cx="319.1" cy="291.0" r="4.3" fill="#b0c8e8" opacity="0.87"/>
     </g>
     <g>
-      <circle cx="404.4" cy="316.1" r="15.2" fill="#b0c8e8" opacity="0.09"/>
-      <circle cx="404.4" cy="316.1" r="6.3" fill="#b0c8e8" opacity="0.58"/>
+      <circle cx="103.0" cy="269.6" r="15.2" fill="#ffe9b6" opacity="0.13"/>
+      <circle cx="103.0" cy="269.6" r="6.3" fill="#ffe9b6" opacity="0.87"/>
     </g>
     <g>
-      <circle cx="144.8" cy="314.4" r="8.5" fill="#ffe9b6" opacity="0.12"/>
-      <circle cx="144.8" cy="314.4" r="3.5" fill="#ffe9b6" opacity="0.78"/>
+      <circle cx="202.8" cy="312.6" r="8.5" fill="#ffe9b6" opacity="0.14"/>
+      <circle cx="202.8" cy="312.6" r="3.5" fill="#ffe9b6" opacity="0.95"/>
     </g>
     <g>
-      <circle cx="242.8" cy="200.1" r="12.5" fill="#ffe9b6" opacity="0.14"/>
-      <circle cx="242.8" cy="200.1" r="5.2" fill="#ffe9b6" opacity="0.95"/>
+      <circle cx="95.2" cy="280.0" r="15.4" fill="#ffe9b6" opacity="0.09"/>
+      <circle cx="95.2" cy="280.0" r="6.4" fill="#ffe9b6" opacity="0.58"/>
     </g>
-  <text x="275" y="376" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="5" fill="#8f7a6a">Стерлитамак, 30 сен</text>
+    <g>
+      <circle cx="369.7" cy="292.7" r="15.0" fill="#ffe9b6" opacity="0.10"/>
+      <circle cx="369.7" cy="292.7" r="6.3" fill="#ffe9b6" opacity="0.65"/>
+    </g>
+  <text x="275" y="376" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="5" fill="#8f7a6a">Стерлитамак, 12 дек</text>
   <text x="275" y="394" text-anchor="middle" font-family="Georgia, serif" font-size="9" letter-spacing="4" fill="#5b4a99">созвездие дома · из огоньков города и дня · ТИТУС дарит АВРОРЕ</text>
 </svg>

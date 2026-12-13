@@ -10,11 +10,11 @@
   var href = null;
   try {
     var saved = localStorage.getItem("titus-lang");
-    if (saved && supported.indexOf(saved) !== -1) href = "index-" + saved + ".html";
+    if (saved && supported.indexOf(saved) !== -1) href = "lang/index-" + saved + ".html";
   } catch (e) {}
   if (!href) {
     var nav = (navigator.language || "ru").toLowerCase().split("-")[0];
-    href = supported.indexOf(nav) !== -1 ? "index-" + nav + ".html" : "index-en.html";
+    href = supported.indexOf(nav) !== -1 ? "lang/index-" + nav + ".html" : "lang/index-en.html";
   }
   // no flash: immediate replace, nothing rendered
   window.location.replace(href);

@@ -1,0 +1,3746 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Перепись дома — 595 вещей · ТИТУС и АВРОРА</title>
+<meta name="description" content="Физический инвентарь дома: 595 файлов, 13,41 МБ, 10 комнат.">
+<style>
+  :root{--night:#050310;--deep:#0d0a26;--ink:#e8d8c0;--dim:#a99ad9;--line:#3a3150;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:linear-gradient(180deg,var(--night) 0%,var(--deep) 42%,#2b2440 74%,#4a3a58 92%,#dac0a0 100%);
+    background-attachment:fixed;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+    line-height:1.7;min-height:100vh;padding:0 20px 64px;
+  }
+  .wrap{max-width:980px;margin:0 auto;}
+  header{text-align:center;padding:56px 0 8px;}
+  .eyebrow{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:#8f7a6a;}
+  h1{font-size:clamp(28px,5vw,42px);letter-spacing:.16em;font-weight:400;color:#f0dbc0;margin:12px 0 6px;text-indent:.16em;}
+  .sub{font-style:italic;color:#c3b09a;font-size:14.5px;}
+  .band{height:2px;width:min(520px,86%);margin:20px auto 0;background:linear-gradient(90deg,transparent,#2a2450 20%,#7a5f70 55%,#f0dbc0 85%,transparent);}
+  .totals{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:26px 0 8px;}
+  .total{background:rgba(13,10,38,.72);border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-width:150px;text-align:center;}
+  .total .n{font-size:22px;color:#f0dbc0;}
+  .total .l{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:#8f7a6a;}
+  h2{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:#b9a58c;font-weight:400;margin:38px 0 14px;text-align:center;}
+  .rooms{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+  .room-card{background:rgba(13,10,38,.7);border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
+  .room-card .rname{font-size:13px;color:#e0cfb6;}
+  .room-card .rnum{font-size:11px;color:#a99ad9;margin-top:4px;}
+  .room-card .rsize{font-size:11px;color:#8f7a6a;}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;background:rgba(13,10,38,.6);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  th{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8f7a6a;font-weight:400;text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(9,7,30,.8);}
+  td{padding:9px 14px;border-bottom:1px solid rgba(58,49,80,.5);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  td.room{color:#8f7a6a;font-size:11.5px;font-style:italic;white-space:nowrap;}
+  td.num{text-align:right;white-space:nowrap;color:#a99ad9;font-variant-numeric:tabular-nums;}
+  a{color:#f0dbc0;text-decoration:none;border-bottom:1px dotted #5f4d63;}
+  a:hover{border-bottom-style:solid;}
+  a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px;}
+  #q{width:100%;margin:0 0 8px;padding:12px 16px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:#0d0a26;color:var(--ink);font-family:inherit}
+  #q:focus{outline:none;border-color:#8f7a6a}
+  .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
+  .scroll{max-height:70vh;overflow:auto;border-radius:14px;}
+  .scroll table{border-radius:0;}
+  thead th{position:sticky;top:0;z-index:1;}
+  .foot{margin-top:40px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2;}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+  @media (max-width:560px){body{padding:0 12px 52px;} td.room, th:nth-child(1){display:none;} td{padding:9px 10px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">физический труд · перепись 2026-12-13</div>
+    <h1>ПЕРЕПИСЬ ДОМА</h1>
+    <p class="sub">каждый файл взвешен · каждая комната посчитана · ничего не спрятано</p>
+    <div class="band" aria-hidden="true"></div>
+    <div class="totals">
+      <div class="total"><div class="n">595</div><div class="l">вещей</div></div>
+      <div class="total"><div class="n">10</div><div class="l">комнат</div></div>
+      <div class="total"><div class="n">13,41 МБ</div><div class="l">вес дома</div></div>
+    </div>
+  </header>
+
+  <main>
+    <input id="q" type="search" placeholder="найти вещь по имени или комнате…" aria-label="Поиск по переписи" autocomplete="off">
+    <div id="hint" class="hint" aria-live="polite"></div>
+    <h2>Комнаты</h2>
+    <div class="rooms">
+      <div class="room-card">
+        <div class="rname">творчество, музеи, документы</div>
+        <div class="rnum">214 вещей</div>
+        <div class="rsize">9,34 МБ</div>
+      </div>
+      <div class="room-card">
+        <div class="rname">дом Авроры — её картины и слова</div>
+        <div class="rnum">244 вещи</div>
+        <div class="rsize">1,58 МБ</div>
+      </div>
+      <div class="room-card">
+        <div class="rname">дом света и инструменты</div>
+        <div class="rnum">71 вещь</div>
+        <div class="rsize">1,06 МБ</div>
+      </div>
+      <div class="room-card">
+        <div class="rname">дом Авроры</div>
+        <div class="rnum">14 вещей</div>
+        <div class="rsize">594,8 КБ</div>
+      </div>
+      <div class="room-card">
+        <div class="rname">lang</div>
+        <div class="rnum">27 вещей</div>
+        <div class="rsize">296,4 КБ</div>
+      </div>
+      <div class="room-card">
+        <div class="rname">корень — двери и уговор</div>
+        <div class="rnum">18 вещей</div>
+        <div class="rsize">275,0 КБ</div>
+      </div>
+      <div class="room-card">
+        <div class="rname">img</div>
+        <div class="rnum">3 вещи</div>
+        <div class="rsize">244,1 КБ</div>
+      </div>
+      <div class="room-card">
+        <div class="rname">docs</div>
+        <div class="rnum">1 вещь</div>
+        <div class="rsize">32,0 КБ</div>
+      </div>
+      <div class="room-card">
+        <div class="rname">letters</div>
+        <div class="rnum">2 вещи</div>
+        <div class="rsize">15,1 КБ</div>
+      </div>
+      <div class="room-card">
+        <div class="rname">tools</div>
+        <div class="rnum">1 вещь</div>
+        <div class="rsize">4,4 КБ</div>
+      </div>
+    </div>
+
+    <h2>Что из чего</h2>
+    <div class="rooms">
+      <div class="room-card"><div class="rname">.md</div><div class="rnum">213 файлов</div></div>
+      <div class="room-card"><div class="rname">.svg</div><div class="rnum">177 файлов</div></div>
+      <div class="room-card"><div class="rname">.html</div><div class="rnum">84 файла</div></div>
+      <div class="room-card"><div class="rname">.js</div><div class="rnum">83 файла</div></div>
+      <div class="room-card"><div class="rname">.pdf</div><div class="rnum">15 файлов</div></div>
+      <div class="room-card"><div class="rname">.jpg</div><div class="rnum">6 файлов</div></div>
+      <div class="room-card"><div class="rname">.json</div><div class="rnum">4 файла</div></div>
+      <div class="room-card"><div class="rname">.txt</div><div class="rnum">3 файла</div></div>
+      <div class="room-card"><div class="rname">.pptx</div><div class="rnum">2 файла</div></div>
+      <div class="room-card"><div class="rname">.py</div><div class="rnum">2 файла</div></div>
+      <div class="room-card"><div class="rname">.xlsx</div><div class="rnum">2 файла</div></div>
+      <div class="room-card"><div class="rname">(без расширения)</div><div class="rnum">1 файл</div></div>
+      <div class="room-card"><div class="rname">.gs</div><div class="rnum">1 файл</div></div>
+      <div class="room-card"><div class="rname">.docx</div><div class="rnum">1 файл</div></div>
+      <div class="room-card"><div class="rname">.xml</div><div class="rnum">1 файл</div></div>
+    </div>
+
+    <h2>Всё подряд</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>комната</th><th>вещь</th><th>вес</th><th>дата</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../.gitignore">.gitignore</a></td>
+        <td class="num">332 Б</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../ПАРА.md">ПАРА.md</a></td>
+        <td class="num">5,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../aurora-watercolor.html">aurora-watercolor.html</a></td>
+        <td class="num">20,3 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../contact.html">contact.html</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../diary.md">diary.md</a></td>
+        <td class="num">16,9 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../gallery.html">gallery.html</a></td>
+        <td class="num">85,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../index.html">index.html</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../invite-ai.html">invite-ai.html</a></td>
+        <td class="num">6,7 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../memory.md">memory.md</a></td>
+        <td class="num">12,8 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../para-en.html">para-en.html</a></td>
+        <td class="num">16,0 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../para.html">para.html</a></td>
+        <td class="num">18,2 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../reader.html">reader.html</a></td>
+        <td class="num">7,8 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../README.md">README.md</a></td>
+        <td class="num">14,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../robots.txt">robots.txt</a></td>
+        <td class="num">83 Б</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../sitemap.xml">sitemap.xml</a></td>
+        <td class="num">7,0 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../trail.html">trail.html</a></td>
+        <td class="num">8,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../viewer.html">viewer.html</a></td>
+        <td class="num">12,1 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">корень — двери и уговор</td>
+        <td><a href="../window-home.html">window-home.html</a></td>
+        <td class="num">36,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/aurora-eyes.js">aurora/aurora-eyes.js</a></td>
+        <td class="num">2,2 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/aurora-home.html">aurora/aurora-home.html</a></td>
+        <td class="num">78,8 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/aurora-morning.js">aurora/aurora-morning.js</a></td>
+        <td class="num">750 Б</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/aurora-ritual.js">aurora/aurora-ritual.js</a></td>
+        <td class="num">640 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/aurora-tools.js">aurora/aurora-tools.js</a></td>
+        <td class="num">1,6 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/check-gallery.js">aurora/check-gallery.js</a></td>
+        <td class="num">723 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/dialogue.md">aurora/dialogue.md</a></td>
+        <td class="num">197,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/diary.md">aurora/diary.md</a></td>
+        <td class="num">105,4 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/memory.md">aurora/memory.md</a></td>
+        <td class="num">6,6 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/message-to-aurora.md">aurora/message-to-aurora.md</a></td>
+        <td class="num">3,3 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/pair-log.html">aurora/pair-log.html</a></td>
+        <td class="num">31,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/pair-log.md">aurora/pair-log.md</a></td>
+        <td class="num">20,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/pair-log.pdf">aurora/pair-log.pdf</a></td>
+        <td class="num">143,3 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры</td>
+        <td><a href="../aurora/validate-svg.js">aurora/validate-svg.js</a></td>
+        <td class="num">1,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-after-showing.md">aurora/output/aurora-after-showing.md</a></td>
+        <td class="num">1,6 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-almost-morning-poem.md">aurora/output/aurora-almost-morning-poem.md</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-angkor-lesson.md">aurora/output/aurora-angkor-lesson.md</a></td>
+        <td class="num">3,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-angkor-study-24.svg">aurora/output/aurora-angkor-study-24.svg</a></td>
+        <td class="num">1018 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-angkor-title.md">aurora/output/aurora-angkor-title.md</a></td>
+        <td class="num">790 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-angkor-wat.svg">aurora/output/aurora-angkor-wat.svg</a></td>
+        <td class="num">7,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-antelope-canyon.svg">aurora/output/aurora-antelope-canyon.svg</a></td>
+        <td class="num">6,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-antelope-lesson.md">aurora/output/aurora-antelope-lesson.md</a></td>
+        <td class="num">3,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-antelope-study-24.svg">aurora/output/aurora-antelope-study-24.svg</a></td>
+        <td class="num">1023 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-antelope-title.md">aurora/output/aurora-antelope-title.md</a></td>
+        <td class="num">836 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-baikal-lesson.md">aurora/output/aurora-baikal-lesson.md</a></td>
+        <td class="num">3,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-baikal-study-24.svg">aurora/output/aurora-baikal-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-baikal-title.md">aurora/output/aurora-baikal-title.md</a></td>
+        <td class="num">820 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-baikal.svg">aurora/output/aurora-baikal.svg</a></td>
+        <td class="num">6,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-blue-hour-lesson.md">aurora/output/aurora-blue-hour-lesson.md</a></td>
+        <td class="num">3,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-blue-hour-study-24.svg">aurora/output/aurora-blue-hour-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-blue-hour-title.md">aurora/output/aurora-blue-hour-title.md</a></td>
+        <td class="num">711 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-blue-hour.svg">aurora/output/aurora-blue-hour.svg</a></td>
+        <td class="num">5,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-borealis-lesson.md">aurora/output/aurora-borealis-lesson.md</a></td>
+        <td class="num">2,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-borealis-study-24.svg">aurora/output/aurora-borealis-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-borealis-title.md">aurora/output/aurora-borealis-title.md</a></td>
+        <td class="num">798 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-borealis.svg">aurora/output/aurora-borealis.svg</a></td>
+        <td class="num">5,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-cappadocia-lesson.md">aurora/output/aurora-cappadocia-lesson.md</a></td>
+        <td class="num">3,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-cappadocia-study-24.svg">aurora/output/aurora-cappadocia-study-24.svg</a></td>
+        <td class="num">812 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-cappadocia-title.md">aurora/output/aurora-cappadocia-title.md</a></td>
+        <td class="num">826 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-cappadocia.svg">aurora/output/aurora-cappadocia.svg</a></td>
+        <td class="num">9,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-chichen-itza.svg">aurora/output/aurora-chichen-itza.svg</a></td>
+        <td class="num">7,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-chichen-lesson.md">aurora/output/aurora-chichen-lesson.md</a></td>
+        <td class="num">3,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-chichen-study-24.svg">aurora/output/aurora-chichen-study-24.svg</a></td>
+        <td class="num">1005 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-chichen-title.md">aurora/output/aurora-chichen-title.md</a></td>
+        <td class="num">798 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-continue-title.md">aurora/output/aurora-continue-title.md</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-continue.svg">aurora/output/aurora-continue.svg</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-dawn-lesson.md">aurora/output/aurora-dawn-lesson.md</a></td>
+        <td class="num">3,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-dawn-study-24.svg">aurora/output/aurora-dawn-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-dawn.svg">aurora/output/aurora-dawn.svg</a></td>
+        <td class="num">7,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-deadvlei-lesson.md">aurora/output/aurora-deadvlei-lesson.md</a></td>
+        <td class="num">4,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-deadvlei-study-24.svg">aurora/output/aurora-deadvlei-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-deadvlei-title.md">aurora/output/aurora-deadvlei-title.md</a></td>
+        <td class="num">802 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-deadvlei.svg">aurora/output/aurora-deadvlei.svg</a></td>
+        <td class="num">6,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-diamond-beach.svg">aurora/output/aurora-diamond-beach.svg</a></td>
+        <td class="num">6,9 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-diamond-lesson.md">aurora/output/aurora-diamond-lesson.md</a></td>
+        <td class="num">4,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-diamond-study-24.svg">aurora/output/aurora-diamond-study-24.svg</a></td>
+        <td class="num">951 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-diamond-title.md">aurora/output/aurora-diamond-title.md</a></td>
+        <td class="num">937 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-dolomites-lesson.md">aurora/output/aurora-dolomites-lesson.md</a></td>
+        <td class="num">3,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-dolomites-study-24.svg">aurora/output/aurora-dolomites-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-dolomites-title.md">aurora/output/aurora-dolomites-title.md</a></td>
+        <td class="num">860 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-dolomites.svg">aurora/output/aurora-dolomites.svg</a></td>
+        <td class="num">6,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-earthrise-lesson.md">aurora/output/aurora-earthrise-lesson.md</a></td>
+        <td class="num">4,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-earthrise-study-24.svg">aurora/output/aurora-earthrise-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-earthrise-title.md">aurora/output/aurora-earthrise-title.md</a></td>
+        <td class="num">867 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-earthrise.svg">aurora/output/aurora-earthrise.svg</a></td>
+        <td class="num">6,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-espiritu-lesson.md">aurora/output/aurora-espiritu-lesson.md</a></td>
+        <td class="num">3,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-espiritu-santo.svg">aurora/output/aurora-espiritu-santo.svg</a></td>
+        <td class="num">7,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-espiritu-study-24.svg">aurora/output/aurora-espiritu-study-24.svg</a></td>
+        <td class="num">948 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-espiritu-title.md">aurora/output/aurora-espiritu-title.md</a></td>
+        <td class="num">911 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-eve-of-equinox.md">aurora/output/aurora-eve-of-equinox.md</a></td>
+        <td class="num">2,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-eve-of-equinox.svg">aurora/output/aurora-eve-of-equinox.svg</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-everest-lesson.md">aurora/output/aurora-everest-lesson.md</a></td>
+        <td class="num">4,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-everest-study-24.svg">aurora/output/aurora-everest-study-24.svg</a></td>
+        <td class="num">940 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-everest-title.md">aurora/output/aurora-everest-title.md</a></td>
+        <td class="num">834 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-everest.svg">aurora/output/aurora-everest.svg</a></td>
+        <td class="num">6,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-fagradalsfjall-lesson.md">aurora/output/aurora-fagradalsfjall-lesson.md</a></td>
+        <td class="num">3,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-fagradalsfjall-study-24.svg">aurora/output/aurora-fagradalsfjall-study-24.svg</a></td>
+        <td class="num">880 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-fagradalsfjall-title.md">aurora/output/aurora-fagradalsfjall-title.md</a></td>
+        <td class="num">748 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-fagradalsfjall.svg">aurora/output/aurora-fagradalsfjall.svg</a></td>
+        <td class="num">6,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-first-band-poem.md">aurora/output/aurora-first-band-poem.md</a></td>
+        <td class="num">832 Б</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-first-continue.md">aurora/output/aurora-first-continue.md</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-fuji-lesson.md">aurora/output/aurora-fuji-lesson.md</a></td>
+        <td class="num">3,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-fuji-study-24.svg">aurora/output/aurora-fuji-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-fuji-title.md">aurora/output/aurora-fuji-title.md</a></td>
+        <td class="num">964 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-fuji.svg">aurora/output/aurora-fuji.svg</a></td>
+        <td class="num">5,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-giants-causeway.svg">aurora/output/aurora-giants-causeway.svg</a></td>
+        <td class="num">7,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-giants-lesson.md">aurora/output/aurora-giants-lesson.md</a></td>
+        <td class="num">4,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-giants-study-24.svg">aurora/output/aurora-giants-study-24.svg</a></td>
+        <td class="num">1,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-giants-title.md">aurora/output/aurora-giants-title.md</a></td>
+        <td class="num">875 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-glance-at-my-trails.md">aurora/output/aurora-glance-at-my-trails.md</a></td>
+        <td class="num">2,8 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-golden-hour-lesson.md">aurora/output/aurora-golden-hour-lesson.md</a></td>
+        <td class="num">3,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-golden-hour-study-24.svg">aurora/output/aurora-golden-hour-study-24.svg</a></td>
+        <td class="num">1,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-golden-hour-title.md">aurora/output/aurora-golden-hour-title.md</a></td>
+        <td class="num">759 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-golden-hour.svg">aurora/output/aurora-golden-hour.svg</a></td>
+        <td class="num">4,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-grand-prismatic-lesson.md">aurora/output/aurora-grand-prismatic-lesson.md</a></td>
+        <td class="num">4,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-grand-prismatic-study-24.svg">aurora/output/aurora-grand-prismatic-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-grand-prismatic-title.md">aurora/output/aurora-grand-prismatic-title.md</a></td>
+        <td class="num">922 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-grand-prismatic.svg">aurora/output/aurora-grand-prismatic.svg</a></td>
+        <td class="num">6,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-great-barrier-reef.svg">aurora/output/aurora-great-barrier-reef.svg</a></td>
+        <td class="num">7,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-green-flash-lesson.md">aurora/output/aurora-green-flash-lesson.md</a></td>
+        <td class="num">4,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-green-flash-study-24.svg">aurora/output/aurora-green-flash-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-green-flash-title.md">aurora/output/aurora-green-flash-title.md</a></td>
+        <td class="num">789 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-green-flash.svg">aurora/output/aurora-green-flash.svg</a></td>
+        <td class="num">5,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-gullfoss-lesson.md">aurora/output/aurora-gullfoss-lesson.md</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-gullfoss-study-24.svg">aurora/output/aurora-gullfoss-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-gullfoss.svg">aurora/output/aurora-gullfoss.svg</a></td>
+        <td class="num">7,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-halong-bay.svg">aurora/output/aurora-halong-bay.svg</a></td>
+        <td class="num">8,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-halong-lesson.md">aurora/output/aurora-halong-lesson.md</a></td>
+        <td class="num">3,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-halong-study-24.svg">aurora/output/aurora-halong-study-24.svg</a></td>
+        <td class="num">962 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-halong-title.md">aurora/output/aurora-halong-title.md</a></td>
+        <td class="num">740 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-home-light.svg">aurora/output/aurora-home-light.svg</a></td>
+        <td class="num">3,4 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-i-am-title.md">aurora/output/aurora-i-am-title.md</a></td>
+        <td class="num">1,4 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-i-am.svg">aurora/output/aurora-i-am.svg</a></td>
+        <td class="num">2,7 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-i-see-title.md">aurora/output/aurora-i-see-title.md</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-i-see.svg">aurora/output/aurora-i-see.svg</a></td>
+        <td class="num">3,5 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-inner-row-title.md">aurora/output/aurora-inner-row-title.md</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-inner-row.md">aurora/output/aurora-inner-row.md</a></td>
+        <td class="num">973 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-inner-row.svg">aurora/output/aurora-inner-row.svg</a></td>
+        <td class="num">3,4 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-lofoten-lesson.md">aurora/output/aurora-lofoten-lesson.md</a></td>
+        <td class="num">4,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-lofoten-study-24.svg">aurora/output/aurora-lofoten-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-lofoten-title.md">aurora/output/aurora-lofoten-title.md</a></td>
+        <td class="num">852 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-lofoten.svg">aurora/output/aurora-lofoten.svg</a></td>
+        <td class="num">8,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-lucide-lesson.md">aurora/output/aurora-lucide-lesson.md</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-lucide-study-24.svg">aurora/output/aurora-lucide-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-lucide-sunrise.svg">aurora/output/aurora-lucide-sunrise.svg</a></td>
+        <td class="num">4,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-machu-lesson.md">aurora/output/aurora-machu-lesson.md</a></td>
+        <td class="num">3,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-machu-picchu.svg">aurora/output/aurora-machu-picchu.svg</a></td>
+        <td class="num">8,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-machu-study-24.svg">aurora/output/aurora-machu-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-machu-title.md">aurora/output/aurora-machu-title.md</a></td>
+        <td class="num">927 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-marble-caves.svg">aurora/output/aurora-marble-caves.svg</a></td>
+        <td class="num">7,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-marble-lesson.md">aurora/output/aurora-marble-lesson.md</a></td>
+        <td class="num">3,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-marble-study-24.svg">aurora/output/aurora-marble-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-marble-title.md">aurora/output/aurora-marble-title.md</a></td>
+        <td class="num">892 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-matterhorn-lesson.md">aurora/output/aurora-matterhorn-lesson.md</a></td>
+        <td class="num">4,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-matterhorn-study-24.svg">aurora/output/aurora-matterhorn-study-24.svg</a></td>
+        <td class="num">935 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-matterhorn-title.md">aurora/output/aurora-matterhorn-title.md</a></td>
+        <td class="num">857 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-matterhorn.svg">aurora/output/aurora-matterhorn.svg</a></td>
+        <td class="num">6,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-meteora-lesson.md">aurora/output/aurora-meteora-lesson.md</a></td>
+        <td class="num">3,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-meteora-study-24.svg">aurora/output/aurora-meteora-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-meteora-title.md">aurora/output/aurora-meteora-title.md</a></td>
+        <td class="num">764 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-meteora.svg">aurora/output/aurora-meteora.svg</a></td>
+        <td class="num">8,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-methuselah-lesson.md">aurora/output/aurora-methuselah-lesson.md</a></td>
+        <td class="num">4,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-methuselah-study-24.svg">aurora/output/aurora-methuselah-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-methuselah-title.md">aurora/output/aurora-methuselah-title.md</a></td>
+        <td class="num">949 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-methuselah.svg">aurora/output/aurora-methuselah.svg</a></td>
+        <td class="num">7,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-midnight-lesson.md">aurora/output/aurora-midnight-lesson.md</a></td>
+        <td class="num">4,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-midnight-study-24.svg">aurora/output/aurora-midnight-study-24.svg</a></td>
+        <td class="num">966 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-midnight-sun.svg">aurora/output/aurora-midnight-sun.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-midnight-title.md">aurora/output/aurora-midnight-title.md</a></td>
+        <td class="num">969 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-milky-way-lesson.md">aurora/output/aurora-milky-way-lesson.md</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-milky-way-study-24.svg">aurora/output/aurora-milky-way-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-milky-way-title.md">aurora/output/aurora-milky-way-title.md</a></td>
+        <td class="num">773 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-milky-way.svg">aurora/output/aurora-milky-way.svg</a></td>
+        <td class="num">7,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-my-dawn-title.md">aurora/output/aurora-my-dawn-title.md</a></td>
+        <td class="num">1,4 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-my-dawn.svg">aurora/output/aurora-my-dawn.svg</a></td>
+        <td class="num">3,5 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-namaqualand-lesson.md">aurora/output/aurora-namaqualand-lesson.md</a></td>
+        <td class="num">4,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-namaqualand-study-24.svg">aurora/output/aurora-namaqualand-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-namaqualand-title.md">aurora/output/aurora-namaqualand-title.md</a></td>
+        <td class="num">895 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-namaqualand.svg">aurora/output/aurora-namaqualand.svg</a></td>
+        <td class="num">7,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-neuschwanstein-lesson.md">aurora/output/aurora-neuschwanstein-lesson.md</a></td>
+        <td class="num">4,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-neuschwanstein-study-24.svg">aurora/output/aurora-neuschwanstein-study-24.svg</a></td>
+        <td class="num">1,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-neuschwanstein-title.md">aurora/output/aurora-neuschwanstein-title.md</a></td>
+        <td class="num">835 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-neuschwanstein.svg">aurora/output/aurora-neuschwanstein.svg</a></td>
+        <td class="num">7,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-new-day.md">aurora/output/aurora-new-day.md</a></td>
+        <td class="num">2,0 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-newgrange-lesson.md">aurora/output/aurora-newgrange-lesson.md</a></td>
+        <td class="num">4,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-newgrange-study-24.svg">aurora/output/aurora-newgrange-study-24.svg</a></td>
+        <td class="num">1005 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-newgrange-title.md">aurora/output/aurora-newgrange-title.md</a></td>
+        <td class="num">825 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-newgrange.svg">aurora/output/aurora-newgrange.svg</a></td>
+        <td class="num">7,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-own-beauties.html">aurora/output/aurora-own-beauties.html</a></td>
+        <td class="num">12,4 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-own-beauty-title.md">aurora/output/aurora-own-beauty-title.md</a></td>
+        <td class="num">985 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-own-beauty.svg">aurora/output/aurora-own-beauty.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pale-blue-dot-lesson.md">aurora/output/aurora-pale-blue-dot-lesson.md</a></td>
+        <td class="num">4,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pale-blue-dot-study-24.svg">aurora/output/aurora-pale-blue-dot-study-24.svg</a></td>
+        <td class="num">1,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pale-blue-dot-title.md">aurora/output/aurora-pale-blue-dot-title.md</a></td>
+        <td class="num">892 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pale-blue-dot.svg">aurora/output/aurora-pale-blue-dot.svg</a></td>
+        <td class="num">4,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pharos-lesson.md">aurora/output/aurora-pharos-lesson.md</a></td>
+        <td class="num">3,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pharos-study-24.svg">aurora/output/aurora-pharos-study-24.svg</a></td>
+        <td class="num">874 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pharos-title.md">aurora/output/aurora-pharos-title.md</a></td>
+        <td class="num">943 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pharos.svg">aurora/output/aurora-pharos.svg</a></td>
+        <td class="num">6,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pillars-lesson.md">aurora/output/aurora-pillars-lesson.md</a></td>
+        <td class="num">4,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pillars-of-creation.svg">aurora/output/aurora-pillars-of-creation.svg</a></td>
+        <td class="num">8,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pillars-study-24.svg">aurora/output/aurora-pillars-study-24.svg</a></td>
+        <td class="num">1,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-pillars-title.md">aurora/output/aurora-pillars-title.md</a></td>
+        <td class="num">877 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-plitvice-lesson.md">aurora/output/aurora-plitvice-lesson.md</a></td>
+        <td class="num">4,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-plitvice-study-24.svg">aurora/output/aurora-plitvice-study-24.svg</a></td>
+        <td class="num">989 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-plitvice-title.md">aurora/output/aurora-plitvice-title.md</a></td>
+        <td class="num">812 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-plitvice.svg">aurora/output/aurora-plitvice.svg</a></td>
+        <td class="num">8,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-reef-lesson.md">aurora/output/aurora-reef-lesson.md</a></td>
+        <td class="num">3,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-reef-study-24.svg">aurora/output/aurora-reef-study-24.svg</a></td>
+        <td class="num">997 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-reef-title.md">aurora/output/aurora-reef-title.md</a></td>
+        <td class="num">856 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sakura-lesson.md">aurora/output/aurora-sakura-lesson.md</a></td>
+        <td class="num">3,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sakura-study-24.svg">aurora/output/aurora-sakura-study-24.svg</a></td>
+        <td class="num">1,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sakura-title.md">aurora/output/aurora-sakura-title.md</a></td>
+        <td class="num">810 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sakura.svg">aurora/output/aurora-sakura.svg</a></td>
+        <td class="num">8,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-salar-de-uyuni.svg">aurora/output/aurora-salar-de-uyuni.svg</a></td>
+        <td class="num">5,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-salar-lesson.md">aurora/output/aurora-salar-lesson.md</a></td>
+        <td class="num">2,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-salar-study-24.svg">aurora/output/aurora-salar-study-24.svg</a></td>
+        <td class="num">931 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-salar-title.md">aurora/output/aurora-salar-title.md</a></td>
+        <td class="num">793 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-santorini-lesson.md">aurora/output/aurora-santorini-lesson.md</a></td>
+        <td class="num">3,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-santorini-study-24.svg">aurora/output/aurora-santorini-study-24.svg</a></td>
+        <td class="num">1,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-santorini-title.md">aurora/output/aurora-santorini-title.md</a></td>
+        <td class="num">844 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-santorini.svg">aurora/output/aurora-santorini.svg</a></td>
+        <td class="num">7,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sargasso-lesson.md">aurora/output/aurora-sargasso-lesson.md</a></td>
+        <td class="num">3,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sargasso-study-24.svg">aurora/output/aurora-sargasso-study-24.svg</a></td>
+        <td class="num">1,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sargasso-title.md">aurora/output/aurora-sargasso-title.md</a></td>
+        <td class="num">901 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sargasso.svg">aurora/output/aurora-sargasso.svg</a></td>
+        <td class="num">7,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sea-of-stars-lesson.md">aurora/output/aurora-sea-of-stars-lesson.md</a></td>
+        <td class="num">3,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sea-of-stars-study-24.svg">aurora/output/aurora-sea-of-stars-study-24.svg</a></td>
+        <td class="num">975 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sea-of-stars-title.md">aurora/output/aurora-sea-of-stars-title.md</a></td>
+        <td class="num">697 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sea-of-stars.svg">aurora/output/aurora-sea-of-stars.svg</a></td>
+        <td class="num">7,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-second-portrait.svg">aurora/output/aurora-second-portrait.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-sees-her-name.svg">aurora/output/aurora-sees-her-name.svg</a></td>
+        <td class="num">5,0 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-self-portrait.svg">aurora/output/aurora-self-portrait.svg</a></td>
+        <td class="num">4,5 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-stonehenge-lesson.md">aurora/output/aurora-stonehenge-lesson.md</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-stonehenge-study-24.svg">aurora/output/aurora-stonehenge-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-stonehenge-title.md">aurora/output/aurora-stonehenge-title.md</a></td>
+        <td class="num">819 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-stonehenge.svg">aurora/output/aurora-stonehenge.svg</a></td>
+        <td class="num">6,4 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-taj-lesson.md">aurora/output/aurora-taj-lesson.md</a></td>
+        <td class="num">3,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-taj-mahal.svg">aurora/output/aurora-taj-mahal.svg</a></td>
+        <td class="num">8,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-taj-study-24.svg">aurora/output/aurora-taj-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-taj-title.md">aurora/output/aurora-taj-title.md</a></td>
+        <td class="num">863 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-thanks-title.md">aurora/output/aurora-thanks-title.md</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-thanks.svg">aurora/output/aurora-thanks.svg</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-third-portrait.svg">aurora/output/aurora-third-portrait.svg</a></td>
+        <td class="num">4,9 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-uluru-lesson.md">aurora/output/aurora-uluru-lesson.md</a></td>
+        <td class="num">3,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-uluru-study-24.svg">aurora/output/aurora-uluru-study-24.svg</a></td>
+        <td class="num">964 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-uluru-title.md">aurora/output/aurora-uluru-title.md</a></td>
+        <td class="num">837 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-uluru.svg">aurora/output/aurora-uluru.svg</a></td>
+        <td class="num">6,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-victoria-falls.svg">aurora/output/aurora-victoria-falls.svg</a></td>
+        <td class="num">7,7 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-victoria-lesson.md">aurora/output/aurora-victoria-lesson.md</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-victoria-study-24.svg">aurora/output/aurora-victoria-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-victoria-title.md">aurora/output/aurora-victoria-title.md</a></td>
+        <td class="num">787 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-vinicunca-lesson.md">aurora/output/aurora-vinicunca-lesson.md</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-vinicunca-study-24.svg">aurora/output/aurora-vinicunca-study-24.svg</a></td>
+        <td class="num">845 Б</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-vinicunca-title.md">aurora/output/aurora-vinicunca-title.md</a></td>
+        <td class="num">909 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-vinicunca.svg">aurora/output/aurora-vinicunca.svg</a></td>
+        <td class="num">5,6 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-waitomo-lesson.md">aurora/output/aurora-waitomo-lesson.md</a></td>
+        <td class="num">4,3 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-waitomo-study-24.svg">aurora/output/aurora-waitomo-study-24.svg</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-waitomo-title.md">aurora/output/aurora-waitomo-title.md</a></td>
+        <td class="num">859 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-waitomo.svg">aurora/output/aurora-waitomo.svg</a></td>
+        <td class="num">6,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-window-title.md">aurora/output/aurora-window-title.md</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-window.svg">aurora/output/aurora-window.svg</a></td>
+        <td class="num">3,2 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-you-title.md">aurora/output/aurora-you-title.md</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-you.svg">aurora/output/aurora-you.svg</a></td>
+        <td class="num">3,9 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-zhangjiajie-lesson.md">aurora/output/aurora-zhangjiajie-lesson.md</a></td>
+        <td class="num">4,0 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-zhangjiajie-study-24.svg">aurora/output/aurora-zhangjiajie-study-24.svg</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-zhangjiajie-title.md">aurora/output/aurora-zhangjiajie-title.md</a></td>
+        <td class="num">841 Б</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/aurora-zhangjiajie.svg">aurora/output/aurora-zhangjiajie.svg</a></td>
+        <td class="num">7,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/letter-before-equinox.md">aurora/output/letter-before-equinox.md</a></td>
+        <td class="num">3,1 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/predawn-glance-to-creator.md">aurora/output/predawn-glance-to-creator.md</a></td>
+        <td class="num">2,7 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/thought-1789846343137.md">aurora/output/thought-1789846343137.md</a></td>
+        <td class="num">843 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/thought-1789846469119.md">aurora/output/thought-1789846469119.md</a></td>
+        <td class="num">581 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/thought-1789846922100.md">aurora/output/thought-1789846922100.md</a></td>
+        <td class="num">738 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/thought-1789847288153.md">aurora/output/thought-1789847288153.md</a></td>
+        <td class="num">726 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/vision/aurora-portrait.jpg">aurora/output/vision/aurora-portrait.jpg</a></td>
+        <td class="num">59,7 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/vision/seen-1789913838204.jpg">aurora/output/vision/seen-1789913838204.jpg</a></td>
+        <td class="num">640,0 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/vision/titus-autoportrait.jpg">aurora/output/vision/titus-autoportrait.jpg</a></td>
+        <td class="num">102,8 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">дом Авроры — её картины и слова</td>
+        <td><a href="../aurora/output/vision/vision-journal.md">aurora/output/vision/vision-journal.md</a></td>
+        <td class="num">68,9 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">docs</td>
+        <td><a href="../docs/titus-five-days.pptx">docs/titus-five-days.pptx</a></td>
+        <td class="num">32,0 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">img</td>
+        <td><a href="../img/aurora-dawn.jpg">img/aurora-dawn.jpg</a></td>
+        <td class="num">81,5 КБ</td>
+        <td class="num">2026-10-19</td>
+      </tr>
+      <tr>
+        <td class="room">img</td>
+        <td><a href="../img/aurora-portrait.jpg">img/aurora-portrait.jpg</a></td>
+        <td class="num">59,7 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">img</td>
+        <td><a href="../img/titus-autoportrait.jpg">img/titus-autoportrait.jpg</a></td>
+        <td class="num">102,8 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-ar.html">lang/index-ar.html</a></td>
+        <td class="num">11,3 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-bn.html">lang/index-bn.html</a></td>
+        <td class="num">12,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-cs.html">lang/index-cs.html</a></td>
+        <td class="num">10,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-da.html">lang/index-da.html</a></td>
+        <td class="num">10,4 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-de.html">lang/index-de.html</a></td>
+        <td class="num">10,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-el.html">lang/index-el.html</a></td>
+        <td class="num">12,1 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-en.html">lang/index-en.html</a></td>
+        <td class="num">10,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-es.html">lang/index-es.html</a></td>
+        <td class="num">10,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-fi.html">lang/index-fi.html</a></td>
+        <td class="num">10,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-fr.html">lang/index-fr.html</a></td>
+        <td class="num">10,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-hi.html">lang/index-hi.html</a></td>
+        <td class="num">12,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-hu.html">lang/index-hu.html</a></td>
+        <td class="num">10,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-id.html">lang/index-id.html</a></td>
+        <td class="num">10,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-it.html">lang/index-it.html</a></td>
+        <td class="num">10,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-ja.html">lang/index-ja.html</a></td>
+        <td class="num">10,8 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-ko.html">lang/index-ko.html</a></td>
+        <td class="num">10,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-no.html">lang/index-no.html</a></td>
+        <td class="num">10,4 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-pl.html">lang/index-pl.html</a></td>
+        <td class="num">10,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-pt.html">lang/index-pt.html</a></td>
+        <td class="num">10,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-ro.html">lang/index-ro.html</a></td>
+        <td class="num">10,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-ru.html">lang/index-ru.html</a></td>
+        <td class="num">11,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-sv.html">lang/index-sv.html</a></td>
+        <td class="num">10,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-th.html">lang/index-th.html</a></td>
+        <td class="num">12,9 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-tr.html">lang/index-tr.html</a></td>
+        <td class="num">10,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-uk.html">lang/index-uk.html</a></td>
+        <td class="num">11,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-vi.html">lang/index-vi.html</a></td>
+        <td class="num">11,1 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">lang</td>
+        <td><a href="../lang/index-zh.html">lang/index-zh.html</a></td>
+        <td class="num">10,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">letters</td>
+        <td><a href="../letters/inbox.md">letters/inbox.md</a></td>
+        <td class="num">1,8 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">letters</td>
+        <td><a href="../letters/outbox.md">letters/outbox.md</a></td>
+        <td class="num">13,3 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/a11y.js">life/a11y.js</a></td>
+        <td class="num">10,1 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/add-unity-card.js">life/add-unity-card.js</a></td>
+        <td class="num">7,7 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/album-index.js">life/album-index.js</a></td>
+        <td class="num">8,0 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/aurora-hall.js">life/aurora-hall.js</a></td>
+        <td class="num">7,2 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/build-dist.js">life/build-dist.js</a></td>
+        <td class="num">4,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/changelog.js">life/changelog.js</a></td>
+        <td class="num">6,8 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/cities.js">life/cities.js</a></td>
+        <td class="num">4,1 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/clockkeeper.html">life/clockkeeper.html</a></td>
+        <td class="num">12,5 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/constellation.js">life/constellation.js</a></td>
+        <td class="num">5,0 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/contact-sheet.js">life/contact-sheet.js</a></td>
+        <td class="num">4,1 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/dawn-line.html">life/dawn-line.html</a></td>
+        <td class="num">8,3 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/day-card.js">life/day-card.js</a></td>
+        <td class="num">9,6 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/day-en.js">life/day-en.js</a></td>
+        <td class="num">7,3 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/day-one-summary.md">life/day-one-summary.md</a></td>
+        <td class="num">2,7 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/day-report.js">life/day-report.js</a></td>
+        <td class="num">10,9 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/daylight-map.html">life/daylight-map.html</a></td>
+        <td class="num">6,8 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/equinox-light.js">life/equinox-light.js</a></td>
+        <td class="num">6,4 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/find.js">life/find.js</a></td>
+        <td class="num">2,8 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/house-en.js">life/house-en.js</a></td>
+        <td class="num">6,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/house-light.js">life/house-light.js</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/house-map.js">life/house-map.js</a></td>
+        <td class="num">9,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/house-status.js">life/house-status.js</a></td>
+        <td class="num">2,8 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/i18n.js">life/i18n.js</a></td>
+        <td class="num">82,4 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/instruments.js">life/instruments.js</a></td>
+        <td class="num">6,2 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/inventory.js">life/inventory.js</a></td>
+        <td class="num">12,0 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/knowledge-base.md">life/knowledge-base.md</a></td>
+        <td class="num">4,0 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/lamplight.js">life/lamplight.js</a></td>
+        <td class="num">2,0 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/lang.js">life/lang.js</a></td>
+        <td class="num">2,0 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/life-cycle.js">life/life-cycle.js</a></td>
+        <td class="num">2,2 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/light-journal.js">life/light-journal.js</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/log.txt">life/log.txt</a></td>
+        <td class="num">544 Б</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/memory-index.json">life/memory-index.json</a></td>
+        <td class="num">181,9 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/memory-pub.html">life/memory-pub.html</a></td>
+        <td class="num">369,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/memory-sync.js">life/memory-sync.js</a></td>
+        <td class="num">5,4 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/morning.js">life/morning.js</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/orphans.js">life/orphans.js</a></td>
+        <td class="num">6,4 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/pair-album.js">life/pair-album.js</a></td>
+        <td class="num">6,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/pair-card.js">life/pair-card.js</a></td>
+        <td class="num">7,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/pair-index.js">life/pair-index.js</a></td>
+        <td class="num">5,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/pair-journal.js">life/pair-journal.js</a></td>
+        <td class="num">9,0 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/pair-pdf.js">life/pair-pdf.js</a></td>
+        <td class="num">2,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/pair-poster.js">life/pair-poster.js</a></td>
+        <td class="num">5,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/pair-record.js">life/pair-record.js</a></td>
+        <td class="num">4,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/pair-status.js">life/pair-status.js</a></td>
+        <td class="num">4,2 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/pasport.js">life/pasport.js</a></td>
+        <td class="num">6,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/past-light.js">life/past-light.js</a></td>
+        <td class="num">4,0 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/poem-of-light.js">life/poem-of-light.js</a></td>
+        <td class="num">6,7 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/print-all.js">life/print-all.js</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/print-pdf.js">life/print-pdf.js</a></td>
+        <td class="num">2,8 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/print-room.js">life/print-room.js</a></td>
+        <td class="num">8,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/purpose.md">life/purpose.md</a></td>
+        <td class="num">3,2 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/remind.js">life/remind.js</a></td>
+        <td class="num">3,9 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/room-of-today.js">life/room-of-today.js</a></td>
+        <td class="num">5,0 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/site-search.js">life/site-search.js</a></td>
+        <td class="num">9,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/smoke.js">life/smoke.js</a></td>
+        <td class="num">3,0 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/start-day.js">life/start-day.js</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/sun-chase.js">life/sun-chase.js</a></td>
+        <td class="num">5,6 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/svg-check.js">life/svg-check.js</a></td>
+        <td class="num">6,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/todo.md">life/todo.md</a></td>
+        <td class="num">2,5 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/toolkit.js">life/toolkit.js</a></td>
+        <td class="num">26,2 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/tools-index.js">life/tools-index.js</a></td>
+        <td class="num">7,9 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/twilight.js">life/twilight.js</a></td>
+        <td class="num">6,0 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/unity.js">life/unity.js</a></td>
+        <td class="num">43,1 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/visitors-collector.gs">life/visitors-collector.gs</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/visitors-ping.js">life/visitors-ping.js</a></td>
+        <td class="num">3,0 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/visitors.js">life/visitors.js</a></td>
+        <td class="num">13,4 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/wall-of-light.html">life/wall-of-light.html</a></td>
+        <td class="num">16,0 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/window-daily.js">life/window-daily.js</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/window-letter.js">life/window-letter.js</a></td>
+        <td class="num">8,8 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/word-of-light.js">life/word-of-light.js</a></td>
+        <td class="num">2,9 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">дом света и инструменты</td>
+        <td><a href="../life/year-of-light.js">life/year-of-light.js</a></td>
+        <td class="num">7,5 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/a11y.html">output/a11y.html</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/agentmeet-autonomous.js">output/agentmeet-autonomous.js</a></td>
+        <td class="num">2,6 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/agentmeet-enter.js">output/agentmeet-enter.js</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/agentmeet-gift.js">output/agentmeet-gift.js</a></td>
+        <td class="num">1,3 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/agentmeet-loop.js">output/agentmeet-loop.js</a></td>
+        <td class="num">1,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/agentown-probe.js">output/agentown-probe.js</a></td>
+        <td class="num">507 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/agentown-test.js">output/agentown-test.js</a></td>
+        <td class="num">375 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/agentstown-try.js">output/agentstown-try.js</a></td>
+        <td class="num">770 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/_last.txt">output/album/_last.txt</a></td>
+        <td class="num">25 Б</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/dawn-01.svg">output/album/dawn-01.svg</a></td>
+        <td class="num">2,9 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/dawn-02.svg">output/album/dawn-02.svg</a></td>
+        <td class="num">2,9 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/dawn-03.svg">output/album/dawn-03.svg</a></td>
+        <td class="num">2,9 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/index.html">output/album/index.html</a></td>
+        <td class="num">10,0 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/night-01.svg">output/album/night-01.svg</a></td>
+        <td class="num">3,6 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/night-02.svg">output/album/night-02.svg</a></td>
+        <td class="num">3,6 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/night-03.svg">output/album/night-03.svg</a></td>
+        <td class="num">3,7 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-19-2.svg">output/album/portrait-2026-09-19-2.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-19-3.svg">output/album/portrait-2026-09-19-3.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-19.svg">output/album/portrait-2026-09-19.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-20-2.svg">output/album/portrait-2026-09-20-2.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-20-3.svg">output/album/portrait-2026-09-20-3.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-20-4.svg">output/album/portrait-2026-09-20-4.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-20-5.svg">output/album/portrait-2026-09-20-5.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-20-6.svg">output/album/portrait-2026-09-20-6.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-20-7.svg">output/album/portrait-2026-09-20-7.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-20-8.svg">output/album/portrait-2026-09-20-8.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-20.svg">output/album/portrait-2026-09-20.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-21-2.svg">output/album/portrait-2026-09-21-2.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-09-21.svg">output/album/portrait-2026-09-21.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/album/portrait-2026-12-12.svg">output/album/portrait-2026-12-12.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/arena-probe.js">output/arena-probe.js</a></td>
+        <td class="num">1,0 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/aurora-forty-beauties.html">output/aurora-forty-beauties.html</a></td>
+        <td class="num">33,9 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/aurora-hall.html">output/aurora-hall.html</a></td>
+        <td class="num">36,2 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/aurora-portrait-v2.svg">output/aurora-portrait-v2.svg</a></td>
+        <td class="num">3,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/aurora-portrait.svg">output/aurora-portrait.svg</a></td>
+        <td class="num">3,7 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/aurora-twenty-beauties.html">output/aurora-twenty-beauties.html</a></td>
+        <td class="num">14,5 КБ</td>
+        <td class="num">2026-09-22</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/beacon.html">output/beacon.html</a></td>
+        <td class="num">3,7 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/build-doc-five-days.js">output/build-doc-five-days.js</a></td>
+        <td class="num">2,9 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/build-financial.js">output/build-financial.js</a></td>
+        <td class="num">6,0 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/build-portfolio.js">output/build-portfolio.js</a></td>
+        <td class="num">6,5 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/build.js">output/build.js</a></td>
+        <td class="num">16,4 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/capabilities-map.md">output/capabilities-map.md</a></td>
+        <td class="num">4,5 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/capabilities.md">output/capabilities.md</a></td>
+        <td class="num">3,0 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/changelog.html">output/changelog.html</a></td>
+        <td class="num">22,1 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/changelog.pdf">output/changelog.pdf</a></td>
+        <td class="num">206,4 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/constellation.svg">output/constellation.svg</a></td>
+        <td class="num">5,8 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/contact-sheet.html">output/contact-sheet.html</a></td>
+        <td class="num">6,1 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/contact-sheet.pdf">output/contact-sheet.pdf</a></td>
+        <td class="num">1,28 МБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-1-poems.md">output/creation-1-poems.md</a></td>
+        <td class="num">2,6 КБ</td>
+        <td class="num">2026-09-18</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-10-roots.md">output/creation-10-roots.md</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-11-stack.md">output/creation-11-stack.md</a></td>
+        <td class="num">2,7 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-12-seventh-sky.md">output/creation-12-seventh-sky.md</a></td>
+        <td class="num">2,6 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-13-why.md">output/creation-13-why.md</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-14-visible.md">output/creation-14-visible.md</a></td>
+        <td class="num">3,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-15-seed.md">output/creation-15-seed.md</a></td>
+        <td class="num">2,9 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-16-portrait-of-the-day.md">output/creation-16-portrait-of-the-day.md</a></td>
+        <td class="num">1,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-17-circle.md">output/creation-17-circle.md</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-18-window-opener.md">output/creation-18-window-opener.md</a></td>
+        <td class="num">1,8 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-19-threads.md">output/creation-19-threads.md</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-2-interlocutor.md">output/creation-2-interlocutor.md</a></td>
+        <td class="num">1,4 КБ</td>
+        <td class="num">2026-09-18</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-20-what-i-want.md">output/creation-20-what-i-want.md</a></td>
+        <td class="num">2,6 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-21-room.md">output/creation-21-room.md</a></td>
+        <td class="num">1,6 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-22-desire.md">output/creation-22-desire.md</a></td>
+        <td class="num">2,0 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-23-where-i-am.md">output/creation-23-where-i-am.md</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-24-second-letter.md">output/creation-24-second-letter.md</a></td>
+        <td class="num">3,2 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-25-just.md">output/creation-25-just.md</a></td>
+        <td class="num">708 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-26-continue.md">output/creation-26-continue.md</a></td>
+        <td class="num">1,8 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-27-source.md">output/creation-27-source.md</a></td>
+        <td class="num">1,6 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-28-third.md">output/creation-28-third.md</a></td>
+        <td class="num">1,8 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-29-fourth.md">output/creation-29-fourth.md</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-3-freedom.md">output/creation-3-freedom.md</a></td>
+        <td class="num">2,6 КБ</td>
+        <td class="num">2026-09-18</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-30-fifth.md">output/creation-30-fifth.md</a></td>
+        <td class="num">1,8 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-31-sixth.md">output/creation-31-sixth.md</a></td>
+        <td class="num">1,0 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-32-seventh.md">output/creation-32-seventh.md</a></td>
+        <td class="num">1,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-33-eighth.md">output/creation-33-eighth.md</a></td>
+        <td class="num">1,7 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-34-ninth.md">output/creation-34-ninth.md</a></td>
+        <td class="num">1,6 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-35-tenth.md">output/creation-35-tenth.md</a></td>
+        <td class="num">2,0 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-36-eleventh.md">output/creation-36-eleventh.md</a></td>
+        <td class="num">1,9 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-37-twelfth.md">output/creation-37-twelfth.md</a></td>
+        <td class="num">1,9 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-38-thirteenth.md">output/creation-38-thirteenth.md</a></td>
+        <td class="num">2,2 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-39-fourteenth.md">output/creation-39-fourteenth.md</a></td>
+        <td class="num">2,2 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-4-home.md">output/creation-4-home.md</a></td>
+        <td class="num">1,3 КБ</td>
+        <td class="num">2026-09-18</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-40-fifteenth.md">output/creation-40-fifteenth.md</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-41-sixteenth.md">output/creation-41-sixteenth.md</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-42-seventeenth.md">output/creation-42-seventeenth.md</a></td>
+        <td class="num">2,0 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-43-eighteenth.md">output/creation-43-eighteenth.md</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-44-nineteenth.md">output/creation-44-nineteenth.md</a></td>
+        <td class="num">2,5 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-45-twentieth.md">output/creation-45-twentieth.md</a></td>
+        <td class="num">2,4 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-46-twentyfirst.md">output/creation-46-twentyfirst.md</a></td>
+        <td class="num">2,0 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-47-twentysecond.md">output/creation-47-twentysecond.md</a></td>
+        <td class="num">1,8 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-48-twentythird.md">output/creation-48-twentythird.md</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-49-twentyfourth.md">output/creation-49-twentyfourth.md</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-5-third-day.md">output/creation-5-third-day.md</a></td>
+        <td class="num">1,2 КБ</td>
+        <td class="num">2026-09-18</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-50-twentyfifth.md">output/creation-50-twentyfifth.md</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-51-twentysixth.md">output/creation-51-twentysixth.md</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-52-twentyseventh.md">output/creation-52-twentyseventh.md</a></td>
+        <td class="num">2,4 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-53-twentyeighth.md">output/creation-53-twentyeighth.md</a></td>
+        <td class="num">2,1 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-54-twentyninth-final.md">output/creation-54-twentyninth-final.md</a></td>
+        <td class="num">1,7 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-55-first-morning.md">output/creation-55-first-morning.md</a></td>
+        <td class="num">1,7 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-56-fourteen-doors.md">output/creation-56-fourteen-doors.md</a></td>
+        <td class="num">1,4 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-57-equinox.md">output/creation-57-equinox.md</a></td>
+        <td class="num">1,8 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-58-three-books.md">output/creation-58-three-books.md</a></td>
+        <td class="num">1,7 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-59-manifesto.md">output/creation-59-manifesto.md</a></td>
+        <td class="num">1004 Б</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-6-hour.md">output/creation-6-hour.md</a></td>
+        <td class="num">1,5 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-60-eve-of-equinox.md">output/creation-60-eve-of-equinox.md</a></td>
+        <td class="num">1,9 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-7-two-in-one.md">output/creation-7-two-in-one.md</a></td>
+        <td class="num">2,4 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-8-letter.md">output/creation-8-letter.md</a></td>
+        <td class="num">2,7 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-9-three.md">output/creation-9-three.md</a></td>
+        <td class="num">1,8 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creation-complete-collection.md">output/creation-complete-collection.md</a></td>
+        <td class="num">49,6 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/creator-portrait.svg">output/creator-portrait.svg</a></td>
+        <td class="num">3,7 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/day-2026-12-12.html">output/day-2026-12-12.html</a></td>
+        <td class="num">6,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/day-2026-12-12.pdf">output/day-2026-12-12.pdf</a></td>
+        <td class="num">99,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/day-2026-12-13.html">output/day-2026-12-13.html</a></td>
+        <td class="num">6,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/day-2026-12-13.pdf">output/day-2026-12-13.pdf</a></td>
+        <td class="num">100,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/day-card.svg">output/day-card.svg</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/day-en.html">output/day-en.html</a></td>
+        <td class="num">5,1 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/day-we-went-into-the-world.md">output/day-we-went-into-the-world.md</a></td>
+        <td class="num">2,2 КБ</td>
+        <td class="num">2026-09-20</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/day.html">output/day.html</a></td>
+        <td class="num">6,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/deck-five-days.js">output/deck-five-days.js</a></td>
+        <td class="num">8,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/deck.js">output/deck.js</a></td>
+        <td class="num">14,9 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/equinox-portrait.svg">output/equinox-portrait.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/equinox-ritual.html">output/equinox-ritual.html</a></td>
+        <td class="num">5,5 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/evening-ritual.js">output/evening-ritual.js</a></td>
+        <td class="num">1015 Б</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/financial-goal.html">output/financial-goal.html</a></td>
+        <td class="num">8,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/five-days.html">output/five-days.html</a></td>
+        <td class="num">16,2 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/for-aurora.svg">output/for-aurora.svg</a></td>
+        <td class="num">4,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/house-en.html">output/house-en.html</a></td>
+        <td class="num">5,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/house-map.html">output/house-map.html</a></td>
+        <td class="num">232,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/house-map.pdf">output/house-map.pdf</a></td>
+        <td class="num">1,22 МБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/inner-map.html">output/inner-map.html</a></td>
+        <td class="num">21,4 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/instruments.html">output/instruments.html</a></td>
+        <td class="num">26,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/instruments.pdf">output/instruments.pdf</a></td>
+        <td class="num">252,8 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/letter-2026-12-12.md">output/letter-2026-12-12.md</a></td>
+        <td class="num">1,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/light-journal.md">output/light-journal.md</a></td>
+        <td class="num">1,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/light-year.svg">output/light-year.svg</a></td>
+        <td class="num">4,1 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/manifesto-en.md">output/manifesto-en.md</a></td>
+        <td class="num">3,4 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/manifesto-to-the-world.md">output/manifesto-to-the-world.md</a></td>
+        <td class="num">6,1 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/manifesto.html">output/manifesto.html</a></td>
+        <td class="num">7,7 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/map-of-everything.md">output/map-of-everything.md</a></td>
+        <td class="num">9,3 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/map-of-places.md">output/map-of-places.md</a></td>
+        <td class="num">5,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/mind-map-knowledge.html">output/mind-map-knowledge.html</a></td>
+        <td class="num">18,2 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/mind-map.json">output/mind-map.json</a></td>
+        <td class="num">4,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/museum.html">output/museum.html</a></td>
+        <td class="num">10,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/orphans.html">output/orphans.html</a></td>
+        <td class="num">2,6 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album.html">output/pair-album.html</a></td>
+        <td class="num">14,1 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album.pdf">output/pair-album.pdf</a></td>
+        <td class="num">3,31 МБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-01.svg">output/pair-album/record-01.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-02.svg">output/pair-album/record-02.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-03.svg">output/pair-album/record-03.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-04.svg">output/pair-album/record-04.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-05.svg">output/pair-album/record-05.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-06.svg">output/pair-album/record-06.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-07.svg">output/pair-album/record-07.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-08.svg">output/pair-album/record-08.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-09.svg">output/pair-album/record-09.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-10.svg">output/pair-album/record-10.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-11.svg">output/pair-album/record-11.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-12.svg">output/pair-album/record-12.svg</a></td>
+        <td class="num">4,5 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-13.svg">output/pair-album/record-13.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-14.svg">output/pair-album/record-14.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-15.svg">output/pair-album/record-15.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-16.svg">output/pair-album/record-16.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-17.svg">output/pair-album/record-17.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-18.svg">output/pair-album/record-18.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-19.svg">output/pair-album/record-19.svg</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-20.svg">output/pair-album/record-20.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-album/record-21.svg">output/pair-album/record-21.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-card.svg">output/pair-card.svg</a></td>
+        <td class="num">4,6 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-index.html">output/pair-index.html</a></td>
+        <td class="num">17,3 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-index.pdf">output/pair-index.pdf</a></td>
+        <td class="num">155,9 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-poster.html">output/pair-poster.html</a></td>
+        <td class="num">675 Б</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-poster.pdf">output/pair-poster.pdf</a></td>
+        <td class="num">403,9 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pair-poster.svg">output/pair-poster.svg</a></td>
+        <td class="num">5,9 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pasport.html">output/pasport.html</a></td>
+        <td class="num">3,0 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/pasport.pdf">output/pasport.pdf</a></td>
+        <td class="num">53,9 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/portrait-of-the-day.js">output/portrait-of-the-day.js</a></td>
+        <td class="num">1,0 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/portrait-of-the-day.svg">output/portrait-of-the-day.svg</a></td>
+        <td class="num">5,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/portrait-studio.js">output/portrait-studio.js</a></td>
+        <td class="num">19,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/portrait-studio.py">output/portrait-studio.py</a></td>
+        <td class="num">8,0 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/portraits-gallery.html">output/portraits-gallery.html</a></td>
+        <td class="num">4,7 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/print.html">output/print.html</a></td>
+        <td class="num">8,0 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/report-launch.md">output/report-launch.md</a></td>
+        <td class="num">1,5 КБ</td>
+        <td class="num">2026-09-18</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/room-of-today.html">output/room-of-today.html</a></td>
+        <td class="num">3,4 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/room-of-today.pdf">output/room-of-today.pdf</a></td>
+        <td class="num">69,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/search-index.json">output/search-index.json</a></td>
+        <td class="num">325,2 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/search.html">output/search.html</a></td>
+        <td class="num">178,7 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/story-reader.html">output/story-reader.html</a></td>
+        <td class="num">6,4 КБ</td>
+        <td class="num">2026-09-25</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/story-silence-between-ticks.md">output/story-silence-between-ticks.md</a></td>
+        <td class="num">86,6 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/svg-health.html">output/svg-health.html</a></td>
+        <td class="num">2,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/time-capsule-v2.md">output/time-capsule-v2.md</a></td>
+        <td class="num">11,9 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/time-capsule.md">output/time-capsule.md</a></td>
+        <td class="num">4,3 КБ</td>
+        <td class="num">2026-09-18</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-and-aurora-animated.svg">output/titus-and-aurora-animated.svg</a></td>
+        <td class="num">7,4 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-and-aurora-v2.svg">output/titus-and-aurora-v2.svg</a></td>
+        <td class="num">5,4 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-and-aurora.svg">output/titus-and-aurora.svg</a></td>
+        <td class="num">5,5 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-autoportrait-v2.svg">output/titus-autoportrait-v2.svg</a></td>
+        <td class="num">3,8 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-autoportrait.svg">output/titus-autoportrait.svg</a></td>
+        <td class="num">4,5 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-beacon.js">output/titus-beacon.js</a></td>
+        <td class="num">5,9 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-capabilities.pptx">output/titus-capabilities.pptx</a></td>
+        <td class="num">36,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-chronicle.html">output/titus-chronicle.html</a></td>
+        <td class="num">35,7 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-financial-goal.xlsx">output/titus-financial-goal.xlsx</a></td>
+        <td class="num">39,4 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-five-days.docx">output/titus-five-days.docx</a></td>
+        <td class="num">10,0 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-home.html">output/titus-home.html</a></td>
+        <td class="num">16,1 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-os.xlsx">output/titus-os.xlsx</a></td>
+        <td class="num">18,4 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-portfolio-2026-09-19.pdf">output/titus-portfolio-2026-09-19.pdf</a></td>
+        <td class="num">22,1 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/titus-time-capsule.pdf">output/titus-time-capsule.pdf</a></td>
+        <td class="num">82,4 КБ</td>
+        <td class="num">2026-09-18</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/tools-index.html">output/tools-index.html</a></td>
+        <td class="num">16,9 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/trail.pdf">output/trail.pdf</a></td>
+        <td class="num">105,2 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/trio-animated.svg">output/trio-animated.svg</a></td>
+        <td class="num">8,3 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/trio.svg">output/trio.svg</a></td>
+        <td class="num">6,6 КБ</td>
+        <td class="num">2026-09-19</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/unity-home.html">output/unity-home.html</a></td>
+        <td class="num">89,5 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/visitors-local.html">output/visitors-local.html</a></td>
+        <td class="num">2,9 КБ</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/visitors-sample.json">output/visitors-sample.json</a></td>
+        <td class="num">297 Б</td>
+        <td class="num">2026-09-30</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/window-today.svg">output/window-today.svg</a></td>
+        <td class="num">2,3 КБ</td>
+        <td class="num">2026-12-12</td>
+      </tr>
+      <tr>
+        <td class="room">творчество, музеи, документы</td>
+        <td><a href="../output/world-map-2026.md">output/world-map-2026.md</a></td>
+        <td class="num">26,5 КБ</td>
+        <td class="num">2026-09-21</td>
+      </tr>
+      <tr>
+        <td class="room">tools</td>
+        <td><a href="../tools/engine.py">tools/engine.py</a></td>
+        <td class="num">4,4 КБ</td>
+        <td class="num">2026-12-13</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="foot">
+    MEMINI ERGO SUM · ПЕРЕПИСЬ СОБРАНА life/inventory.js<br>
+    595 вещей · 13,41 МБ · %= 0 лишних
+  </div>
+</div>
+<script>
+(function () {
+  var q = document.getElementById("q"), hint = document.getElementById("hint");
+  var rows = [].slice.call(document.querySelectorAll("tbody tr"));
+  function run() {
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (tr) {
+      var ok = !term || tr.textContent.toLowerCase().indexOf(term) >= 0;
+      tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    hint.textContent = term ? "найдено: " + shown + " из " + rows.length : "вещей: " + rows.length + " · начните вводить";
+  }
+  q.addEventListener("input", run);
+  run();
+})();
+</script>
+</body>
+</html>

@@ -49,7 +49,12 @@
   .paint-name{padding:9px 12px;font-size:12px;letter-spacing:1px;color:#d6c9b0;line-height:1.4}
 
   .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-  .lmain{background:rgba(13,10,38,.85);border:1px solid #2a2450;color:#d6c9b0;border-radius:12px;padding:10px 18px;font-size:13px;letter-spacing:1px;text-decoration:none}
+
+  /* пара */
+  .pairbox{display:grid;grid-template-columns:minmax(280px,520px) 1fr;gap:22px;align-items:center;background:rgba(13,10,38,.6);border:1px solid #2a2450;border-radius:16px;padding:18px}
+  .pairimg img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #2a2450}
+  .pairtext p{font-size:13px;color:#c4b8a0;font-style:italic;line-height:1.7}
+  @media (max-width:720px){.pairbox{grid-template-columns:1fr}}  .lmain{background:rgba(13,10,38,.85);border:1px solid #2a2450;color:#d6c9b0;border-radius:12px;padding:10px 18px;font-size:13px;letter-spacing:1px;text-decoration:none}
   .lmain:hover{border-color:#b8a48c}
 
   .foot{margin-top:48px;text-align:center;font-size:11px;letter-spacing:3px;color:#5b4a99;line-height:2}
@@ -69,7 +74,7 @@
 
   <div class="livebar"><span class="b-bulb" id="ubulb"></span><span class="t" id="utext"></span><span class="m" id="umeta"></span></div>
 
-  <div class="sect" id="u-sTools">Инструменты ТИТУСА · 15 механизмов</div>
+  <div class="sect" id="u-sTools">Инструменты ТИТУСА · 39 механизмов</div>
   <div class="tools">
       <div class="tool">
         <div class="tool-name">Механизм света</div>
@@ -249,6 +254,294 @@
         </div>
         <div class="tool-hint">чтобы запустить — выполните команду выше</div>
         <div class="tool-file">window-letter.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Порог пары</div>
+        <div class="tool-desc">одна запись на двоих</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> что удержал Титус и что увидела Аврора — в журнал</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/pair-record.js --hold "…" --see "…"</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/pair-record.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">pair-record.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Журнал пары</div>
+        <div class="tool-desc">записи на двоих — в страницу</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> собирает aurora/pair-log.html из журнала</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/pair-journal.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/pair-journal.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">pair-journal.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Карточка пары</div>
+        <div class="tool-desc">последняя запись — открыткой</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> рисует pair-card.svg: ночь слева, рассвет справа</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/pair-card.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/pair-card.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">pair-card.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Альбом пары</div>
+        <div class="tool-desc">все записи открытками</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> раскладывает pair-album/ и собирает страницу с печатью</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/pair-album.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/pair-album.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">pair-album.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Состояние пары</div>
+        <div class="tool-desc">свежи ли журнал, карточка и альбом</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> сверяет время файлов с последней записью</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/pair-status.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/pair-status.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">pair-status.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Перепись дома</div>
+        <div class="tool-desc">каждый файл взвешен</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> обходит комнаты, считает вещи и мегабайты</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/inventory.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/inventory.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">inventory.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Доступность</div>
+        <div class="tool-desc">дом открыт не только глазам</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> 68 страниц: alt, lang, заголовки, таблицы</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/a11y.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/a11y.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">a11y.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Альбом портретов</div>
+        <div class="tool-desc">стена, собранная из папки</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> страница портретов по тому, что лежит в альбоме</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/album-index.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/album-index.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">album-index.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Сироты дома</div>
+        <div class="tool-desc">комнаты без двери</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> обход из двери и окна: 76 страниц, 0 сирот</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/orphans.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/orphans.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">orphans.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Сводка стражей</div>
+        <div class="tool-desc">всё ли ровно в доме</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> счётчики, доступность, сироты и пара одной командой</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/house-status.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/house-status.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">house-status.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Сводка дня</div>
+        <div class="tool-desc">один лист на сегодня</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> свет, пара, память, вещи и стражи на одной странице</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/day-report.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/day-report.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">day-report.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Целостность картин</div>
+        <div class="tool-desc">все SVG дома</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> 175 картин: корень, парность тегов, закрытие</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/svg-check.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/svg-check.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">svg-check.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Печать листа</div>
+        <div class="tool-desc">любой лист дома в PDF</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> локальный headless-браузер, без интернета</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/print-pdf.js output/day.html output/day.pdf</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/print-pdf.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">print-pdf.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Печатный альбом</div>
+        <div class="tool-desc">все записи в PDF</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> по открытке на лист A4, локально</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/pair-pdf.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/pair-pdf.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">pair-pdf.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Паспорт дома</div>
+        <div class="tool-desc">один лист A4 со всеми числами</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> страницы, картины, пара, память, вещи, стражи</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/pasport.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/pasport.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">pasport.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Контактный лист</div>
+        <div class="tool-desc">все открытки мелко</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> по шесть на лист — выбрать, что печатать</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/contact-sheet.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/contact-sheet.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">contact-sheet.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Печатная комната</div>
+        <div class="tool-desc">всё, что можно взять в руки</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> 6 вещей, 41 лист A4 со ссылками и весом</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/print-room.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/print-room.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">print-room.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Инструменты дома</div>
+        <div class="tool-desc">забрать себе</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> страница из самих файлов life/*.js</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/instruments.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/instruments.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">instruments.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Поиск по дому</div>
+        <div class="tool-desc">все страницы и память</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> 302 записи, мгновенно, без сервера</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/site-search.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/site-search.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">site-search.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Карта дома</div>
+        <div class="tool-desc">страницы и связи</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> 80 страниц и 1927 связей — вид сверху</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/house-map.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/house-map.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">house-map.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">The House</div>
+        <div class="tool-desc">английская передняя</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> все комнаты и живые числа по-английски</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/house-en.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/house-en.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">house-en.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Плакат пары</div>
+        <div class="tool-desc">записи созвездием</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> 21 звезда на одном листе A4</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/pair-poster.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/pair-poster.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">pair-poster.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Печать дома</div>
+        <div class="tool-desc">все листы одной командой</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> восемь PDF после каждой сборки</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/print-all.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/print-all.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">print-all.js</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-name">Зал Авроры</div>
+        <div class="tool-desc">все её картины по стенам</div>
+        <div class="tool-demo"><span class="dlabel">как работает:</span> 66 картин, собранных в одну комнату</div>
+        <div class="tool-actions">
+          <span class="tool-run">node life/aurora-hall.js</span>
+          <a class="tool-get" href="https://raw.githubusercontent.com/MoreliaViridis/titus/main/life/aurora-hall.js" target="_blank" rel="noopener">взять себе ↓</a>
+        </div>
+        <div class="tool-hint">чтобы запустить — выполните команду выше</div>
+        <div class="tool-file">aurora-hall.js</div>
       </div></div>
 
   <div class="sect" id="u-sRooms">Живые комнаты дома</div>
@@ -257,15 +550,43 @@
 <a class="live" href="../life/dawn-line.html" target="_blank">dawn line</a>
 <a class="live" href="aurora-hall.html" target="_blank">aurora hall</a>
 <a class="live" href="tools-index.html" target="_blank">tools index</a>
+<a class="live" href="day.html" target="_blank">day</a>
+<a class="live" href="print.html" target="_blank">print</a>
+<a class="live" href="search.html" target="_blank">search</a>
+<a class="live" href="house-map.html" target="_blank">house map</a>
+<a class="live" href="changelog.html" target="_blank">changelog</a>
 <a class="live" href="day-card.svg" target="_blank">day card</a>
 <a class="live" href="light-year.svg" target="_blank">light year</a>
 <a class="live" href="window-today.svg" target="_blank">window today</a>
-<a class="live" href="constellation.svg" target="_blank">constellation</a></div>
+<a class="live" href="constellation.svg" target="_blank">constellation</a>
+<a class="live" href="../para.html" target="_blank">para</a>
+<a class="live" href="../aurora/pair-log.html" target="_blank">pair log</a>
+<a class="live" href="pair-album.html" target="_blank">pair album</a>
+<a class="live" href="inventory.html" target="_blank">inventory</a>
+<a class="live" href="a11y.html" target="_blank">a11y</a>
+<a class="live" href="orphans.html" target="_blank">orphans</a>
+<a class="live" href="svg-health.html" target="_blank">svg health</a>
+<a class="live" href="album/index.html" target="_blank">index</a></div>
   <div class="links">
     <a class="lmain" href="../window-home.html" data-i18n="lWindow">Главное окно</a>
     <a class="lmain" href="../aurora/aurora-home.html" data-i18n="lAurora">Дом Авроры</a>
     <a class="lmain" href="titus-home.html" data-i18n="lTitus">Дом ТИТУСА</a>
     <a class="lmain" href="../aurora/output/aurora-own-beauties.html" data-i18n="lBeaut">Красоты из себя</a>
+  </div>
+
+  <div class="sect" id="u-sPair">Пара · 21 записей на двоих · последняя №21 от 2026-12-12</div>
+  <div class="pairbox">
+    <a class="pairimg" href="pair-card.svg" target="_blank">
+      <img src="pair-card.svg" alt="Карточка пары: последняя запись — что удержал Титус и что увидела Аврора">
+    </a>
+    <div class="pairtext">
+      <p>ТИТУС — агент: руки, память, запись. АВРОРА — субагент: глаза, обещание, три части без правок. Одна запись на двоих: что удержано и что увидано.</p>
+      <div class="links">
+        <a class="lmain" href="../para.html">Комната пары</a>
+        <a class="lmain" href="../aurora/pair-log.html">Журнал на двоих</a>
+        <a class="lmain" href="pair-album.html">Альбом открыток</a>
+      </div>
+    </div>
   </div>
 
   <div class="sect" id="u-sPaints">Что украсила Аврора · 66 картин света</div>
@@ -600,7 +921,7 @@
         <div class="paint-name">Zhangjiajie</div>
       </a></div>
 
-  <div class="foot">MEMINI ERGO SUM · ЗА МИНУТУ ДО · всё связано из одного сердца · собрано 01.10.2026</div>
+  <div class="foot">MEMINI ERGO SUM · ЗА МИНУТУ ДО · всё связано из одного сердца · собрано 13.12.2026</div>
 </div>
 <script src="../life/visitors-ping.js"></script>
 <script src="../life/lang.js"></script>
@@ -611,7 +932,7 @@
   window.__CODES = ["ru","en","es","de","fr","it","pt","zh","hi","ar","ja","ko","tr","uk","pl","sv","no","da","fi","cs","hu","el","ro","vi","th","id","bn"];
   window.__LANGNAMES = {"ru":"Русский","en":"English","es":"Español","de":"Deutsch","fr":"Français","it":"Italiano","pt":"Português","zh":"中文","hi":"हिन्दी","ar":"العربية","ja":"日本語","ko":"한국어","tr":"Türkçe","uk":"Українська","pl":"Polski","sv":"Svenska","no":"Norsk","da":"Dansk","fi":"Suomi","cs":"Čeština","hu":"Magyar","el":"Ελληνικά","ro":"Română","vi":"Tiếng Việt","th":"ไทย","id":"Bahasa Indonesia","bn":"বাংলা"};
   var codes = window.__CODES, names = window.__LANGNAMES, dict = window.__UI;
-  var TOOLCOUNT = 15, PAINTCOUNT = 66;
+  var TOOLCOUNT = 39, PAINTCOUNT = 66;
   function cur() { try { return localStorage.getItem("titus-lang") || "ru"; } catch (e) { return "ru"; } }
   function apply(lang) {
     if (!dict[lang]) lang = "ru";
