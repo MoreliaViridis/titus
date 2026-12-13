@@ -144,11 +144,23 @@ function writePageEn(rows, bad) {
   const esc = (s) =>
     String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const date = new Date().toISOString().slice(0, 10);
+  // На английской доске ведём туда, где действительно есть английская страница
+  const enHref = (h) => {
+    if (!h || !/\.html$/.test(h)) return h;
+    const base = h.replace(/\.html$/, "-en.html");
+    const abs = h.startsWith("../") ? path.join(ROOT, h) : path.join(ROOT, "output", h);
+    const twin = abs.replace(/\.html$/, "-en.html");
+    try {
+      return fs.existsSync(twin) ? h.replace(/\.html$/, "-en.html") : h;
+    } catch (e) {
+      return h;
+    }
+  };
   const items = rows
     .map(
       (r) => `      <li class="row ${r.ok ? "ok" : "wait"}">
         <span class="mark">${r.ok ? "OK" : "WAIT"}</span>
-        <span class="name">${esc(EN_NAMES[r.name] || r.name)}</span>
+        <span class="name">${r.href ? `<a href="${enHref(r.href)}">${esc(EN_NAMES[r.name] || r.name)}</a>` : esc(EN_NAMES[r.name] || r.name)}</span>
         <span class="val">${esc(toEn(r.val))}</span>
       </li>`
     )
