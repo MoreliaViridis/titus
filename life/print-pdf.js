@@ -25,20 +25,33 @@ function renderPdf(pageAbs, outAbs) {
   const browser = findBrowser();
   if (!browser) throw new Error("Не найден браузер для печати (Edge или Chrome)");
   const url = "file:///" + pageAbs.replace(/\\/g, "/").replace(/ /g, "%20");
-  execFileSync(
-    browser,
-    [
-      "--headless=new",
-      "--disable-gpu",
-      "--no-sandbox",
-      "--no-pdf-header-footer",
-      "--virtual-time-budget=4000",
-      `--print-to-pdf=${outAbs}`,
-      url,
-    ],
-    { stdio: ["ignore", "pipe", "pipe"], timeout: 180000 }
-  );
-  if (!fs.existsSync(outAbs)) throw new Error("PDF не появился: " + outAbs);
+  const args = [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-sandbox",
+    "--no-pdf-header-footer",
+    "--virtual-time-budget=4000",
+    `--print-to-pdf=${outAbs}`,
+    url,
+  ];
+
+  // Один лист — не больше 90 секунд; зависший браузер не должен держать сборку
+  let lastError = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      fs.rmSync(outAbs, { force: true });
+      execFileSync(browser, args, {
+        stdio: ["ignore", "pipe", "pipe"],
+        timeout: attempt === 1 ? 90000 : 120000,
+      });
+      if (!fs.existsSync(outAbs)) throw new Error("PDF не появился: " + outAbs);
+      lastError = null;
+      break;
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  if (lastError) throw lastError;
   const size = fs.statSync(outAbs).size;
   const buf = fs.readFileSync(outAbs);
   const pages = (buf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
