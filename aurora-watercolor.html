@@ -68,13 +68,16 @@
   @media (prefers-reduced-motion: reduce) {
     .pencil.draw * { animation-duration: .01s; animation-delay: 0s !important; }
   }
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">к содержанию →</a>
 
 <h1 class="title">Рассвет Авроры · акварель, рисованная вектором</h1>
 
-<div class="stageWrap">
+<div class="stageWrap" id="main" role="main">
   <div id="stage" class="stage" tabindex="0" role="img" aria-label="Векторная акварель рассвета: дом на холме, река со светом, солнце; карандашный набросок заливается светом по касанию">
     <svg viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice">
       <defs>

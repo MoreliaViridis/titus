@@ -37,15 +37,18 @@
   .nav button:hover{background:#33281f}
   .counter{color:#c9b9a4;font-size:13px}
   @media (prefers-reduced-motion:reduce){.pencil.draw *{animation-duration:.01s;animation-delay:0s!important}}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">к содержанию →</a>
 <header>
   <h1 class="title">Галерея Авроры</h1>
   <div class="sub">20 картин · карандаш, залитый светом · коснись картины · <a href="output/aurora-hall.html" style="color:#c9b9a4">все 66 картин — в зале Авроры</a></div>
 </header>
 <div class="bar" id="thumbs"></div>
-<div class="stage" id="stage" tabindex="0" aria-label="Картина Авроры">
+<div class="stage" id="stage" tabindex="0" aria-label="Картина Авроры" role="main">
   <svg id="svgMain" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice">
     <defs id="defsMain"></defs>
     <g id="colorWrap"><g id="colorLayer"></g></g>
