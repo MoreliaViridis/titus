@@ -50,6 +50,12 @@ const FAST = [
   ["memory-sync.js", []],
   ["pair-index.js", []],
   ["house-status.js", []],
+  ["light-journal.js", []],
+  ["past-light.js", []],
+  ["window-letter.js", []],
+  ["year-of-light.js", []],
+  ["remind.js", []],
+  ["aurora-hall.js", []],
 ];
 
 const FULL = [
