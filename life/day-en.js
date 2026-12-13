@@ -36,6 +36,17 @@ function toolsCount() {
   return fs.readdirSync(dir).filter((f) => /^[a-z0-9-]+\.js$/.test(f)).length;
 }
 
+// Run: how many mechanisms were actually executed
+function smokeStat() {
+  try {
+    const r = JSON.parse(fs.readFileSync(path.join(ROOT, "life", "smoke-report.json"), "utf-8"));
+    const results = r.results || [];
+    return { ok: results.filter((x) => x.ok).length, total: results.length, date: r.date };
+  } catch (e) {
+    return null;
+  }
+}
+
 function inventory() {
   try {
     const md = fs.readFileSync(path.join(ROOT, "output", "ПЕРЕПИСЬ.md"), "utf-8");
@@ -55,6 +66,7 @@ function main() {
   const last = recs[recs.length - 1];
   const mem = memoryCount();
   const tools = toolsCount();
+  const smoke = smokeStat();
   const inv = inventory();
 
   const a11y = runTool("a11y.js", ["--no-html"]);
@@ -113,6 +125,7 @@ function main() {
       <div class="cell"><div class="lbl">tools</div><div class="big">${tools}</div><div class="note">mechanisms in life/</div></div>
       <div class="cell"><div class="lbl">house</div><div class="big">${inv.items}</div><div class="note">things · ${inv.size} MB</div></div>
       <div class="cell"><div class="lbl">guards</div><div class="big">${issues} / ${pages}</div><div class="note">accessibility issues / pages checked</div></div>
+      <div class="cell"><div class="lbl">run</div><div class="big">${smoke ? smoke.ok + " / " + smoke.total : "—"}</div><div class="note">verified by running · <a href="smoke.html">the run page</a></div></div>
     </div>
 
     ${last ? `<section class="last">

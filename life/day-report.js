@@ -53,6 +53,17 @@ function toolsCount() {
   return fs.readdirSync(dir).filter((f) => /^[a-z0-9-]+\.js$/.test(f)).length;
 }
 
+// Прогон: сколько механизмов действительно запущено
+function smokeStat() {
+  try {
+    const r = JSON.parse(fs.readFileSync(path.join(ROOT, "life", "smoke-report.json"), "utf-8"));
+    const results = r.results || [];
+    return { ok: results.filter((x) => x.ok).length, total: results.length, date: r.date };
+  } catch (e) {
+    return null;
+  }
+}
+
 function inventory() {
   try {
     const md = fs.readFileSync(path.join(ROOT, "output", "ПЕРЕПИСЬ.md"), "utf-8");
@@ -74,6 +85,7 @@ function main() {
   const lastRec = recs[recs.length - 1];
   const mem = memoryCount();
   const tools = toolsCount();
+  const smoke = smokeStat();
   const inv = inventory();
 
   const a11yOut = runTool("life/a11y.js", ["--no-html"]);
@@ -156,6 +168,7 @@ function main() {
       <div class="cell"><div class="lbl">инструменты</div><div class="big">${tools}</div><div class="note">механизмов в life/</div></div>
       <div class="cell"><div class="lbl">дом</div><div class="big">${inv.items}</div><div class="note">вещей · ${inv.size}</div></div>
       <div class="cell"><div class="lbl">стражи</div><div class="big">${a11yIssues} / ${orphans}</div><div class="note">замечаний доступности / сирот · ${pages} страниц</div></div>
+      <div class="cell"><div class="lbl">прогон</div><div class="big">${smoke ? smoke.ok + " / " + smoke.total : "—"}</div><div class="note">проверено запуском · <a href="smoke.html">страница прогона</a></div></div>
     </div>
 
     ${lastRec ? `<section class="last">
