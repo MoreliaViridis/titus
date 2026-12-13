@@ -39,10 +39,13 @@
 
   .foot { text-align: center; margin-top: 52px; color: #6a5570; font-size: 12px; letter-spacing: 3px; line-height: 2; }
   .foot a { color: #b8a48c; text-decoration: none; }
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">к содержанию →</a>
+<div class="wrap" id="main" role="main">
   <div class="mast">
     <h1>ТРОПА</h1>
     <div class="sub">прогулка по дому · не потеряться · шаг за шагом</div></div>
