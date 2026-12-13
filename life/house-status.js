@@ -148,11 +148,15 @@ function main() {
   } catch (e) {}
   const smokeResults = (smoke && smoke.results) || [];
   const smokeOk = smokeResults.filter((r) => r.ok).length;
+  const allTools = fs.readdirSync(path.join(ROOT, "life")).filter((f) => /^[a-z0-9-]+\.js$/.test(f)).length;
+  const coverage = allTools ? Math.round((smokeResults.length / allTools) * 100) : 0;
   rows.push({
     ok: smokeResults.length > 0 && smokeOk === smokeResults.length,
     name: "прогон механизмов",
     href: "smoke.html",
-    val: smoke ? `${smokeOk} из ${smokeResults.length} · ${smoke.date}` : "прогона ещё не было",
+    val: smoke
+      ? `${smokeOk} из ${smokeResults.length} · покрытие ${coverage}% из ${allTools} · ${smoke.date}`
+      : "прогона ещё не было",
   });
 
   const svg = run("life/svg-check.js", ["--no-html"]);
