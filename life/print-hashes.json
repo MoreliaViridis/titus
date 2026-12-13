@@ -2,13 +2,13 @@
   "output/pair-album.html": "9c95759d2aca5f3297a9781bc05b68efb15c95bf",
   "aurora/pair-log.html": "eb3899222a76b6569822f84ab0ec76faa61502eb",
   "output/contact-sheet.html": "fabf6b5a2d9f3e947901f6e5a04d5ab0445ba591",
-  "output/instruments.html": "24d5ebab4b232e01fba0550946a8f42a40090d8c",
-  "output/day.html": "15567e4c5d4b7e6daebc17b18145df040b5b55a0",
+  "output/instruments.html": "6d9a4a54d67393d37ea6171cbbedf91226259485",
+  "output/day.html": "20f0db3b58c974cb9dbcc54f50271372508a3595",
   "output/pasport.html": "dd932cf8baa57278b6ffa8cff705f85bf4fb926a",
   "output/pair-poster.html": "3411da5543376c8b0be20fa118fcd44c81821eb3",
   "output/house-map.html": "d24db2238bc2a35452e74ed6819c5bcfe7bc1e3a",
   "output/pair-index.html": "ba2dc768371ea5657a45ac0789199c8dc2987ade",
-  "output/changelog.html": "3f74ce32086375881c34c1d31880669bd56b0f17",
+  "output/changelog.html": "a5132da94783e6b68bc58ae470a5b543b895429a",
   "output/room-of-today.html": "4ff6beeb20124702a5ee57c6268a8c6cf48fbd3a",
   "output/room-of-today-en.html": "169e2ca18ef256abba037cf3edabd0586737cb83",
   "output/smoke.html": "67fe91dd03d6d70b98ebc5f55836d5412a204b77",
@@ -17,5 +17,5 @@
   "output/status.html": "0a09b7361191bd76a1296bed5f8879ba47a60135",
   "trail.html": "2a1b8bae6c691e44b9be7ce118759d976aae5abb",
   "output/day-2026-12-12.html": "87ff6f1d33873e78367f6e17bfe27e443f292341",
-  "output/day-2026-12-13.html": "270be7e5dbb14bdca2835bfec418efdd6f4258bf"
+  "output/day-2026-12-13.html": "e893142b61b2c0efd269b1e1754e2efb830c5fdf"
 }

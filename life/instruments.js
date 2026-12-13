@@ -121,6 +121,8 @@ function main() {
   #q:focus{outline:none;border-color:#8f7a6a}
   .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
@@ -134,7 +136,8 @@ function main() {
       <p class="count">проверено запуском: ${ranOk} из ${items.length}${report ? " · " + esc(report.date) : " · прогона ещё не было"} · <a href="smoke.html">отчёт прогона →</a></p>
   </header>
 
-  <main>
+  <a class="skip" href="#main">к содержанию →</a>
+<main id="main">
     <input id="q" type="search" placeholder="найти механизм по имени, файлу или команде…" aria-label="Поиск по инструментам" autocomplete="off">
     <div id="hint" class="hint" aria-live="polite"></div>
     <div class="grid">

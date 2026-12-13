@@ -36,6 +36,8 @@
   a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
   .foot{margin-top:34px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
@@ -47,13 +49,14 @@
     <div class="band"></div>
   </header>
 
-  <main>
+  <a class="skip" href="#main">к содержанию →</a>
+<main id="main">
     <div class="grid">
-      <div class="cell"><div class="lbl">свет</div><div class="big">-14.2°</div><div class="note">солнце над окном · ночь</div></div>
+      <div class="cell"><div class="lbl">свет</div><div class="big">-15.2°</div><div class="note">солнце над окном · ночь</div></div>
       <div class="cell"><div class="lbl">пара</div><div class="big">22 записей</div><div class="note">последняя №22 · 2026-12-13</div></div>
       <div class="cell"><div class="lbl">память</div><div class="big">215</div><div class="note">записей в открытой базе</div></div>
       <div class="cell"><div class="lbl">инструменты</div><div class="big">63</div><div class="note">механизмов в life/</div></div>
-      <div class="cell"><div class="lbl">дом</div><div class="big">616</div><div class="note">вещей · 14,47 МБ</div></div>
+      <div class="cell"><div class="lbl">дом</div><div class="big">616</div><div class="note">вещей · 14,49 МБ</div></div>
       <div class="cell"><div class="lbl">стражи</div><div class="big">0 / 0</div><div class="note">замечаний доступности / сирот · 93 страниц</div></div>
       <div class="cell"><div class="lbl">прогон</div><div class="big">48 / 48</div><div class="note">проверено запуском · <a href="smoke.html">страница прогона</a></div></div>
     </div>

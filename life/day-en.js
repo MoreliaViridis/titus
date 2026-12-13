@@ -106,6 +106,8 @@ function main() {
   a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
   .foot{margin-top:34px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
@@ -117,7 +119,8 @@ function main() {
     <div class="band"></div>
   </header>
 
-  <main>
+  <a class="skip" href="#main">skip to content →</a>
+<main id="main">
     <div class="grid">
       <div class="cell"><div class="lbl">light</div><div class="big">${Math.round(st.alt * 10) / 10}°</div><div class="note">sun over the window · ${st.phase}</div></div>
       <div class="cell"><div class="lbl">pair</div><div class="big">${recs.length}</div><div class="note">${last ? "latest №" + last.n + " · " + last.date : "journal is empty"} · ${Math.max(0, GOAL - recs.length)} to the threshold</div></div>
