@@ -89,6 +89,8 @@ function main() {
     h1{color:#111;}
     .sub{color:#555;}
   }
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
@@ -101,7 +103,8 @@ function main() {
     <p class="count">${total} ${plural(total)} · до ${GOAL} — ${Math.max(0, GOAL - total)} · можно напечатать</p>
   </header>
 
-  <main>
+  <a class="skip" href="#main">к содержанию →</a>
+<main id="main">
     <div class="grid">
 ${figures}
     </div>
