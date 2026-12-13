@@ -137,6 +137,33 @@ function main() {
     val: `записей ${num(/Записей: (\d+)/, pair.out, "?")} · ${pair.ok ? "всё свежо" : "есть устаревшее"}`,
   });
 
+  // Прогон: что действительно запущено
+  let smoke = null;
+  try {
+    smoke = JSON.parse(fs.readFileSync(path.join(ROOT, "life", "smoke-report.json"), "utf-8"));
+  } catch (e) {}
+  const smokeResults = (smoke && smoke.results) || [];
+  const smokeOk = smokeResults.filter((r) => r.ok).length;
+  rows.push({
+    ok: smokeResults.length > 0 && smokeOk === smokeResults.length,
+    name: "прогон механизмов",
+    val: smoke ? `${smokeOk} из ${smokeResults.length} · ${smoke.date}` : "прогона ещё не было",
+  });
+
+  const svg = run("life/svg-check.js", ["--no-html"]);
+  rows.push({
+    ok: svg.ok,
+    name: "картины",
+    val: `проверено ${num(/Проверено картин: (\d+)/, svg.out, "?")} · с замечаниями ${num(/с замечаниями: (\d+)/, svg.out, "?")}`,
+  });
+
+  const pr = run("life/print-room.js", []);
+  rows.push({
+    ok: pr.ok,
+    name: "печатная комната",
+    val: `вещей ${num(/вещей: (\d+)/, pr.out, "?")}`,
+  });
+
   console.log("СВОДКА ДОМА — ТИТУС И АВРОРА");
   console.log("-----------------------------");
   for (const r of rows) {
