@@ -480,6 +480,7 @@ function build() {
     ["прогон (страница)", "life/smoke-page.js"],
     ["самопроверка сервера", "life/deploy-page.js"],
     ["карта сайта для людей", "life/site-index.js"],
+    ["лента дома (RSS)", "life/feed.js"],
     ["словарь дома", "life/glossary.js"],
     ["состояние дома", "life/house-status.js"],
     ["плакат пары", "life/pair-poster.js"],
@@ -616,7 +617,7 @@ function checkRootOrder() {
     "index.html", "window-home.html", "trail.html", "para.html", "para-en.html",
     "reader.html", "viewer.html", "gallery.html", "contact.html", "invite-ai.html",
     "aurora-watercolor.html", "README.md", "memory.md", "diary.md", "ПАРА.md",
-    "robots.txt", "sitemap.xml", ".gitignore",
+    "robots.txt", "sitemap.xml", "feed.xml", ".gitignore",
   ]);
   const allowedDirs = new Set([
     "aurora", "docs", "img", "lang", "letters", "life", "output", "tools", "titus-five-days-verify",

@@ -61,6 +61,7 @@ const FAST = [
   ["i18n.js", []],
   ["life-cycle.js", []],
   ["site-index.js", []],
+  ["feed.js", []],
 ];
 
 const FULL = [
