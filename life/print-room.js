@@ -20,6 +20,7 @@ const ITEMS = [
   { file: "output/changelog.pdf", title: "Хроника дома", desc: "84 коммита: что и когда было сделано", tool: "node life/print-pdf.js output/changelog.html output/changelog.pdf" },
   { file: "output/room-of-today.pdf", title: "Комната дня", desc: "одна комната, выбранная сегодня; завтра будет другая", tool: "node life/print-pdf.js output/room-of-today.html output/room-of-today.pdf" },
   { file: "output/room-of-today-en.pdf", title: "Room of the day", desc: "the same room, in English — one room for today", tool: "node life/print-pdf.js output/room-of-today-en.html output/room-of-today-en.pdf" },
+  { file: "output/smoke.pdf", title: "Прогон механизмов", desc: "что действительно запущено: дата, успех, время", tool: "node life/print-pdf.js output/smoke.html output/smoke.pdf" },
   { file: "output/trail.pdf", title: "Тропа по дому", desc: "одиннадцать шагов от двери до читальни", tool: "node life/print-pdf.js trail.html output/trail.pdf" },
 ];
 

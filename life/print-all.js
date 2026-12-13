@@ -22,6 +22,7 @@ const JOBS = [
   ["output/changelog.html", "output/changelog.pdf"],
   ["output/room-of-today.html", "output/room-of-today.pdf"],
   ["output/room-of-today-en.html", "output/room-of-today-en.pdf"],
+  ["output/smoke.html", "output/smoke.pdf"],
   ["trail.html", "output/trail.pdf"],
 ];
 
