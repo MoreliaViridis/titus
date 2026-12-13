@@ -142,6 +142,7 @@ function main() {
       <a href="house-map.html">Map</a>
       <a href="room-of-today-en.html">Room of the day</a>
       <a href="glossary.html">Glossary</a>
+      <a href="status.html">Status</a>
     </nav>
   </main>
 
