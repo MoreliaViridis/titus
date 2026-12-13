@@ -101,6 +101,7 @@ ${items}
     <a href="orphans.html">сироты</a> ·
     <a href="instruments.html">инструменты</a> ·
     <a href="deploy.html">самопроверка сервера</a> ·
+    <a href="site-index.html">карта сайта</a> ·
     <a href="../index.html">дверь</a>
   </div>
 </main>
