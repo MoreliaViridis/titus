@@ -91,8 +91,12 @@ function main() {
   .p{color:#8f7a6a;font-size:11px;letter-spacing:2px}
   .meta{font-size:11px;color:#5b4a99;font-style:italic;line-height:1.6}
   .foot{text-align:center;margin-top:36px;color:#5b4a99;font-size:11px;letter-spacing:3px}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style></head>
-<body><div class="w">
+<body>
+<a class="skip" href="#main">к содержанию →</a>
+<div class="w" id="main" role="main">
   <h1>УКАЗАТЕЛЬ ДОМА</h1>
   <div class="sub">тринадцать инструментов окна · чтобы никто не терялся</div>
   <div class="list">${rows}</div>
