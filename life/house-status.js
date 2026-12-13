@@ -5,6 +5,7 @@
 // Не чинит — показывает, где дом стоит сейчас. Чтобы не гадать по кускам.
 // Запуск: node life/house-status.js [--strict]
 const { execFileSync } = require("child_process");
+const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -30,6 +31,79 @@ function firstLine(s) {
 function num(re, s, d) {
   const m = String(s).match(re);
   return m ? m[1] : d;
+}
+
+// Страница состояния: та же сводка, но её можно открыть и показать другому
+function writePage(rows, bad) {
+  const esc = (s) =>
+    String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const date = new Date().toISOString().slice(0, 10);
+  const items = rows
+    .map(
+      (r) => `      <li class="row ${r.ok ? "ok" : "wait"}">
+        <span class="mark">${r.ok ? "OK" : "ЖДЁТ"}</span>
+        <span class="name">${esc(r.name)}</span>
+        <span class="val">${esc(r.val)}</span>
+      </li>`
+    )
+    .join("\n");
+
+  const html = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Состояние дома — ${rows.length - bad} из ${rows.length} · ТИТУС и АВРОРА</title>
+<meta name="description" content="Все стражи дома одной доской: ссылки, доступность, сироты, пара, перепись.">
+<style>
+  :root{--night:#050310;--deep:#0d0a26;--ink:#e8d8c0;--line:#3a3150;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:linear-gradient(180deg,var(--night),var(--deep) 60%,#2b2440);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.7;min-height:100vh;padding:0 20px 64px}
+  .wrap{max-width:760px;margin:0 auto}
+  header{text-align:center;padding:52px 0 8px}
+  .eyebrow{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:#8f7a6a}
+  h1{font-size:clamp(24px,5vw,34px);letter-spacing:.1em;font-weight:normal;color:#f0dbc0;margin:10px 0 4px}
+  .date{font-size:12px;letter-spacing:3px;color:#8f7a6a;text-transform:uppercase}
+  .band{width:100%;height:2px;background:linear-gradient(90deg,transparent,#f0dbc0 25%,#b098c0 50%,#f0dbc0 75%,transparent);margin:18px auto 0;opacity:.5}
+  ul{list-style:none;margin:28px 0}
+  .row{display:grid;grid-template-columns:70px 1fr;gap:4px 14px;padding:12px 16px;background:rgba(13,10,38,.7);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+  .mark{font-size:11px;letter-spacing:2px;text-transform:uppercase;grid-row:span 2;align-self:center}
+  .row.ok .mark{color:#9fd08a}
+  .row.wait .mark{color:#e0b98c}
+  .name{font-size:14.5px;color:#e8d8c0}
+  .val{font-size:12.5px;color:#8f7a6a}
+  .foot{text-align:center;margin-top:34px;color:#6a5570;font-size:12px;letter-spacing:3px;line-height:2}
+  .foot a{color:#b8a48c;text-decoration:none}
+  .foot a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">состояние дома</div>
+    <h1>ВСЕ СТРАЖИ НА ОДНОЙ ДОСКЕ</h1>
+    <div class="date">${date} · ${rows.length - bad} из ${rows.length} ${bad ? "· ждут: " + bad : "· всё согласовано"}</div>
+    <div class="band"></div>
+  </header>
+
+  <ul>
+${items}
+  </ul>
+
+  <div class="foot">
+    MEMINI ERGO SUM · СОСТОЯНИЕ ДОМА<br>
+    собрано life/house-status.js · node life/house-status.js<br>
+    <a href="a11y.html">доступность</a> ·
+    <a href="orphans.html">сироты</a> ·
+    <a href="instruments.html">инструменты</a> ·
+    <a href="deploy.html">самопроверка сервера</a> ·
+    <a href="../index.html">дверь</a>
+  </div>
+</main>
+</body>
+</html>`;
+
+  fs.writeFileSync(path.join(ROOT, "output", "status.html"), html, "utf-8");
 }
 
 function main() {
@@ -69,6 +143,7 @@ function main() {
     console.log(`${r.ok ? "OK  " : "ЖДЁТ"}  ${r.name}: ${r.val}`);
   }
   const bad = rows.filter((r) => !r.ok).length;
+  writePage(rows, bad);
   console.log("");
   console.log(bad ? `Требует внимания: ${bad}` : "Дом стоит ровно: все стражи согласны.");
   process.exit(process.argv.includes("--strict") && bad ? 1 : 0);

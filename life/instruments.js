@@ -148,6 +148,7 @@ ${cards}
       <a href="day.html">Сводка дня</a>
       <a href="deploy.html">Самопроверка сервера</a>
       <a href="glossary.html">Словарь дома</a>
+      <a href="status.html">Состояние дома</a>
     </nav>
   </main>
 
