@@ -137,7 +137,7 @@ function toEn(v) {
     .replace(/^вещей (\d+)$/, "items $1")
     .replace(/^(\d+) из (\d+) адресов$/, "$1 of $2 addresses")
     .replace(/^(\d+) из (\d+) · последняя (.*)$/, "$1 of $2 · latest $3")
-    .replace(/^слов (\d+) · страницы RU и EN · лента (есть|нет)$/, "words $1 · pages RU and EN · feed $2");
+    .replace(/^слов (\d+) · страницы RU и EN · лента (есть|нет)$/, (m, n, s) => `words ${n} · pages RU and EN · feed ${s === "есть" ? "present" : "absent"}`);
 }
 
 function writePageEn(rows, bad) {

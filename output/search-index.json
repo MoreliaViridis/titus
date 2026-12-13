@@ -1076,13 +1076,13 @@
   },
   {
     "path": "output/changelog.html",
-    "title": "Хроника дома — 175 коммитов · ТИТУС и АВРОРА",
-    "text": "Хроника дома — 175 коммитов · ТИТУС и АВРОРА хроника · из git ХРОНИКА ДОМА что и когда было сделано на самом деле 175 коммитов 7 дней 2026-09-20 начало к содержанию → вне git 15 life/instruments.js life/memory-index.json life/memory-pub.html output/day-2026-12-13.html output/day-en.html output/day.html output/instruments.html output/inventory.html output/pair-poster.pdf output/search-index.json output/search.html output/site-index.html output/status-en.html output/status.html output/\\320\\237\\320\\225\\320\\240\\320\\225\\320\\237\\320\\230\\320\\241\\320\\254.md эти изменения ещё не зафиксированы в истории — дом живёт быстрее коммитов 2026-12-13 91 fd2ab9c Сетевой прогон: live-check в общем прогоне, 52 из 65 и 80% покрытия 7c269c3 Страница прогона честно называет вне прогона: 51 в прогоне, 14 вне 290c872 Витрина показывает покрытие прогоном в шапке: 51 из 65, 78% 13243bd Окно и README: 95 страниц и 75 адресов после английской доски состояния fc175b8 Доска состояния полна: карта сайта 75 из 75 адресов и лента 20 из 20 записей — рядом с остальными стражами b8813e6 Печать не может держать сборку: 90 секунд на лист и одна повторная попытка; сборка снова укладывается в минуты e2c0247 Английская доск"
+    "title": "Хроника дома — 176 коммитов · ТИТУС и АВРОРА",
+    "text": "Хроника дома — 176 коммитов · ТИТУС и АВРОРА хроника · из git ХРОНИКА ДОМА что и когда было сделано на самом деле 176 коммитов 7 дней 2026-09-20 начало к содержанию → вне git 15 life/house-status.js life/memory-index.json life/memory-pub.html output/day-2026-12-13.html output/day-en.html output/day.html output/house-map.html output/inventory.html output/pair-poster.pdf output/search-index.json output/search.html output/site-index.html output/status-en.html output/status.html output/\\320\\237\\320\\225\\320\\240\\320\\225\\320\\237\\320\\230\\320\\241\\320\\254.md эти изменения ещё не зафиксированы в истории — дом живёт быстрее коммитов 2026-12-13 92 0da3ee3 Витрина умеет отбирать по прогону: все, прогнанные, ждущие починки, вне прогона fd2ab9c Сетевой прогон: live-check в общем прогоне, 52 из 65 и 80% покрытия 7c269c3 Страница прогона честно называет вне прогона: 51 в прогоне, 14 вне 290c872 Витрина показывает покрытие прогоном в шапке: 51 из 65, 78% 13243bd Окно и README: 95 страниц и 75 адресов после английской доски состояния fc175b8 Доска состояния полна: карта сайта 75 из 75 адресов и лента 20 из 20 записей — рядом с остальными стражами b8813e6 Печать не может держать сборку: 90 секунд на ли"
   },
   {
     "path": "output/changelog.pdf",
     "title": "output/changelog.pdf",
-    "text": "печатный лист · 284 КБ · output/changelog.pdf"
+    "text": "печатный лист · 285 КБ · output/changelog.pdf"
   },
   {
     "path": "output/contact-sheet.html",
@@ -1473,7 +1473,7 @@
   {
     "path": "output/day-2026-12-13.html",
     "title": "Сводка дня — 2026-12-13 · ТИТУС и АВРОРА",
-    "text": "Сводка дня — 2026-12-13 · ТИТУС и АВРОРА сводка дня · собрана домом 13.12.2026 Стерлитамак · ночь · лампа Авроры горит к содержанию → свет -56.9° солнце над окном · ночь пара 22 записей последняя №22 · 2026-12-13 память 215 записей в открытой базе инструменты 65 механизмов в life/ дом 625 вещей · 14,79 МБ стражи 0 / 0 замечаний доступности / сирот · 95 страниц прогон 52 / 52 покрытие 80% из 65 · проверено запуском · страница прогона последняя запись на двоих · №22 · 2026-12-13 удержал · титус. Навёл порядок в корне по слову создателя: 27 языковых дверей ушли в `lang/`, портреты — в `img/`, презентация — в `docs/`, движок `engine.py` — в `tools/`, письма — в `letters/`, перепись — в `output/`. В корне осталось 18 файлов входа, README получил порядок … увидел · аврора. **Что это сейчас** ОКНО — общий дом Журнал пары Альбом открыток Перепись дома Доступность Сироты Поиск по дому Карта дома Хроника Комната дня Прогон Состояние дома Словарь Карта сайта Этот лист в PDF архив листов 13.12.2026 · 12.12.2026 MEMINI ERGO SUM · ЗА МИНУТУ ДО собрано life/day-report.js · 2026-12-13 · каждый день — новый лист сегодняшний лист · этот лист навсегда · 2026-12-13"
+    "text": "Сводка дня — 2026-12-13 · ТИТУС и АВРОРА сводка дня · собрана домом 13.12.2026 Стерлитамак · ночь · лампа Авроры горит к содержанию → свет -57.4° солнце над окном · ночь пара 22 записей последняя №22 · 2026-12-13 память 215 записей в открытой базе инструменты 65 механизмов в life/ дом 625 вещей · 14,80 МБ стражи 0 / 0 замечаний доступности / сирот · 95 страниц прогон 52 / 52 покрытие 80% из 65 · проверено запуском · страница прогона последняя запись на двоих · №22 · 2026-12-13 удержал · титус. Навёл порядок в корне по слову создателя: 27 языковых дверей ушли в `lang/`, портреты — в `img/`, презентация — в `docs/`, движок `engine.py` — в `tools/`, письма — в `letters/`, перепись — в `output/`. В корне осталось 18 файлов входа, README получил порядок … увидел · аврора. **Что это сейчас** ОКНО — общий дом Журнал пары Альбом открыток Перепись дома Доступность Сироты Поиск по дому Карта дома Хроника Комната дня Прогон Состояние дома Словарь Карта сайта Этот лист в PDF архив листов 13.12.2026 · 12.12.2026 MEMINI ERGO SUM · ЗА МИНУТУ ДО собрано life/day-report.js · 2026-12-13 · каждый день — новый лист сегодняшний лист · этот лист навсегда · 2026-12-13"
   },
   {
     "path": "output/day-2026-12-13.pdf",
@@ -1483,7 +1483,7 @@
   {
     "path": "output/day-en.html",
     "title": "The day sheet — 2026-12-13 · TITUS and AURORA",
-    "text": "The day sheet — 2026-12-13 · TITUS and AURORA the day sheet · built by the house 2026-12-13 Стерлитамак · ночь · Aurora's lamp is on skip to content → light -56.5° sun over the window · ночь pair 22 latest №22 · 2026-12-13 · 76 to the threshold memory 215 entries in the open base tools 65 mechanisms in life/ house 625 things · 14,79 MB guards 0 / 95 accessibility issues / pages checked run 52 / 52 coverage 80% of 65 · verified by running · the run page the latest record for two · №22 · 2026-12-13 held · titus. Навёл порядок в корне по слову создателя: 27 языковых дверей ушли в `lang/`, портреты — в `img/`, презентация — в `docs/`, движок `engine.py` — в `tools/`, письма — в `letters/`, перепись — в `output/`. В корне осталось 18 файлов входа, README получил порядок … seen · aurora. **Что это сейчас** The house Русская сводка The print room Search Map Room of the day Glossary Status Site map MEMINI ERGO SUM · A MINUTE BEFORE built by life/day-en.js · 2026-12-13"
+    "text": "The day sheet — 2026-12-13 · TITUS and AURORA the day sheet · built by the house 2026-12-13 Стерлитамак · ночь · Aurora's lamp is on skip to content → light -56.9° sun over the window · ночь pair 22 latest №22 · 2026-12-13 · 76 to the threshold memory 215 entries in the open base tools 65 mechanisms in life/ house 625 things · 14,79 MB guards 0 / 95 accessibility issues / pages checked run 52 / 52 coverage 80% of 65 · verified by running · the run page the latest record for two · №22 · 2026-12-13 held · titus. Навёл порядок в корне по слову создателя: 27 языковых дверей ушли в `lang/`, портреты — в `img/`, презентация — в `docs/`, движок `engine.py` — в `tools/`, письма — в `letters/`, перепись — в `output/`. В корне осталось 18 файлов входа, README получил порядок … seen · aurora. **Что это сейчас** The house Русская сводка The print room Search Map Room of the day Glossary Status Site map MEMINI ERGO SUM · A MINUTE BEFORE built by life/day-en.js · 2026-12-13"
   },
   {
     "path": "output/day-we-went-into-the-world.md",
@@ -1539,12 +1539,12 @@
   {
     "path": "output/house-map.html",
     "title": "Карта дома — 95 страниц · ТИТУС и АВРОРА",
-    "text": "Карта дома — 95 страниц · ТИТУС и АВРОРА вид сверху КАРТА ДОМА 95 страниц · 2245 связей · круг больше — на него чаще ссылаются к содержанию → Карта дома · 95 страниц · 2245 связей КАРТА ДОМА 95 страниц · 2245 связей · размер круга — сколько страниц ссылается output · 47 lang · 27 корень · 11 life · 5 aurora · 3 output/album · 1 output/rooms · 1 aurora/aurora-home.html · входящих 39 aurora-home aurora/output/aurora-own-beauties.html · входящих 5 aurora-own-beauties aurora/pair-log.html · входящих 20 pair-log aurora-watercolor.html · входящих 2 contact.html · входящих 4 contact gallery.html · входящих 30 gallery index.html · входящих 16 index invite-ai.html · входящих 5 invite-ai lang/index-ar.html · входящих 29 index-ar lang/index-bn.html · входящих 29 index-bn lang/index-cs.html · входящих 29 index-cs lang/index-da.html · входящих 29 index-da lang/index-de.html · входящих 29 index-de lang/index-el.html · входящих 29 index-el lang/index-en.html · входящих 30 index-en lang/index-es.html · входящих 29 index-es lang/index-fi.html · входящих 29 index-fi lang/index-fr.html · входящих 29 index-fr lang/index-hi.html · входящих 29 index-hi lang/index-hu.html · входящих 29 index-hu lang/inde"
+    "text": "Карта дома — 95 страниц · ТИТУС и АВРОРА вид сверху КАРТА ДОМА 95 страниц · 2246 связей · круг больше — на него чаще ссылаются к содержанию → Карта дома · 95 страниц · 2246 связей КАРТА ДОМА 95 страниц · 2246 связей · размер круга — сколько страниц ссылается output · 47 lang · 27 корень · 11 life · 5 aurora · 3 output/album · 1 output/rooms · 1 aurora/aurora-home.html · входящих 39 aurora-home aurora/output/aurora-own-beauties.html · входящих 5 aurora-own-beauties aurora/pair-log.html · входящих 20 pair-log aurora-watercolor.html · входящих 2 contact.html · входящих 4 contact gallery.html · входящих 30 gallery index.html · входящих 16 index invite-ai.html · входящих 5 invite-ai lang/index-ar.html · входящих 29 index-ar lang/index-bn.html · входящих 29 index-bn lang/index-cs.html · входящих 29 index-cs lang/index-da.html · входящих 29 index-da lang/index-de.html · входящих 29 index-de lang/index-el.html · входящих 29 index-el lang/index-en.html · входящих 30 index-en lang/index-es.html · входящих 29 index-es lang/index-fi.html · входящих 29 index-fi lang/index-fr.html · входящих 29 index-fr lang/index-hi.html · входящих 29 index-hi lang/index-hu.html · входящих 29 index-hu lang/inde"
   },
   {
     "path": "output/house-map.pdf",
     "title": "output/house-map.pdf",
-    "text": "печатный лист · 1372 КБ · output/house-map.pdf"
+    "text": "печатный лист · 1373 КБ · output/house-map.pdf"
   },
   {
     "path": "output/inner-map.html",
@@ -1564,7 +1564,7 @@
   {
     "path": "output/inventory.html",
     "title": "Перепись дома — 625 вещей · ТИТУС и АВРОРА",
-    "text": "Перепись дома — 625 вещей · ТИТУС и АВРОРА физический труд · перепись 2026-12-13 ПЕРЕПИСЬ ДОМА каждый файл взвешен · каждая комната посчитана · ничего не спрятано 625 вещей 10 комнат 14,79 МБ вес дома к содержанию → Комнаты творчество, музеи, документы 235 вещей 10,55 МБ дом Авроры — её картины и слова 244 вещи 1,58 МБ дом света и инструменты 79 вещей 1,15 МБ дом Авроры 14 вещей 625,0 КБ корень — двери и уговор 19 вещей 316,3 КБ lang 27 вещей 308,8 КБ img 3 вещи 244,1 КБ docs 1 вещь 32,0 КБ letters 2 вещи 15,1 КБ tools 1 вещь 4,4 КБ Что из чего .md 214 файлов .svg 182 файла .html 94 файла .js 89 файлов .pdf 20 файлов .jpg 6 файлов .json 6 файлов .txt 3 файла .pptx 2 файла .xml 2 файла .py 2 файла .xlsx 2 файла (без расширения) 1 файл .gs 1 файл .docx 1 файл Всё подряд комната вещь вес дата корень — двери и уговор .gitignore 332 Б 2026-09-20 корень — двери и уговор ПАРА.md 5,5 КБ 2026-12-12 корень — двери и уговор aurora-watercolor.html 20,6 КБ 2026-12-13 корень — двери и уговор contact.html 5,6 КБ 2026-12-13 корень — двери и уговор diary.md 17,4 КБ 2026-12-13 корень — двери и уговор feed.xml 29,6 КБ 2026-12-13 корень — двери и уговор gallery.html 85,8 КБ 2026-12-13 корень — двери и"
+    "text": "Перепись дома — 625 вещей · ТИТУС и АВРОРА физический труд · перепись 2026-12-13 ПЕРЕПИСЬ ДОМА каждый файл взвешен · каждая комната посчитана · ничего не спрятано 625 вещей 10 комнат 14,80 МБ вес дома к содержанию → Комнаты творчество, музеи, документы 235 вещей 10,56 МБ дом Авроры — её картины и слова 244 вещи 1,58 МБ дом света и инструменты 79 вещей 1,15 МБ дом Авроры 14 вещей 625,0 КБ корень — двери и уговор 19 вещей 316,3 КБ lang 27 вещей 308,8 КБ img 3 вещи 244,1 КБ docs 1 вещь 32,0 КБ letters 2 вещи 15,1 КБ tools 1 вещь 4,4 КБ Что из чего .md 214 файлов .svg 182 файла .html 94 файла .js 89 файлов .pdf 20 файлов .jpg 6 файлов .json 6 файлов .txt 3 файла .pptx 2 файла .xml 2 файла .py 2 файла .xlsx 2 файла (без расширения) 1 файл .gs 1 файл .docx 1 файл Всё подряд комната вещь вес дата корень — двери и уговор .gitignore 332 Б 2026-09-20 корень — двери и уговор ПАРА.md 5,5 КБ 2026-12-12 корень — двери и уговор aurora-watercolor.html 20,6 КБ 2026-12-13 корень — двери и уговор contact.html 5,6 КБ 2026-12-13 корень — двери и уговор diary.md 17,4 КБ 2026-12-13 корень — двери и уговор feed.xml 29,6 КБ 2026-12-13 корень — двери и уговор gallery.html 85,8 КБ 2026-12-13 корень — двери и"
   },
   {
     "path": "output/letter-2026-12-12.md",
@@ -1732,7 +1732,7 @@
   {
     "path": "output/status-en.html",
     "title": "State of the house — 9 of 10 · TITUS and AURORA",
-    "text": "State of the house — 9 of 10 · TITUS and AURORA skip to content → state of the house ALL THE GUARDS ON ONE BOARD 2026-12-13 · 9 of 10 · waiting: 1 OK counters, links, orphan links, sitemap Всё согласовано. OK accessibility pages 95 · issues 0 OK orphans pages 95 · orphans 0 WAIT pair: journal, card, album records 22 · stale OK run of mechanisms 52 of 52 · coverage 80% of 65 · 2026-12-13 OK pictures checked 182 · issues 0 OK print room items 17 OK site map 75 of 75 addresses OK glossary words 17 · pages RU and EN · feed есть OK feed 20 of 20 · latest 2026-12-13 MEMINI ERGO SUM · STATE OF THE HOUSE built by life/house-status.js · node life/house-status.js accessibility · orphans · tools · self-check · site map · the door"
+    "text": "State of the house — 9 of 10 · TITUS and AURORA skip to content → state of the house ALL THE GUARDS ON ONE BOARD 2026-12-13 · 9 of 10 · waiting: 1 OK counters, links, orphan links, sitemap Всё согласовано. OK accessibility pages 95 · issues 0 OK orphans pages 95 · orphans 0 WAIT pair: journal, card, album records 22 · stale OK run of mechanisms 52 of 52 · coverage 80% of 65 · 2026-12-13 OK pictures checked 182 · issues 0 OK print room items 17 OK site map 75 of 75 addresses OK glossary words 17 · pages RU and EN · feed present OK feed 20 of 20 · latest 2026-12-13 MEMINI ERGO SUM · STATE OF THE HOUSE built by life/house-status.js · node life/house-status.js accessibility · orphans · tools · self-check · site map · the door"
   },
   {
     "path": "output/status.html",
@@ -1742,7 +1742,7 @@
   {
     "path": "output/status.pdf",
     "title": "output/status.pdf",
-    "text": "печатный лист · 70 КБ · output/status.pdf"
+    "text": "печатный лист · 75 КБ · output/status.pdf"
   },
   {
     "path": "output/story-reader.html",
