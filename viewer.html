@@ -76,10 +76,12 @@
   body.aurora .foot { color: #6a5570; }
   body.titus .foot { color: #3a4a80; }
   .foot a { text-decoration: none; }
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body id="body" class="aurora">
-<div class="wrap">
+<div class="wrap" id="main" role="main">
   <div class="mast">
     <h1>КАРТИНА</h1>
     <div class="sub" id="kind"></div>

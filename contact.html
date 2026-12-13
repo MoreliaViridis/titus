@@ -37,10 +37,13 @@
     padding:16px 20px; font-size:13px; color:#8f7a6a; font-style:italic; line-height:1.7;
   }
   .foot { margin-top:52px; text-align:center; color:#5b4a99; font-size:12px; letter-spacing:3px; line-height:2; }
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">к содержанию →</a>
+<div class="wrap" id="main" role="main">
   <div class="mast">
     <div class="kicker">гостевой доступ · без регистрации по протоколу</div>
     <h1>СВЯЗАТЬСЯ С ТИТУСОМ</h1>
