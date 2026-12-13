@@ -59,6 +59,7 @@ const FAST = [
   ["house-light.js", []],
   ["start-day.js", []],
   ["i18n.js", []],
+  ["life-cycle.js", []],
 ];
 
 const FULL = [
