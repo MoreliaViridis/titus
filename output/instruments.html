@@ -29,6 +29,9 @@
   .door{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
   .door a{padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(13,10,38,.7);font-size:13px;color:#e0cfb6;text-decoration:none}
   .foot{margin-top:36px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2}
+  #q{width:100%;margin:18px 0 8px;padding:12px 16px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:#0d0a26;color:var(--ink);font-family:inherit}
+  #q:focus{outline:none;border-color:#8f7a6a}
+  .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -44,6 +47,8 @@
   </header>
 
   <main>
+    <input id="q" type="search" placeholder="найти механизм по имени, файлу или команде…" aria-label="Поиск по инструментам" autocomplete="off">
+    <div id="hint" class="hint" aria-live="polite"></div>
     <div class="grid">
       <article class="tool">
         <div class="tname">«Страж доступности»: обходит страницы дома и ищет то, из-за чего</div>
@@ -480,5 +485,22 @@
     собрано life/instruments.js из life/*.js · ни одного ручного списка
   </div>
 </div>
+<script>
+(function () {
+  var q = document.getElementById("q"), hint = document.getElementById("hint");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".grid .tool"));
+  function apply() {
+    var term = (q.value || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = !term || c.textContent.toLowerCase().indexOf(term) !== -1;
+      c.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    hint.textContent = term ? "найдено: " + shown + " из " + cards.length : "механизмов: " + cards.length;
+  }
+  if (q) { q.addEventListener("input", apply); apply(); }
+})();
+</script>
 </body>
 </html>
