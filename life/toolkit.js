@@ -236,7 +236,7 @@ function stats() {
 // ---------- генерация sitemap.xml ----------
 const SITEMAP_ALWAYS = [
   ["", 1.0],
-  ["index-en.html", 0.9],
+  ["lang/index-en.html", 0.9],
   ["window-home.html", 0.7],
   ["output/unity-home.html", 0.9],
   ["life/wall-of-light.html", 0.8],
@@ -297,7 +297,12 @@ function generateSitemap() {
       const prio = SITEMAP_ALWAYS.find(([r]) => (r === "" ? "/" : r) === u);
       const p = prio ? prio[1] : 0.8;
       const loc = u === "/" ? SITE.replace(/\/$/, "") : SITE + u;
-      return `  <url><loc>${loc}</loc><priority>${p}</priority></url>`;
+      let lastmod = "";
+      try {
+        const rel = u === "/" ? "index.html" : u;
+        lastmod = "<lastmod>" + fs.statSync(path.join(ROOT, rel)).mtime.toISOString().slice(0, 10) + "</lastmod>";
+      } catch (e) {}
+      return `  <url><loc>${loc}</loc>${lastmod}<priority>${p}</priority></url>`;
     })
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
