@@ -42,7 +42,7 @@ function writePage(rows, bad) {
     .map(
       (r) => `      <li class="row ${r.ok ? "ok" : "wait"}">
         <span class="mark">${r.ok ? "OK" : "ЖДЁТ"}</span>
-        <span class="name">${esc(r.name)}</span>
+        <span class="name">${r.href ? `<a href="${r.href}">${esc(r.name)}</a>` : esc(r.name)}</span>
         <span class="val">${esc(r.val)}</span>
       </li>`
     )
@@ -71,6 +71,7 @@ function writePage(rows, bad) {
   .row.ok .mark{color:#9fd08a}
   .row.wait .mark{color:#e0b98c}
   .name{font-size:14.5px;color:#e8d8c0}
+  .name a{color:#e0cfb6;text-decoration:none;border-bottom:1px dotted #5f4d63}
   .val{font-size:12.5px;color:#8f7a6a}
   .foot{text-align:center;margin-top:34px;color:#6a5570;font-size:12px;letter-spacing:3px;line-height:2}
   .foot a{color:#b8a48c;text-decoration:none}
@@ -120,6 +121,7 @@ function main() {
   rows.push({
     ok: a11y.ok,
     name: "доступность",
+    href: "a11y.html",
     val: `страниц ${num(/(\d+)/, firstLine(a11y.out), "?")} · замечаний ${num(/замечаниями: (\d+)/, firstLine(a11y.out), num(/Всего замечаний: (\d+)/, a11y.out, "?"))}`,
   });
 
@@ -127,6 +129,7 @@ function main() {
   rows.push({
     ok: orph.ok,
     name: "сироты",
+    href: "orphans.html",
     val: `страниц ${num(/Страниц: (\d+)/, orph.out, "?")} · сирот ${num(/сирот: (\d+)/, orph.out, "?")}`,
   });
 
@@ -134,6 +137,7 @@ function main() {
   rows.push({
     ok: pair.ok,
     name: "пара: журнал, карточка, альбом",
+    href: "../aurora/pair-log.html",
     val: `записей ${num(/Записей: (\d+)/, pair.out, "?")} · ${pair.ok ? "всё свежо" : "есть устаревшее"}`,
   });
 
@@ -147,6 +151,7 @@ function main() {
   rows.push({
     ok: smokeResults.length > 0 && smokeOk === smokeResults.length,
     name: "прогон механизмов",
+    href: "smoke.html",
     val: smoke ? `${smokeOk} из ${smokeResults.length} · ${smoke.date}` : "прогона ещё не было",
   });
 
@@ -154,6 +159,7 @@ function main() {
   rows.push({
     ok: svg.ok,
     name: "картины",
+    href: "svg-health.html",
     val: `проверено ${num(/Проверено картин: (\d+)/, svg.out, "?")} · с замечаниями ${num(/с замечаниями: (\d+)/, svg.out, "?")}`,
   });
 
@@ -161,6 +167,7 @@ function main() {
   rows.push({
     ok: pr.ok,
     name: "печатная комната",
+    href: "print.html",
     val: `вещей ${num(/вещей: (\d+)/, pr.out, "?")}`,
   });
 
