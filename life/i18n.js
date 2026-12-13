@@ -734,7 +734,9 @@ ${saveLang}
 </style>
 </head>
 <body>
-<div class="wrap">
+<style>.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}</style>
+<a class="skip" href="#main">${lang.code === "ru" ? "к содержанию →" : "skip to content →"}</a>
+<div class="wrap" id="main" role="main">
   <div class="lang">
     ${langSwitcher(lang.code)}
   </div>
