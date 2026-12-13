@@ -100,6 +100,8 @@ function render(ui, pick, date, title, excerpt, prefix) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(ui.title(title))}</title>
 <meta name="description" content="${esc(ui.desc(title))}">
+<link rel="alternate" hreflang="ru" href="https://moreliaviridis.github.io/titus/output/room-of-today.html">
+<link rel="alternate" hreflang="en" href="https://moreliaviridis.github.io/titus/output/room-of-today-en.html">
 <style>
   :root{--night:#050310;--deep:#0d0a26;--ink:#e8d8c0;--dim:#a99ad9;--line:#3a3150;}
   *{margin:0;padding:0;box-sizing:border-box}
