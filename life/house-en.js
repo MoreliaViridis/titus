@@ -46,6 +46,8 @@ function main() {
     ["Room of the day", "one room chosen for today — and another one tomorrow", "room-of-today-en.html", ""],
     ["Glossary", "the words the house calls its own parts", "glossary-en.html", ""],
     ["State of the house", "all the guards on one board: links, accessibility, orphans, pair, run, pictures, prints", "status.html", ""],
+    ["Site map", "every address of the house, by section, with real titles", "site-index.html", ""],
+    ["Feed", "the latest 20 records of the pair in RSS — follow the house", "../feed.xml", ""],
     ["The print room", "everything you can hold: passport, day sheet, album, journal, map", "print.html", `${c.prints} things`],
     ["Search the house", "every page, every memory entry, every printable", "search.html", ""],
     ["Map of the house", "pages and links, seen from above", "house-map.html", `${c.pages} pages`],
