@@ -136,6 +136,7 @@ ${rows}
     <h1>ВСЕ АДРЕСА ДОМА</h1>
     <div class="band"></div>
     <p class="count">${total} ${plural(total, "адрес", "адреса", "адресов")} · ${tools} ${plural(tools, "инструмент", "инструмента", "инструментов")} · ${prints} ${plural(prints, "печатная вещь", "печатные вещи", "печатных вещей")} · ${records} ${plural(records, "запись", "записи", "записей")} на двоих</p>
+    <p class="count"><a href="../feed.xml">лента записей — RSS</a></p>
   </header>
   <input id="q" type="search" placeholder="найти адрес или заголовок…" aria-label="Поиск по карте сайта" autocomplete="off">
   <div id="hint" class="hint" aria-live="polite"></div>
