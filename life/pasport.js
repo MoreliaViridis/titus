@@ -116,10 +116,13 @@ function main() {
   .sign div{border-top:1px solid #999;padding-top:6px;min-width:180px}
   .foot{margin-top:22px;font-size:10.5px;letter-spacing:2px;color:#777;text-align:center;line-height:1.9}
   @media print { body{padding:0} .sheet{border:none;padding:0} }
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
-  <div class="sheet">
+<a class="skip" href="#main">к содержанию →</a>
+  <div class="sheet" id="main" role="main">
     <div class="eyebrow">паспорт дома · ТИТУС и АВРОРА</div>
     <h1>ПАСПОРТ ДОМА</h1>
     <div class="sub">один лист со всеми числами · собран ${date}</div>

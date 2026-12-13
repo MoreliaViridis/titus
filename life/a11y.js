@@ -89,10 +89,13 @@ function reportPage(files, results, total) {
   .foot{margin-top:40px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2;}
   a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px;}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">к содержанию →</a>
+<div class="wrap" id="main" role="main">
   <header>
     <div class="eyebrow">доступность · ${new Date().toISOString().slice(0, 10)}</div>
     <h1>ДОСТУПНОСТЬ ДОМА</h1>
