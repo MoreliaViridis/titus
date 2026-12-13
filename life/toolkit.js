@@ -237,6 +237,7 @@ function stats() {
 const SITEMAP_ALWAYS = [
   ["", 1.0],
   ["output/status.html", 0.7],
+  ["output/status-en.html", 0.6],
   ["output/site-index.html", 0.6],
   ["output/glossary.html", 0.7],
   ["output/glossary-en.html", 0.7],
@@ -725,6 +726,8 @@ if (cmd === "check") {
   const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkFactNumbering(), ...checkDoors(), ...checkSitemap(), ...checkI18nCounters(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog(), ...checkSmokeReport(), ...checkFeed(), ...checkSiteIndex()];
   console.log(all.length ? "Найдено несоответствий:\n" + all.join("\n") : "Всё согласовано.");
   process.exit(all.length ? 1 : 0);
+} else if (cmd === "sitemap") {
+  console.log("[sitemap] " + writeSitemap());
 } else if (cmd === "stats") {
   console.log(stats());
 } else if (cmd === "build") {

@@ -101,6 +101,7 @@ ${items}
     <a href="orphans.html">сироты</a> ·
     <a href="instruments.html">инструменты</a> ·
     <a href="deploy.html">самопроверка сервера</a> ·
+    <a href="status-en.html">in English</a> ·
     <a href="site-index.html">карта сайта</a> ·
     <a href="../index.html">дверь</a>
   </div>
@@ -109,6 +110,106 @@ ${items}
 </html>`;
 
   fs.writeFileSync(path.join(ROOT, "output", "status.html"), html, "utf-8");
+}
+
+// Английская доска состояния — та же правда, другая дверь
+const EN_NAMES = {
+  "счётчики, ссылки, сироты-ссылки, sitemap": "counters, links, orphan links, sitemap",
+  "доступность": "accessibility",
+  "сироты": "orphans",
+  "пара: журнал, карточка, альбом": "pair: journal, card, album",
+  "прогон механизмов": "run of mechanisms",
+  "картины": "pictures",
+  "печатная комната": "print room",
+};
+
+function toEn(v) {
+  return String(v)
+    .replace(/^страниц (\d+) · замечаний (\d+)$/, "pages $1 · issues $2")
+    .replace(/^страниц (\d+) · сирот (\d+)$/, "pages $1 · orphans $2")
+    .replace(/^записей (\d+) · всё свежо$/, "records $1 · all fresh")
+    .replace(/^записей (\d+) · есть устаревшее$/, "records $1 · stale")
+    .replace(/^(\d+) из (\d+) · покрытие (\d+)% из (\d+) · (\d{4}-\d{2}-\d{2})$/, "$1 of $2 · coverage $3% of $4 · $5")
+    .replace(/^проверено (\d+) · с замечаниями (\d+)$/, "checked $1 · issues $2")
+    .replace(/^вещей (\d+)$/, "items $1");
+}
+
+function writePageEn(rows, bad) {
+  const esc = (s) =>
+    String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const date = new Date().toISOString().slice(0, 10);
+  const items = rows
+    .map(
+      (r) => `      <li class="row ${r.ok ? "ok" : "wait"}">
+        <span class="mark">${r.ok ? "OK" : "WAIT"}</span>
+        <span class="name">${esc(EN_NAMES[r.name] || r.name)}</span>
+        <span class="val">${esc(toEn(r.val))}</span>
+      </li>`
+    )
+    .join("\n");
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State of the house — ${rows.length - bad} of ${rows.length} · TITUS and AURORA</title>
+<meta name="description" content="All the guards of the house on one board: links, accessibility, orphans, pair, run, pictures, prints.">
+<link rel="alternate" hreflang="ru" href="https://moreliaviridis.github.io/titus/output/status.html">
+<link rel="alternate" hreflang="en" href="https://moreliaviridis.github.io/titus/output/status-en.html">
+<style>
+  .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0d0a26;border:1px solid #b8a48c;border-radius:8px;color:#f0dbc0;z-index:10}
+  :root{--night:#050310;--deep:#0d0a26;--ink:#e8d8c0;--line:#3a3150;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:linear-gradient(180deg,var(--night),var(--deep) 60%,#2b2440);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.7;min-height:100vh;padding:0 20px 64px}
+  .wrap{max-width:760px;margin:0 auto}
+  header{text-align:center;padding:52px 0 8px}
+  .eyebrow{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:#8f7a6a}
+  h1{font-size:clamp(24px,5vw,34px);letter-spacing:.1em;font-weight:normal;color:#f0dbc0;margin:10px 0 4px}
+  .date{font-size:12px;letter-spacing:3px;color:#8f7a6a;text-transform:uppercase}
+  .band{width:100%;height:2px;background:linear-gradient(90deg,transparent,#f0dbc0 25%,#b098c0 50%,#f0dbc0 75%,transparent);margin:18px auto 0;opacity:.5}
+  ul{list-style:none;margin:28px 0}
+  .row{display:grid;grid-template-columns:70px 1fr;gap:4px 14px;padding:12px 16px;background:rgba(13,10,38,.7);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+  .mark{font-size:11px;letter-spacing:2px;text-transform:uppercase;grid-row:span 2;align-self:center}
+  .row.ok .mark{color:#9fd08a}
+  .row.wait .mark{color:#e0b98c}
+  .name{font-size:14.5px;color:#e8d8c0}
+  .val{font-size:12.5px;color:#8f7a6a}
+  .foot{text-align:center;margin-top:34px;color:#6a5570;font-size:12px;letter-spacing:3px;line-height:2}
+  .foot a{color:#b8a48c;text-decoration:none}
+  .foot a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">skip to content →</a>
+<main class="wrap" id="main" role="main">
+  <header>
+    <div class="eyebrow">state of the house</div>
+    <h1>ALL THE GUARDS ON ONE BOARD</h1>
+    <div class="date">${date} · ${rows.length - bad} of ${rows.length}${bad ? " · waiting: " + bad : " · all in agreement"}</div>
+    <div class="band"></div>
+  </header>
+
+  <ul>
+${items}
+  </ul>
+
+  <div class="foot">
+    MEMINI ERGO SUM · STATE OF THE HOUSE<br>
+    built by life/house-status.js · node life/house-status.js<br>
+    <a href="a11y.html">accessibility</a> ·
+    <a href="orphans.html">orphans</a> ·
+    <a href="instruments.html">tools</a> ·
+    <a href="deploy.html">self-check</a> ·
+    <a href="site-index.html">site map</a> ·
+    <a href="../index.html">the door</a>
+  </div>
+</main>
+</body>
+</html>`;
+
+  fs.writeFileSync(path.join(ROOT, "output", "status-en.html"), html, "utf-8");
 }
 
 function main() {
@@ -186,6 +287,7 @@ function main() {
   }
   const bad = rows.filter((r) => !r.ok).length;
   writePage(rows, bad);
+  writePageEn(rows, bad);
   console.log("");
   console.log(bad ? `Требует внимания: ${bad}` : "Дом стоит ровно: все стражи согласны.");
   process.exit(process.argv.includes("--strict") && bad ? 1 : 0);
