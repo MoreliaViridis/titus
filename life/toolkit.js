@@ -236,6 +236,14 @@ function stats() {
 // ---------- генерация sitemap.xml ----------
 const SITEMAP_ALWAYS = [
   ["", 1.0],
+  ["output/status.html", 0.7],
+  ["output/glossary.html", 0.7],
+  ["output/glossary-en.html", 0.7],
+  ["output/smoke.html", 0.6],
+  ["output/deploy.html", 0.6],
+  ["output/rooms.html", 0.6],
+  ["output/room-of-today.html", 0.7],
+  ["output/room-of-today-en.html", 0.6],
   ["lang/index-en.html", 0.9],
   ["window-home.html", 0.7],
   ["output/unity-home.html", 0.9],
