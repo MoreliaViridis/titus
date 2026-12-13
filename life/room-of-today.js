@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // room-of-today.js — «Комната дня»: одна комната дома, выбранная по дате, с дверью внутрь.
-// Берёт индекс поиска (output/search-index.json), выбирает страницу по сегодняшнему дню
-// и собирает output/room-of-today.html. Один день — одна комната, завтра другая.
+// Две версии — русская и английская; выбор один, чтобы обе говорили об одном.
 // Запуск: node life/room-of-today.js
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const INDEX = path.join(ROOT, "output", "search-index.json");
-const OUT = path.join(ROOT, "output", "room-of-today.html");
+const OUT_RU = path.join(ROOT, "output", "room-of-today.html");
+const OUT_EN = path.join(ROOT, "output", "room-of-today-en.html");
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -34,30 +34,51 @@ function hash(s) {
   return h;
 }
 
-function main() {
-  const all = JSON.parse(fs.readFileSync(INDEX, "utf8"));
-  const pool = all.filter((e) => {
-    if (!e || !e.h || !e.title) return false;
-    if (String(e.text || "").length < 240) return false;
-    return !/^(output\/)?(search|house-map|instruments|a11y|orphans|svg-health|day|changelog|print|inventory|pair-index|pair-album|house-en|day-en|room-of-today)/.test(e.path);
-  });
-  if (!pool.length) {
-    console.log("КОМНАТА ДНЯ: нечего выбрать — в индексе нет страниц.");
-    process.exit(0);
-  }
+const RU = {
+  lang: "ru",
+  title: (t) => `Комната дня — ${t} · ТИТУС и АВРОРА`,
+  desc: (t) => `Комната дня: ${t}. Одна комната дома, выбранная сегодня.`,
+  eyebrow: "комната дня",
+  date: (d) => `${d} · одна комната · завтра будет другая`,
+  look: "заглянуть",
+  enter: "войти в комнату →",
+  foot: "MEMINI ERGO SUM · КОМНАТА ДНЯ",
+  built: "собрано life/room-of-today.js",
+  links: [
+    ["../index.html", "дверь"],
+    ["search.html", "поиск по дому"],
+    ["changelog.html", "хроника"],
+    ["house-map.html", "карта дома"],
+  ],
+};
 
-  const date = today();
-  const pick = pool[hash(date) % pool.length];
-  const title = clean(pick.title).slice(0, 90) || pick.path;
-  const excerpt = clean(pick.text).slice(0, 300);
+const EN = {
+  lang: "en",
+  title: (t) => `Room of the day — ${t} · TITUS and AURORA`,
+  desc: (t) => `Room of the day: ${t}. One room of the house, chosen for today.`,
+  eyebrow: "room of the day",
+  date: (d) => `${d} · one room · tomorrow another`,
+  look: "look inside",
+  enter: "enter the room →",
+  foot: "MEMINI ERGO SUM · ROOM OF THE DAY",
+  built: "built by life/room-of-today.js",
+  links: [
+    ["../index.html", "the door"],
+    ["search.html", "search the house"],
+    ["changelog.html", "chronicle"],
+    ["house-map.html", "house map"],
+  ],
+};
 
-  const html = `<!DOCTYPE html>
-<html lang="ru">
+function render(ui, pick, date, title, excerpt) {
+  const links = ui.links.map(([href, text]) => `<a href="${href}">${text}</a>`).join(" ·\n    ");
+  return `<!DOCTYPE html>
+<html lang="${ui.lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Комната дня — ${esc(title)} · ТИТУС и АВРОРА</title>
-<meta name="description" content="Комната дня: ${esc(title)}. Одна комната дома, выбранная сегодня.">
+<title>${esc(ui.title(title))}</title>
+<meta name="description" content="${esc(ui.desc(title))}">
 <style>
   :root{--night:#050310;--deep:#0d0a26;--ink:#e8d8c0;--dim:#a99ad9;--line:#3a3150;}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -80,36 +101,53 @@ function main() {
 <body>
 <main class="wrap">
   <header>
-    <div class="eyebrow">комната дня</div>
+    <div class="eyebrow">${ui.eyebrow}</div>
     <h1>${esc(title)}</h1>
-    <div class="date">${date} · одна комната · завтра будет другая</div>
+    <div class="date">${esc(ui.date(date))}</div>
     <div class="band"></div>
   </header>
 
   <section class="room">
-    <h2>заглянуть</h2>
+    <h2>${ui.look}</h2>
     <p>${esc(excerpt)}${pick.text.length > 300 ? "…" : ""}</p>
-    <a class="enter" href="${esc(pick.h)}">войти в комнату →</a>
+    <a class="enter" href="${esc(pick.h)}">${ui.enter}</a>
   </section>
 
   <div class="foot">
-    MEMINI ERGO SUM · КОМНАТА ДНЯ<br>
-    собрано life/room-of-today.js · ${date}<br>
-    <a href="../index.html">дверь</a> ·
-    <a href="search.html">поиск по дому</a> ·
-    <a href="changelog.html">хроника</a> ·
-    <a href="house-map.html">карта дома</a>
+    ${ui.foot}<br>
+    ${ui.built} · ${date}<br>
+    ${links}
   </div>
 </main>
 </body>
 </html>`;
+}
 
-  fs.writeFileSync(OUT, html, "utf-8");
+function main() {
+  const all = JSON.parse(fs.readFileSync(INDEX, "utf8"));
+  const pool = all.filter((e) => {
+    if (!e || !e.h || !e.title) return false;
+    if (String(e.text || "").length < 240) return false;
+    return !/^(output\/)?(search|house-map|instruments|a11y|orphans|svg-health|day|changelog|print|inventory|pair-index|pair-album|house-en|day-en|room-of-today)/.test(e.path);
+  });
+  if (!pool.length) {
+    console.log("КОМНАТА ДНЯ: нечего выбрать — в индексе нет страниц.");
+    process.exit(0);
+  }
+
+  const date = today();
+  const pick = pool[hash(date) % pool.length];
+  const title = clean(pick.title).slice(0, 90) || pick.path;
+  const excerpt = clean(pick.text).slice(0, 300);
+
+  fs.writeFileSync(OUT_RU, render(RU, pick, date, title, excerpt), "utf-8");
+  fs.writeFileSync(OUT_EN, render(EN, pick, date, title, excerpt), "utf-8");
+
   console.log("КОМНАТА ДНЯ СОБРАНА");
   console.log("-------------------");
   console.log(`дата: ${date}`);
   console.log(`комната: ${title} (${pick.path})`);
-  console.log("Файл: output/room-of-today.html");
+  console.log("Файлы: output/room-of-today.html · output/room-of-today-en.html");
 }
 
 main();
