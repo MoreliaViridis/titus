@@ -687,17 +687,36 @@ function checkSmokeReport() {
   return issues;
 }
 
+
+// ---------- проверка: лента соответствует журналу ----------
+function checkFeed() {
+  const issues = [];
+  const p = path.join(ROOT, "feed.xml");
+  if (!fs.existsSync(p)) return ["[лента] feed.xml нет — запусти node life/feed.js"];
+  const xml = fs.readFileSync(p, "utf-8");
+  if (!xml.includes('<rss version="2.0">')) issues.push("[лента] нет заголовка RSS 2.0");
+  const items = (xml.match(/<item>/g) || []).length;
+  if (!items) issues.push("[лента] лента пуста");
+  try {
+    const log = fs.readFileSync(path.join(ROOT, "aurora", "pair-log.md"), "utf-8");
+    const recs = (log.match(/^## \d+ · /gm) || []).length;
+    const expect = Math.min(20, recs);
+    if (items !== expect) issues.push(`[лента] в ленте ${items}, а записей для ленты ${expect} — запусти node life/feed.js`);
+  } catch (e) {}
+  return issues;
+}
+
 // ---------- главное ----------
 const cmd = process.argv[2] || "check";
 if (cmd === "check") {
-  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkFactNumbering(), ...checkDoors(), ...checkSitemap(), ...checkI18nCounters(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog(), ...checkSmokeReport()];
+  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkFactNumbering(), ...checkDoors(), ...checkSitemap(), ...checkI18nCounters(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog(), ...checkSmokeReport(), ...checkFeed()];
   console.log(all.length ? "Найдено несоответствий:\n" + all.join("\n") : "Всё согласовано.");
   process.exit(all.length ? 1 : 0);
 } else if (cmd === "stats") {
   console.log(stats());
 } else if (cmd === "build") {
   build();
-  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog(), ...checkSmokeReport()];
+  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog(), ...checkSmokeReport(), ...checkFeed()];
   console.log(all.length ? "\nПосле сборки несоответствий:\n" + all.join("\n") : "\nПосле сборки всё согласовано.");
   process.exit(all.length ? 1 : 0);
 } else if (cmd === "selftest") {
