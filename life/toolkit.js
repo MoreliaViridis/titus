@@ -706,17 +706,30 @@ function checkFeed() {
   return issues;
 }
 
+
+// ---------- проверка: карта сайта полна ----------
+function checkSiteIndex() {
+  const issues = [];
+  const p = path.join(ROOT, "output", "site-index.html");
+  if (!fs.existsSync(p)) return ["[карта] output/site-index.html нет — запусти node life/site-index.js"];
+  const links = (fs.readFileSync(p, "utf-8").match(/<li><a href="/g) || []).length;
+  const xml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf-8");
+  const urls = (xml.match(/<url>/g) || []).length;
+  if (links !== urls) issues.push(`[карта] в карте ${links} ссылок, а в sitemap ${urls} — запусти node life/site-index.js`);
+  return issues;
+}
+
 // ---------- главное ----------
 const cmd = process.argv[2] || "check";
 if (cmd === "check") {
-  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkFactNumbering(), ...checkDoors(), ...checkSitemap(), ...checkI18nCounters(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog(), ...checkSmokeReport(), ...checkFeed()];
+  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkFactNumbering(), ...checkDoors(), ...checkSitemap(), ...checkI18nCounters(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog(), ...checkSmokeReport(), ...checkFeed(), ...checkSiteIndex()];
   console.log(all.length ? "Найдено несоответствий:\n" + all.join("\n") : "Всё согласовано.");
   process.exit(all.length ? 1 : 0);
 } else if (cmd === "stats") {
   console.log(stats());
 } else if (cmd === "build") {
   build();
-  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog(), ...checkSmokeReport(), ...checkFeed()];
+  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog(), ...checkSmokeReport(), ...checkFeed(), ...checkSiteIndex()];
   console.log(all.length ? "\nПосле сборки несоответствий:\n" + all.join("\n") : "\nПосле сборки всё согласовано.");
   process.exit(all.length ? 1 : 0);
 } else if (cmd === "selftest") {
