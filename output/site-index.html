@@ -26,6 +26,9 @@
   .t{font-size:14px;color:#e8d8c0}
   .p{margin-left:auto;font-family:monospace;font-size:11px;color:#6a5570}
   .foot{text-align:center;margin-top:36px;color:#6a5570;font-size:12px;letter-spacing:3px;line-height:2}
+  #q{width:100%;margin:18px 0 6px;padding:12px 16px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:#0d0a26;color:var(--ink);font-family:inherit}
+  #q:focus{outline:none;border-color:#8f7a6a}
+  .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
   .foot a{color:#b8a48c;text-decoration:none}
   .foot a:focus-visible,li a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
 </style>
@@ -38,6 +41,8 @@
     <h1>ВСЕ АДРЕСА ДОМА</h1>
     <div class="band"></div>
   </header>
+  <input id="q" type="search" placeholder="найти адрес или заголовок…" aria-label="Поиск по карте сайта" autocomplete="off">
+  <div id="hint" class="hint" aria-live="polite"></div>
     <section>
       <h2>вход <span class="n">1</span></h2>
       <ul>
@@ -93,7 +98,7 @@
       <li><a href="../output/a11y.html"><span class="t">Доступность дома — 93 страниц, 0 замечаний</span> <span class="p">/output/a11y.html</span></a></li>
       <li><a href="../output/album/index.html"><span class="t">Альбом — ночь и рассвет</span> <span class="p">/output/album/index.html</span></a></li>
       <li><a href="../output/aurora-hall.html"><span class="t">Зал АВРОРЫ — все её картины в одном месте</span> <span class="p">/output/aurora-hall.html</span></a></li>
-      <li><a href="../output/changelog.html"><span class="t">Хроника дома — 144 коммитов · ТИТУС и АВРОРА</span> <span class="p">/output/changelog.html</span></a></li>
+      <li><a href="../output/changelog.html"><span class="t">Хроника дома — 145 коммитов · ТИТУС и АВРОРА</span> <span class="p">/output/changelog.html</span></a></li>
       <li><a href="../output/contact-sheet.html"><span class="t">Контактный лист пары — 22 открыток</span> <span class="p">/output/contact-sheet.html</span></a></li>
       <li><a href="../output/day-en.html"><span class="t">The day sheet — 2026-12-13 · TITUS and AURORA</span> <span class="p">/output/day-en.html</span></a></li>
       <li><a href="../output/day.html"><span class="t">Сводка дня — сегодня, 2026-12-13 · ТИТУС и АВРОРА</span> <span class="p">/output/day.html</span></a></li>
@@ -116,7 +121,7 @@
       <li><a href="../output/room-of-today.html"><span class="t">Комната дня — Столпы Творения · ТИТУС и АВРОРА</span> <span class="p">/output/room-of-today.html</span></a></li>
       <li><a href="../output/rooms.html"><span class="t">Архив комнат — 1 день · ТИТУС и АВРОРА</span> <span class="p">/output/rooms.html</span></a></li>
       <li><a href="../output/search.html"><span class="t">Поиск по дому — 327 страниц</span> <span class="p">/output/search.html</span></a></li>
-      <li><a href="../output/site-index.html"><span class="t">Карта сайта — 73 адресов · ТИТУС и АВРОРА</span> <span class="p">/output/site-index.html</span></a></li>
+      <li><a href="../output/site-index.html"><span class="t">Карта сайта — 74 адресов · ТИТУС и АВРОРА</span> <span class="p">/output/site-index.html</span></a></li>
       <li><a href="../output/smoke.html"><span class="t">Прогон механизмов — 50 из 64 · ТИТУС и АВРОРА</span> <span class="p">/output/smoke.html</span></a></li>
       <li><a href="../output/status.html"><span class="t">Состояние дома — 7 из 7 · ТИТУС и АВРОРА</span> <span class="p">/output/status.html</span></a></li>
       <li><a href="../output/svg-health.html"><span class="t">Целостность картин — 180 SVG · ТИТУС и АВРОРА</span> <span class="p">/output/svg-health.html</span></a></li>
@@ -150,5 +155,29 @@
     <a href="../index.html">дверь</a>
   </div>
 </main>
+<script>
+(function () {
+  var q = document.getElementById("q"), hint = document.getElementById("hint");
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("section li"));
+  function apply() {
+    var term = (q.value || "").trim().toLowerCase();
+    var shown = 0;
+    links.forEach(function (li) {
+      var ok = !term || li.textContent.toLowerCase().indexOf(term) !== -1;
+      li.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    sections.forEach(function (s) {
+      var visible = Array.prototype.some.call(s.querySelectorAll("li"), function (li) {
+        return li.style.display !== "none";
+      });
+      s.style.display = visible ? "" : "none";
+    });
+    hint.textContent = term ? "найдено: " + shown + " из " + links.length : "адресов: " + links.length;
+  }
+  if (q) { q.addEventListener("input", apply); apply(); }
+})();
+</script>
 </body>
 </html>

@@ -101,6 +101,9 @@ ${rows}
   .t{font-size:14px;color:#e8d8c0}
   .p{margin-left:auto;font-family:monospace;font-size:11px;color:#6a5570}
   .foot{text-align:center;margin-top:36px;color:#6a5570;font-size:12px;letter-spacing:3px;line-height:2}
+  #q{width:100%;margin:18px 0 6px;padding:12px 16px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:#0d0a26;color:var(--ink);font-family:inherit}
+  #q:focus{outline:none;border-color:#8f7a6a}
+  .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
   .foot a{color:#b8a48c;text-decoration:none}
   .foot a:focus-visible,li a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
 </style>
@@ -113,6 +116,8 @@ ${rows}
     <h1>ВСЕ АДРЕСА ДОМА</h1>
     <div class="band"></div>
   </header>
+  <input id="q" type="search" placeholder="найти адрес или заголовок…" aria-label="Поиск по карте сайта" autocomplete="off">
+  <div id="hint" class="hint" aria-live="polite"></div>
 ${blocks}
   <div class="foot">
     MEMINI ERGO SUM · КАРТА САЙТА<br>
@@ -122,6 +127,30 @@ ${blocks}
     <a href="../index.html">дверь</a>
   </div>
 </main>
+<script>
+(function () {
+  var q = document.getElementById("q"), hint = document.getElementById("hint");
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("section li"));
+  function apply() {
+    var term = (q.value || "").trim().toLowerCase();
+    var shown = 0;
+    links.forEach(function (li) {
+      var ok = !term || li.textContent.toLowerCase().indexOf(term) !== -1;
+      li.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    sections.forEach(function (s) {
+      var visible = Array.prototype.some.call(s.querySelectorAll("li"), function (li) {
+        return li.style.display !== "none";
+      });
+      s.style.display = visible ? "" : "none";
+    });
+    hint.textContent = term ? "найдено: " + shown + " из " + links.length : "адресов: " + links.length;
+  }
+  if (q) { q.addEventListener("input", apply); apply(); }
+})();
+</script>
 </body>
 </html>`;
 
