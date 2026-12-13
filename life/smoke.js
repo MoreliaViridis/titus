@@ -36,6 +36,7 @@ const FAST = [
   ["pasport.js", []],
   ["day-report.js", []],
   ["instruments.js", []],
+  ["smoke-page.js", []],
   ["tools-index.js", ["--html"]],
   ["album-index.js", []],
   ["pair-journal.js", []],

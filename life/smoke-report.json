@@ -5,162 +5,167 @@
     {
       "file": "lamplight.js",
       "ok": true,
-      "ms": 122
+      "ms": 105
     },
     {
       "file": "morning.js",
       "ok": true,
-      "ms": 244
+      "ms": 234
     },
     {
       "file": "word-of-light.js",
       "ok": true,
-      "ms": 130
+      "ms": 100
     },
     {
       "file": "twilight.js",
       "ok": true,
-      "ms": 127
+      "ms": 133
     },
     {
       "file": "sun-chase.js",
       "ok": true,
-      "ms": 127
+      "ms": 128
     },
     {
       "file": "equinox-light.js",
       "ok": true,
-      "ms": 1651
+      "ms": 1606
     },
     {
       "file": "day-card.js",
       "ok": true,
-      "ms": 188
+      "ms": 118
     },
     {
       "file": "poem-of-light.js",
       "ok": true,
-      "ms": 143
+      "ms": 116
     },
     {
       "file": "constellation.js",
       "ok": true,
-      "ms": 134
+      "ms": 105
     },
     {
       "file": "window-daily.js",
       "ok": true,
-      "ms": 191
+      "ms": 104
     },
     {
       "file": "pair-card.js",
       "ok": true,
-      "ms": 135
+      "ms": 104
     },
     {
       "file": "pair-status.js",
       "ok": true,
-      "ms": 162
+      "ms": 156
     },
     {
       "file": "inventory.js",
       "ok": true,
-      "ms": 344
+      "ms": 296
     },
     {
       "file": "a11y.js",
       "ok": true,
-      "ms": 503
+      "ms": 333
     },
     {
       "file": "orphans.js",
       "ok": true,
-      "ms": 480
+      "ms": 340
     },
     {
       "file": "svg-check.js",
       "ok": true,
-      "ms": 368
+      "ms": 262
     },
     {
       "file": "site-search.js",
       "ok": true,
-      "ms": 416
+      "ms": 314
     },
     {
       "file": "find.js",
       "ok": true,
-      "ms": 900
+      "ms": 353
     },
     {
       "file": "room-of-today.js",
       "ok": true,
-      "ms": 202
+      "ms": 121
     },
     {
       "file": "house-map.js",
       "ok": true,
-      "ms": 1766
+      "ms": 361
     },
     {
       "file": "house-en.js",
       "ok": true,
-      "ms": 285
+      "ms": 308
     },
     {
       "file": "print-room.js",
       "ok": true,
-      "ms": 273
+      "ms": 137
     },
     {
       "file": "pasport.js",
       "ok": true,
-      "ms": 10924
+      "ms": 6696
     },
     {
       "file": "day-report.js",
       "ok": true,
-      "ms": 1219
+      "ms": 739
     },
     {
       "file": "instruments.js",
       "ok": true,
-      "ms": 261
+      "ms": 237
+    },
+    {
+      "file": "smoke-page.js",
+      "ok": true,
+      "ms": 133
     },
     {
       "file": "tools-index.js",
       "ok": true,
-      "ms": 264
+      "ms": 217
     },
     {
       "file": "album-index.js",
       "ok": true,
-      "ms": 212
+      "ms": 133
     },
     {
       "file": "pair-journal.js",
       "ok": true,
-      "ms": 204
+      "ms": 134
     },
     {
       "file": "pair-album.js",
       "ok": true,
-      "ms": 214
+      "ms": 183
     },
     {
       "file": "pair-poster.js",
       "ok": true,
-      "ms": 15525
+      "ms": 10278
     },
     {
       "file": "unity.js",
       "ok": true,
-      "ms": 693
+      "ms": 205
     },
     {
       "file": "print-all.js",
       "ok": true,
-      "ms": 131587
+      "ms": 160228
     }
   ]
 }

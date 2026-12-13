@@ -128,7 +128,7 @@ function main() {
     <p class="sub">каждый файл в life/ — отдельный механизм, с командой запуска</p>
     <div class="band"></div>
       <p class="count">${items.length} ${plural(items.length, "механизм", "механизма", "механизмов")} · собрано из самих файлов</p>
-      <p class="count">проверено запуском: ${ranOk} из ${items.length}${report ? " · " + esc(report.date) : " · прогона ещё не было"}</p>
+      <p class="count">проверено запуском: ${ranOk} из ${items.length}${report ? " · " + esc(report.date) : " · прогона ещё не было"} · <a href="smoke.html">отчёт прогона →</a></p>
   </header>
 
   <main>

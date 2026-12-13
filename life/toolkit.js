@@ -463,6 +463,7 @@ function build() {
     ["сводка дня", "life/day-report.js"],
     ["целостность картин", "life/svg-check.js"],
     ["инструменты дома", "life/instruments.js"],
+    ["прогон (страница)", "life/smoke-page.js"],
     ["плакат пары", "life/pair-poster.js"],
     ["поиск по дому", "life/site-search.js"],
     ["комната дня", "life/room-of-today.js"],
