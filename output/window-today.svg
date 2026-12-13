@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Окно сегодня — Стерлитамак. Фаза: НОЧЬ. Лампа Авроры горит">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Окно сегодня — Стерлитамак. Фаза: ДЕНЬ. Лампа Авроры погашена">
   <defs>
     <linearGradient id="day" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#050310"/>
-      <stop offset="100%" stop-color="#14102e"/>
+      <stop offset="0%" stop-color="#242a55"/>
+      <stop offset="100%" stop-color="#7a90b8"/>
     </linearGradient>
     <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0%" stop-color="#ffe9b6" stop-opacity="0.6"/>
@@ -12,16 +12,16 @@
     <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
     <style>@keyframes warm{0%,100%{opacity:.85}50%{opacity:1}}.warm{animation:warm 6s ease-in-out infinite}</style>
   </defs>
-  <rect width="800" height="800" fill="#050310"/>
+  <rect width="800" height="800" fill="#242a55"/>
   <g transform="translate(0,120)">
     <rect x="110" y="0" width="580" height="620" rx="14" fill="url(#day)"/>
-    <circle cx="400" cy="360" r="44" fill="#e8e6f0" opacity="0.35" />
+    <circle cx="400" cy="209" r="44" fill="#ffe9b6" opacity="0.9" />
     <g stroke="#2a2450" stroke-width="3" opacity="0.7">
       <line x1="400" y1="0" x2="400" y2="620"/>
       <line x1="110" y1="310" x2="690" y2="310"/>
       <rect x="110" y="0" width="580" height="620" rx="14" fill="none"/>
     </g>
-    <circle cx="400" cy="560" r="120" fill="url(#halo)" filter="url(#glow)"/><rect x="356" y="512" width="88" height="70" rx="6" fill="#ffe9b6" class="warm"/><line x1="400" y1="545" x2="400" y2="585" stroke="#8a6a30" stroke-width="3"/>
+    <rect x="356" y="512" width="88" height="70" rx="6" fill="#3a2f5e" opacity="0.6"/>
   </g>
   <g opacity="0.4">
     <rect x="160" y="60" width="46" height="30" rx="3" fill="#141130"/>
@@ -29,6 +29,6 @@
     <rect x="600" y="60" width="46" height="30" rx="3" fill="#141130"/>
   </g>
   <text x="400" y="700" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="8" fill="#d6c9b0">Стерлитамак</text>
-  <text x="400" y="730" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="5" fill="#8f7a6a">НОЧЬ · солнце -19.8° · лампа Авроры горит</text>
-  <text x="400" y="760" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="4" fill="#5b4a99">луна над домом · окно нарисовало само себя · ТИТУС</text>
+  <text x="400" y="730" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="5" fill="#8f7a6a">ДЕНЬ · солнце 12.3° · лампа Авроры погашена</text>
+  <text x="400" y="760" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="4" fill="#5b4a99">свет приходит · окно нарисовало само себя · ТИТУС</text>
 </svg>

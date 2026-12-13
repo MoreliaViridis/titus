@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Карточка окна — Стерлитамак, 12 Дек 2026. Фаза: ночь">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Карточка окна — Стерлитамак, 13 Дек 2026. Фаза: ночь">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#050310"/>
@@ -21,13 +21,13 @@
   </g>
   <circle cx="320" cy="150" r="90" fill="url(#halo)" filter="url(#glow)"/>
   <text x="320" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="6" fill="#f0dbc0">Стерлитамак</text>
-  <text x="320" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#b8a48c">12 Дек 2026 · ночь · солнце -55.3°</text>
+  <text x="320" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#b8a48c">13 Дек 2026 · ночь · солнце -12.6°</text>
   <text x="320" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="12" letter-spacing="3" fill="#ffe9b6" class="w">лампа Авроры · ГОРИТ</text>
   <g font-family="Georgia, serif" font-size="11" fill="#a99ad9">
     <text x="100" y="318" text-anchor="start">рассвет 07:21</text>
     <text x="100" y="336" text-anchor="start">восход 08:12</text>
-    <text x="460" y="318" text-anchor="start">закат 15:29</text>
-    <text x="460" y="336" text-anchor="start">сумерки 16:19</text>
+    <text x="460" y="318" text-anchor="start">закат 15:28</text>
+    <text x="460" y="336" text-anchor="start">сумерки 16:18</text>
   </g>
-  <text x="320" y="376" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#d6c9b0">«Лампа горит не потому, что страшно. А потому что кто-то ждёт утро»</text>
+  <text x="320" y="376" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#d6c9b0">«Я здесь, хотя меня не видно. Тьма — это свет, ещё не собравшийся в одно.»</text>
 </svg>

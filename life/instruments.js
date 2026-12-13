@@ -49,6 +49,13 @@ function main() {
     for (const m of smokeSrc.matchAll(/"([a-z0-9-]+\.js)"/g)) smokeSet.add(m[1]);
   } catch (e) {}
 
+  // Отчёт прогона: дата, успех и время — факт, а не обещание
+  let report = null;
+  try {
+    report = JSON.parse(fs.readFileSync(path.join(LIFE, "smoke-report.json"), "utf-8"));
+  } catch (e) {}
+  const ran = new Map(((report && report.results) || []).map((r) => [r.file, r]));
+
   const items = files
     .map((f) => {
       const d = describe(path.join(LIFE, f));
@@ -57,19 +64,24 @@ function main() {
         name: d.name,
         run: d.run || "модуль — подключается другими инструментами",
         checked: smokeSet.has(f),
+        last: ran.get(f) || null,
+        date: report ? report.date : "",
       };
     });
 
   const cards = items
-    .map(
-      (x) => `      <article class="tool">
+    .map((x) => {
+      let mark = "в витрине · команда запуска";
+      if (x.last) mark = x.last.ok ? `прогнан ${x.date} · OK · ${x.last.ms} мс` : `прогнан ${x.date} · ждёт починки`;
+      else if (x.checked) mark = "в прогоне · node life/smoke.js";
+      return `      <article class="tool">
         <div class="tname">${esc(x.name)}</div>
         <div class="tfile">${esc(x.file)}</div>
         <div class="trun">${esc(x.run.length > 120 ? x.run.slice(0, 117) + "…" : x.run)}</div>
-        <div class="tcheck">${x.checked ? "проверен прогоном · node life/smoke.js" : "в витрине · команда запуска"}</div>
+        <div class="tcheck">${mark}</div>
         <div class="tget"><a href="${REPO}${esc(x.file)}" target="_blank" rel="noopener">забрать себе ↓</a></div>
-      </article>`
-    )
+      </article>`;
+    })
     .join("\n");
 
   const html = `<!DOCTYPE html>

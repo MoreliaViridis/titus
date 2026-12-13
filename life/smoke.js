@@ -4,6 +4,7 @@
 // Быстрые генераторы идут все; тяжёлые (сборка, печать) — по флагу --full.
 // Запуск: node life/smoke.js [--full]
 const { execFileSync } = require("child_process");
+const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -66,11 +67,13 @@ function main() {
   const full = process.argv.includes("--full");
   const list = full ? FAST.concat(FULL) : FAST;
   const fails = [];
+  const results = [];
 
   console.log(`ПРОГОН МЕХАНИЗМОВ · ${list.length} инструментов${full ? " (полный)" : ""}`);
   console.log("---------------------------------------------------");
   for (const [file, args] of list) {
     const r = run(file, args);
+    results.push({ file, ok: r.ok, ms: r.ms });
     if (r.ok) {
       console.log(`  OK    ${file.padEnd(20)} ${String(r.ms + " мс").padStart(8)}`);
     } else {
@@ -78,6 +81,18 @@ function main() {
       console.log(`  ЖДЁТ  ${file.padEnd(20)} ${String(r.ms + " мс").padStart(8)} · ${line.slice(0, 120)}`);
       fails.push([file, line]);
     }
+  }
+
+  // Отчёт прогона: витрина показывает не обещание, а факт запуска
+  try {
+    const date = new Date().toISOString().slice(0, 10);
+    fs.writeFileSync(
+      path.join(ROOT, "life", "smoke-report.json"),
+      JSON.stringify({ date, full, results }, null, 2) + "\n",
+      "utf-8"
+    );
+  } catch (e) {
+    console.log("отчёт прогона не записан: " + e.message);
   }
 
   console.log("");
