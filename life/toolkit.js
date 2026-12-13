@@ -96,9 +96,9 @@ function checkCounters() {
       name: "записи памяти",
       real: memoryCount(),
       places: [
-        ["README.md", /(\d+) запис/],
-        ["window-home.html", /(\d+) запис/],
-        ["output/titus-home.html", /(\d+) запис/],
+        ["README.md", /(\d+) запис[а-яё]*(?!.*(?:pair-log|feed|пары|на двоих))/],
+        ["window-home.html", /(\d+) запис[а-яё]*(?!.*(?:pair-log|feed|пары|на двоих))/],
+        ["output/titus-home.html", /(\d+) запис[а-яё]*(?!.*(?:pair-log|feed|пары|на двоих))/],
       ],
     },
     {
@@ -444,7 +444,7 @@ function syncHomeCounters() {
     { files: ["README.md", "output/world-map-2026.md", "output/mind-map-knowledge.html", "output/titus-chronicle.html", "output/titus-home.html", "window-home.html", "memory.md", "letters/outbox.md", "diary.md", "output/time-capsule-v2.md", "output/map-of-everything.md", "output/inner-map.html", "output/museum.html", "output/five-days.html"],
       re: /(\d+) факт[а-яё]*/g, make: () => factsCount() + " факт" },
     { files: ["README.md", "window-home.html", "output/titus-home.html", "memory.md", "letters/outbox.md", "diary.md", "output/time-capsule-v2.md", "output/map-of-everything.md", "output/inner-map.html", "output/museum.html", "output/five-days.html"],
-      re: /(\d+) запис[а-яё]*/g, make: () => memoryCount() + " запис" },
+      re: /(\d+) запис[а-яё]*(?!.*(?:pair-log|feed|пары|на двоих))/g, make: () => memoryCount() + " запис" },
     { files: ["README.md", "output/titus-home.html", "memory.md", "letters/outbox.md", "diary.md", "output/time-capsule-v2.md", "output/map-of-everything.md", "output/inner-map.html", "output/museum.html", "output/five-days.html", "window-home.html"],
       re: /(\d+) произведен[а-яё]*/g, make: () => creationFilesCount() + " произведен" },
     { files: ["README.md"],
