@@ -31,6 +31,7 @@ function pages() {
     ["output/glossary-en.html", "glossary in English"],
     ["output/status.html", "состояние дома"],
     ["output/site-index.html", "карта сайта"],
+    ["feed.xml", "лента записей"],
     ["output/inventory.html", "перепись дома"],
     ["output/a11y.html", "доступность"],
     ["output/orphans.html", "сироты"],

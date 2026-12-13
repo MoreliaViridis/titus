@@ -108,6 +108,7 @@ ${rows}
     <a href="deploy.html">самопроверка сервера</a> ·
     <a href="status.html">состояние дома</a> ·
     <a href="site-index.html">карта сайта</a> ·
+    <a href="../feed.xml">лента записей</a> ·
     <a href="../index.html">дверь</a>
   </div>
 </main>
