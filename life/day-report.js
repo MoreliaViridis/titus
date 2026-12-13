@@ -116,6 +116,8 @@ function main() {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="alternate" hreflang="ru" href="https://moreliaviridis.github.io/titus/output/day.html">
+<link rel="alternate" hreflang="en" href="https://moreliaviridis.github.io/titus/output/day-en.html">
 <link rel="alternate" type="application/rss+xml" title="ТИТУС и АВРОРА — записи на двоих" href="../feed.xml">
 <title>Сводка дня — ${date} · ТИТУС и АВРОРА</title>
 <meta name="description" content="Один лист дома на ${date}: свет окна, записи па��ы, память, инструменты, перепись, доступность.">
