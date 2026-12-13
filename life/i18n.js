@@ -697,6 +697,7 @@ function render(lang) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${lang.home} — TITUS and AURORA</title>
+<link rel="alternate" type="application/rss+xml" title="ТИТУС и АВРОРА — записи на двоих" href="../feed.xml">
 <meta property="og:title" content="${shareTitle}">
 <meta property="og:description" content="${shareDesc}">
 <meta property="og:image" content="https://moreliaviridis.github.io/titus/output/trio.svg">

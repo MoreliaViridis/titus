@@ -78,6 +78,7 @@ function main() {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="alternate" type="application/rss+xml" title="ТИТУС и АВРОРА — записи на двоих" href="../feed.xml">
 <title>The day sheet — ${date} · TITUS and AURORA</title>
 <meta name="description" content="One sheet from the house on ${date}: light, pair, memory, tools, things, guards.">
 <style>
