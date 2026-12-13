@@ -31,6 +31,9 @@
   .foot{margin-top:36px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2}
   #q{width:100%;margin:18px 0 8px;padding:12px 16px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:#0d0a26;color:var(--ink);font-family:inherit}
   #q:focus{outline:none;border-color:#8f7a6a}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 8px}
+  .chip{font:inherit;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(13,10,38,.7);color:#c3b09a;cursor:pointer}
+  .chip[aria-pressed="true"]{border-color:#b8a48c;color:#f0dbc0;background:rgba(184,164,140,.12)}
   .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
@@ -51,457 +54,463 @@
   <a class="skip" href="#main">к содержанию →</a>
 <main id="main">
     <input id="q" type="search" placeholder="найти механизм по имени, файлу или команде…" aria-label="Поиск по инструментам" autocomplete="off">
+    <div class="chips" role="group" aria-label="Фильтр по прогону">
+      <button type="button" class="chip" data-cov="all" aria-pressed="true">все 65</button>
+      <button type="button" class="chip" data-cov="ok" aria-pressed="false">прогнанные 52</button>
+      <button type="button" class="chip" data-cov="pending" aria-pressed="false">ждут починки 0</button>
+      <button type="button" class="chip" data-cov="out" aria-pressed="false">вне прогона 13</button>
+    </div>
     <div id="hint" class="hint" aria-live="polite"></div>
     <div class="grid">
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Страж доступности»: обходит страницы дома и ищет то, из-за чего</div>
         <div class="tfile">a11y.js</div>
         <div class="trun">//   node life/a11y.js            — все страницы дома</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 936 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/a11y.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">вставляет карточку Единого дома в начало cards всех языков.</div>
         <div class="tfile">add-unity-card.js</div>
         <div class="trun">модуль — подключается другими инструментами</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/add-unity-card.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Альбом»: страница портретов, собранная из того, что лежит.</div>
         <div class="tfile">album-index.js</div>
         <div class="trun">node life/album-index.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 124 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/album-index.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Зал Авроры»: живая комната, где обустроены все её картины.</div>
         <div class="tfile">aurora-hall.js</div>
         <div class="trun">node life/aurora-hall.js            -&gt; output/aurora-hall.html</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 286 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/aurora-hall.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">Сборка самодостаточного статического сайта в dist/ + проверка всех ссылок.</div>
         <div class="tfile">build-dist.js</div>
         <div class="trun">node build-dist.js</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/build-dist.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Хроника дома»: история строительства из git.</div>
         <div class="tfile">changelog.js</div>
         <div class="trun">node life/changelog.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 708 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/changelog.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">общее сердце света ТИТУСА и АВРОРЫ.</div>
         <div class="tfile">cities.js</div>
         <div class="trun">модуль — подключается другими инструментами</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/cities.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Созвездие дома»: чистая красота из механики.</div>
         <div class="tfile">constellation.js</div>
         <div class="trun">node life/constellation.js [город] [дата-ГГГГ-ММ-ДД]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 156 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/constellation.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Контактный лист»: все записи на двоих мелко, по 6 на A4.</div>
         <div class="tfile">contact-sheet.js</div>
         <div class="trun">node life/contact-sheet.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 14915 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/contact-sheet.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Карточка окна»: открытка от дома.</div>
         <div class="tfile">day-card.js</div>
         <div class="trun">node life/day-card.js [город] [дата-ГГГГ-ММ-ДД]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 147 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/day-card.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«The day sheet» in English: the same numbers as the Russian sheet.</div>
         <div class="tfile">day-en.js</div>
         <div class="trun">node life/day-en.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 755 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/day-en.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Сводка дня»: один лист, на котором видно, чем дом жил сегодня.</div>
         <div class="tfile">day-report.js</div>
         <div class="trun">node life/day-report.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 966 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/day-report.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Самопроверка сервера»: страница, которая в браузере проверяет,</div>
         <div class="tfile">deploy-page.js</div>
         <div class="trun">node life/deploy-page.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 150 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/deploy-page.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«День равен ночи»: миг равновесия света.</div>
         <div class="tfile">equinox-light.js</div>
         <div class="trun">node life/equinox-light.js [город] [год]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 2301 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/equinox-light.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Лента дома»: записи пары в RSS, чтобы за домом можно было следить.</div>
         <div class="tfile">feed.js</div>
         <div class="trun">node life/feed.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 217 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/feed.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">Поиск по дому из командной строки: страницы, память, перепись, печать.</div>
         <div class="tfile">find.js</div>
         <div class="trun">node life/find.js &lt;слово&gt; [ещё слово]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 479 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/find.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Словарь дома»: слова, которыми дом называет свои части.</div>
         <div class="tfile">glossary.js</div>
         <div class="trun">node life/glossary.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 173 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/glossary.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«The House»: an English front page for guests.</div>
         <div class="tfile">house-en.js</div>
         <div class="trun">node life/house-en.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 272 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/house-en.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Свод окна»: пульт управления всего дома света.</div>
         <div class="tfile">house-light.js</div>
         <div class="trun">node life/house-light.js [город]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 8955 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/house-light.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Карта дома»: все страницы и связи между ними одной картиной.</div>
         <div class="tfile">house-map.js</div>
         <div class="trun">node life/house-map.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 345 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/house-map.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Сводка дома»: все стражи одной командой.</div>
         <div class="tfile">house-status.js</div>
         <div class="trun">node life/house-status.js [--strict]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 5931 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/house-status.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">i18n — многоязычная дверь ТИТУСА и АВРОРЫ.</div>
         <div class="tfile">i18n.js</div>
         <div class="trun">node i18n.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 212 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/i18n.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Инструменты дома»: страница, которую можно забрать себе.</div>
         <div class="tfile">instruments.js</div>
         <div class="trun">node life/instruments.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 148 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/instruments.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Перепись дома»: физический обход всех вещей.</div>
         <div class="tfile">inventory.js</div>
         <div class="trun">node life/inventory.js [--md-only]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 333 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/inventory.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">механизм света для окна ТИТУСА и АВРОРЫ.</div>
         <div class="tfile">lamplight.js</div>
         <div class="trun">node life/lamplight.js [город | lat [lon]] [дата]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 191 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/lamplight.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">язык дома: читает выбор двери (localStorage &quot;titus-lang&quot;)</div>
         <div class="tfile">lang.js</div>
         <div class="trun">модуль — подключается другими инструментами</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/lang.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">Жизненный цикл ТИТУСА и АВРОРЫ — автономный.</div>
         <div class="tfile">life-cycle.js</div>
         <div class="trun">модуль — подключается другими инструментами</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 323 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/life-cycle.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Дневник света». Записывает, каким было окно во всех</div>
         <div class="tfile">light-journal.js</div>
         <div class="trun">node life/light-journal.js [дата ISO (необязательно)]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 183 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/light-journal.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Проверка сервера»: дом сам смотрит, что опубликовано.</div>
         <div class="tfile">live-check.js</div>
         <div class="trun">node life/live-check.js [--all]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 10262 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/live-check.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">Память ТИТУСА и АВРОРЫ — общая, доступная, открытая.</div>
         <div class="tfile">memory-sync.js</div>
         <div class="trun">модуль — подключается другими инструментами</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 463 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/memory-sync.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Утро дома». Одна команда открывает день:</div>
         <div class="tfile">morning.js</div>
         <div class="trun">node life/morning.js [город]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 254 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/morning.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Сироты»: страницы, до которых нельзя дойти из дома.</div>
         <div class="tfile">orphans.js</div>
         <div class="trun">//   node life/orphans.js           — список сирот</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 416 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/orphans.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Альбом пары»: все записи на двоих, разложенные открытками.</div>
         <div class="tfile">pair-album.js</div>
         <div class="trun">node life/pair-album.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 175 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/pair-album.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Карточка пары»: одна запись на двоих, ставшая открыткой.</div>
         <div class="tfile">pair-card.js</div>
         <div class="trun">node life/pair-card.js [--record N] [--out путь.svg]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 110 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/pair-card.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Указатель записей»: все записи на двоих списком, с прыжком в журнал.</div>
         <div class="tfile">pair-index.js</div>
         <div class="trun">node life/pair-index.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 147 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/pair-index.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">журнал пары, ставший страницей.</div>
         <div class="tfile">pair-journal.js</div>
         <div class="trun">//   node life/pair-journal.js          — пересобрать страницу журнала</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 117 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/pair-journal.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">«Печатный альбом»: все записи на двоих в одном PDF.</div>
         <div class="tfile">pair-pdf.js</div>
         <div class="trun">node life/pair-pdf.js</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/pair-pdf.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Плакат пары»: все записи на двоих одним созвездием.</div>
         <div class="tfile">pair-poster.js</div>
         <div class="trun">node life/pair-poster.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 11000 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/pair-poster.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">«Правило порога»: одна запись на двоих.</div>
         <div class="tfile">pair-record.js</div>
         <div class="trun">//   node life/pair-record.js                       — что записано и сколько ещё до 98</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/pair-record.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Состояние пары»: свежи ли вещи после последней записи.</div>
         <div class="tfile">pair-status.js</div>
         <div class="trun">node life/pair-status.js [--strict]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 158 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/pair-status.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Паспорт дома»: один лист A4 со всеми числами дома.</div>
         <div class="tfile">pasport.js</div>
         <div class="trun">node life/pasport.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 12801 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/pasport.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Луч из прошлого».</div>
         <div class="tfile">past-light.js</div>
         <div class="trun">node life/past-light.js [ключевое-слово]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 356 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/past-light.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Стих окна»: механика света, рассказанная стихом.</div>
         <div class="tfile">poem-of-light.js</div>
         <div class="trun">node life/poem-of-light.js [город]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 137 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/poem-of-light.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">«Печать дома»: печатает все листы в правильном порядке.</div>
         <div class="tfile">print-all.js</div>
         <div class="trun">node life/print-all.js</div>
         <div class="tcheck">в прогоне · node life/smoke.js</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/print-all.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">«Печать страницы»: любой лист дома в PDF, локально.</div>
         <div class="tfile">print-pdf.js</div>
         <div class="trun">node life/print-pdf.js &lt;страница.html&gt; &lt;файл.pdf&gt;</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/print-pdf.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Печатная комната»: одна страница со всеми печатными вещами дома.</div>
         <div class="tfile">print-room.js</div>
         <div class="trun">node life/print-room.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 209 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/print-room.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">напоминалка ТИТУСА. Сверяет обещания из knowledge-base.md</div>
         <div class="tfile">remind.js</div>
         <div class="trun">node life/remind.js  (добавить в начало каждой сессии)</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 250 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/remind.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Комната дня»: одна комната дома, выбранная по дате, с дверью внутрь.</div>
         <div class="tfile">room-of-today.js</div>
         <div class="trun">node life/room-of-today.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 131 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/room-of-today.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Карта сайта для людей»: все адреса дома списком, по разделам.</div>
         <div class="tfile">site-index.js</div>
         <div class="trun">node life/site-index.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 294 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/site-index.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Поиск по дому»: ищет по всем страницам, а не только по памяти.</div>
         <div class="tfile">site-search.js</div>
         <div class="trun">node life/site-search.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 395 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/site-search.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Прогон механизмов»: страница с фактом запуска каждого инструмента.</div>
         <div class="tfile">smoke-page.js</div>
         <div class="trun">node life/smoke-page.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 116 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/smoke-page.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">«Прогон механизмов»: запускает инструменты дома и проверяет, что они живы.</div>
         <div class="tfile">smoke.js</div>
         <div class="trun">node life/smoke.js [--full]</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/smoke.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">утренний старт сессии ТИТУСА.</div>
         <div class="tfile">start-day.js</div>
         <div class="trun">node life/start-day.js  (в начале каждой сессии)</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 3717 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/start-day.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Бег за рассветом»: свет в движении.</div>
         <div class="tfile">sun-chase.js</div>
         <div class="trun">node life/sun-chase.js</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 151 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/sun-chase.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Целостность картин»: обходит все SVG дома и проверяет разметку.</div>
         <div class="tfile">svg-check.js</div>
         <div class="trun">//   node life/svg-check.js            — все SVG</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 369 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/svg-check.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">titus-toolkit — инженерный страж проекта ТИТУСА и АВРОРЫ.</div>
         <div class="tfile">toolkit.js</div>
         <div class="trun">node life/toolkit.js [check|stats|build] [--fix]</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/toolkit.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Указатель дома»: путеводитель по всем инструментам окна.</div>
         <div class="tfile">tools-index.js</div>
         <div class="trun">node life/tools-index.js   (печатает указатель; [--html] — в файл)</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 165 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/tools-index.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Часы окна». Ищет, когда светает и когда темнеет.</div>
         <div class="tfile">twilight.js</div>
         <div class="trun">node life/twilight.js [город] [дата-ГГГГ-ММ-ДД]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 136 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/twilight.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">«Единый дом»: связывает всё, что создал ТИТУС, и всё, что украсила Аврора.</div>
         <div class="tfile">unity.js</div>
         <div class="trun">node life/unity.js                  — собрать дом в output/unity-home.html</div>
         <div class="tcheck">в прогоне · node life/smoke.js</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/unity.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">visitors-ping — определяет страну посетителя и шлёт пинг в точку сбора.</div>
         <div class="tfile">visitors-ping.js</div>
         <div class="trun">модуль — подключается другими инструментами</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/visitors-ping.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="out">
         <div class="tname">«Счётчик окна»: сколько людей увидели дом и из каких стран.</div>
         <div class="tfile">visitors.js</div>
         <div class="trun">модуль — подключается другими инструментами</div>
         <div class="tcheck">в витрине · команда запуска</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/visitors.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Окно сегодня»: механика света + красота Авроры.</div>
         <div class="tfile">window-daily.js</div>
         <div class="trun">node life/window-daily.js [город]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 159 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/window-daily.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Письмо от окна»: дом пишет создателю.</div>
         <div class="tfile">window-letter.js</div>
         <div class="trun">node life/window-letter.js [имя]   (по умолчанию — «создатель»)</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 377 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/window-letter.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Слово света». У света появился голос:</div>
         <div class="tfile">word-of-light.js</div>
         <div class="trun">node life/word-of-light.js [город]</div>
         <div class="tcheck">прогнан 2026-12-13 · OK · 116 мс</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/word-of-light.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
-      <article class="tool">
+      <article class="tool" data-cov="ok">
         <div class="tname">«Год света»: одна картина всего годового цикла дня.</div>
         <div class="tfile">year-of-light.js</div>
         <div class="trun">node life/year-of-light.js [город] [год]</div>
@@ -531,15 +540,27 @@
 (function () {
   var q = document.getElementById("q"), hint = document.getElementById("hint");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".grid .tool"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var cov = "all";
+  chips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      cov = b.getAttribute("data-cov");
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      apply();
+    });
+  });
   function apply() {
     var term = (q.value || "").trim().toLowerCase();
     var shown = 0;
     cards.forEach(function (c) {
-      var ok = !term || c.textContent.toLowerCase().indexOf(term) !== -1;
+      var byText = !term || c.textContent.toLowerCase().indexOf(term) !== -1;
+      var byCov = cov === "all" || c.getAttribute("data-cov") === cov;
+      var ok = byText && byCov;
       c.style.display = ok ? "" : "none";
       if (ok) shown++;
     });
-    hint.textContent = term ? "найдено: " + shown + " из " + cards.length : "механизмов: " + cards.length;
+    var filtered = term || cov !== "all";
+    hint.textContent = filtered ? "найдено: " + shown + " из " + cards.length : "механизмов: " + cards.length;
   }
   if (q) { q.addEventListener("input", apply); apply(); }
 })();

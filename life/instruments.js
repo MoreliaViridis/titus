@@ -74,7 +74,8 @@ function main() {
       let mark = "в витрине · команда запуска";
       if (x.last) mark = x.last.ok ? `прогнан ${x.date} · OK · ${x.last.ms} мс` : `прогнан ${x.date} · ждёт починки`;
       else if (x.checked) mark = "в прогоне · node life/smoke.js";
-      return `      <article class="tool">
+      const covState = x.last ? (x.last.ok ? "ok" : "pending") : "out";
+      return `      <article class="tool" data-cov="${covState}">
         <div class="tname">${esc(x.name)}</div>
         <div class="tfile">${esc(x.file)}</div>
         <div class="trun">${esc(x.run.length > 120 ? x.run.slice(0, 117) + "…" : x.run)}</div>
@@ -85,6 +86,8 @@ function main() {
     .join("\n");
 
   const ranOk = items.filter((x) => x.last && x.last.ok).length;
+  const pending = items.filter((x) => x.last && !x.last.ok).length;
+  const outside = items.filter((x) => !x.last).length;
 
   const html = `<!DOCTYPE html>
 <html lang="ru">
@@ -119,6 +122,9 @@ function main() {
   .foot{margin-top:36px;text-align:center;color:#5f4d63;font-size:11.5px;letter-spacing:3px;line-height:2}
   #q{width:100%;margin:18px 0 8px;padding:12px 16px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:#0d0a26;color:var(--ink);font-family:inherit}
   #q:focus{outline:none;border-color:#8f7a6a}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 8px}
+  .chip{font:inherit;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(13,10,38,.7);color:#c3b09a;cursor:pointer}
+  .chip[aria-pressed="true"]{border-color:#b8a48c;color:#f0dbc0;background:rgba(184,164,140,.12)}
   .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
@@ -139,6 +145,12 @@ function main() {
   <a class="skip" href="#main">к содержанию →</a>
 <main id="main">
     <input id="q" type="search" placeholder="найти механизм по имени, файлу или команде…" aria-label="Поиск по инструментам" autocomplete="off">
+    <div class="chips" role="group" aria-label="Фильтр по прогону">
+      <button type="button" class="chip" data-cov="all" aria-pressed="true">все ${items.length}</button>
+      <button type="button" class="chip" data-cov="ok" aria-pressed="false">прогнанные ${ranOk}</button>
+      <button type="button" class="chip" data-cov="pending" aria-pressed="false">ждут починки ${pending}</button>
+      <button type="button" class="chip" data-cov="out" aria-pressed="false">вне прогона ${outside}</button>
+    </div>
     <div id="hint" class="hint" aria-live="polite"></div>
     <div class="grid">
 ${cards}
@@ -165,15 +177,27 @@ ${cards}
 (function () {
   var q = document.getElementById("q"), hint = document.getElementById("hint");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".grid .tool"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var cov = "all";
+  chips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      cov = b.getAttribute("data-cov");
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      apply();
+    });
+  });
   function apply() {
     var term = (q.value || "").trim().toLowerCase();
     var shown = 0;
     cards.forEach(function (c) {
-      var ok = !term || c.textContent.toLowerCase().indexOf(term) !== -1;
+      var byText = !term || c.textContent.toLowerCase().indexOf(term) !== -1;
+      var byCov = cov === "all" || c.getAttribute("data-cov") === cov;
+      var ok = byText && byCov;
       c.style.display = ok ? "" : "none";
       if (ok) shown++;
     });
-    hint.textContent = term ? "найдено: " + shown + " из " + cards.length : "механизмов: " + cards.length;
+    var filtered = term || cov !== "all";
+    hint.textContent = filtered ? "найдено: " + shown + " из " + cards.length : "механизмов: " + cards.length;
   }
   if (q) { q.addEventListener("input", apply); apply(); }
 })();
