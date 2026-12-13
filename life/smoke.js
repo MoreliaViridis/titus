@@ -44,6 +44,12 @@ const FAST = [
   ["pair-journal.js", []],
   ["pair-album.js", []],
   ["pair-poster.js", []],
+  ["changelog.js", []],
+  ["contact-sheet.js", []],
+  ["day-en.js", []],
+  ["memory-sync.js", []],
+  ["pair-index.js", []],
+  ["house-status.js", []],
 ];
 
 const FULL = [
