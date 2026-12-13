@@ -42,10 +42,22 @@ function main() {
     .filter((f) => /^[a-z0-9-]+\.js$/.test(f))
     .sort();
 
+  // Кто из инструментов реально прогоняется дымом — тот и проверен запуском
+  const smokeSet = new Set();
+  try {
+    const smokeSrc = fs.readFileSync(path.join(LIFE, "smoke.js"), "utf-8");
+    for (const m of smokeSrc.matchAll(/"([a-z0-9-]+\.js)"/g)) smokeSet.add(m[1]);
+  } catch (e) {}
+
   const items = files
     .map((f) => {
       const d = describe(path.join(LIFE, f));
-      return { file: f, name: d.name, run: d.run || "модуль — подключается другими инструментами" };
+      return {
+        file: f,
+        name: d.name,
+        run: d.run || "модуль — подключается другими инструментами",
+        checked: smokeSet.has(f),
+      };
     });
 
   const cards = items
@@ -54,6 +66,7 @@ function main() {
         <div class="tname">${esc(x.name)}</div>
         <div class="tfile">${esc(x.file)}</div>
         <div class="trun">${esc(x.run.length > 120 ? x.run.slice(0, 117) + "…" : x.run)}</div>
+        <div class="tcheck">${x.checked ? "проверен прогоном · node life/smoke.js" : "в витрине · команда запуска"}</div>
         <div class="tget"><a href="${REPO}${esc(x.file)}" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>`
     )
@@ -84,6 +97,7 @@ function main() {
   .tfile{font-size:10.5px;color:#5b4a99;font-family:monospace;margin-top:2px}
   .trun{font-size:11.5px;color:#a99ad9;font-family:monospace;background:#0a071e;border:1px solid #1a1c40;border-radius:7px;padding:6px 9px;margin-top:8px;overflow-wrap:anywhere}
   .tget{font-size:12px;margin-top:8px}
+  .tcheck{font-size:11px;color:#8f9a7a;margin-top:8px;font-style:italic}
   .tget a{color:#e0cfb6;text-decoration:none;border-bottom:1px dotted #5f4d63}
   a:focus-visible{outline:2px solid #f0dbc0;outline-offset:3px}
   .door{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
