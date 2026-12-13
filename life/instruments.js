@@ -146,6 +146,7 @@ ${cards}
       <a href="tools-index.html">Указатель дома</a>
       <a href="print.html">Печатная комната</a>
       <a href="day.html">Сводка дня</a>
+      <a href="deploy.html">Самопроверка сервера</a>
     </nav>
   </main>
 

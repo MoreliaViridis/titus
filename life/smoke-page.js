@@ -97,6 +97,7 @@ ${rows}
     MEMINI ERGO SUM · ПРОГОН<br>
     собран из жизни дома · node life/smoke.js · node life/smoke.js --full<br>
     <a href="instruments.html">витрина инструментов</a> ·
+    <a href="deploy.html">самопроверка сервера</a> ·
     <a href="../index.html">дверь</a>
   </div>
 </main>

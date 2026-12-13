@@ -469,6 +469,7 @@ function build() {
     ["целостность картин", "life/svg-check.js"],
     ["инструменты дома", "life/instruments.js"],
     ["прогон (страница)", "life/smoke-page.js"],
+    ["самопроверка сервера", "life/deploy-page.js"],
     ["плакат пары", "life/pair-poster.js"],
     ["поиск по дому", "life/site-search.js"],
     ["комната дня", "life/room-of-today.js"],
@@ -660,7 +661,12 @@ function checkSmokeReport() {
     return ["[прогон] отчёт не читается: " + e.message];
   }
   const smoke = fs.readFileSync(path.join(ROOT, "life", "smoke.js"), "utf-8");
-  const names = new Set([...smoke.matchAll(/"([a-z0-9-]+\.js)"/g)].map((m) => m[1]));
+  const fastBlock = (smoke.match(/const FAST = \[([\s\S]*?)\];/) || [])[1] || "";
+  const names = new Set([...fastBlock.matchAll(/"([a-z0-9-]+\.js)"/g)].map((m) => m[1]));
+  if (rep.full) {
+    const fullBlock = (smoke.match(/const FULL = \[([\s\S]*?)\];/) || [])[1] || "";
+    for (const m of fullBlock.matchAll(/"([a-z0-9-]+\.js)"/g)) names.add(m[1]);
+  }
   const got = new Set((rep.results || []).map((r) => r.file));
   for (const n of names) {
     if (!got.has(n)) issues.push(`[прогон] ${n} нет в отчёте — запусти node life/smoke.js`);
