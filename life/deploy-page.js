@@ -28,6 +28,7 @@ function pages() {
     ["output/instruments.html", "витрина инструментов"],
     ["output/smoke.html", "прогон механизмов"],
     ["output/glossary.html", "словарь дома"],
+    ["output/glossary-en.html", "glossary in English"],
     ["output/status.html", "состояние дома"],
     ["output/search.html", "поиск"],
     ["output/house-map.html", "карта дома"],

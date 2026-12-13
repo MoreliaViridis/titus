@@ -141,7 +141,7 @@ function main() {
       <a href="search.html">Search</a>
       <a href="house-map.html">Map</a>
       <a href="room-of-today-en.html">Room of the day</a>
-      <a href="glossary.html">Glossary</a>
+      <a href="glossary-en.html">Glossary</a>
       <a href="status.html">Status</a>
     </nav>
   </main>

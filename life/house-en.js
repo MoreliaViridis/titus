@@ -44,7 +44,7 @@ function main() {
     ["Memory — open database", "our writings with live search", "../life/memory-pub.html", `${c.memory} entries`],
     ["The day sheet", "light, pair, memory, things, guards — today", "day-en.html", ""],
     ["Room of the day", "one room chosen for today — and another one tomorrow", "room-of-today-en.html", ""],
-    ["Glossary", "the words the house calls its own parts", "glossary.html", ""],
+    ["Glossary", "the words the house calls its own parts", "glossary-en.html", ""],
     ["State of the house", "all the guards on one board: links, accessibility, orphans, pair, run, pictures, prints", "status.html", ""],
     ["The print room", "everything you can hold: passport, day sheet, album, journal, map", "print.html", `${c.prints} things`],
     ["Search the house", "every page, every memory entry, every printable", "search.html", ""],
