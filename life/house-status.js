@@ -122,6 +122,7 @@ const EN_NAMES = {
   "картины": "pictures",
   "печатная комната": "print room",
   "карта сайта": "site map",
+  "словарь": "glossary",
   "лента записей": "feed",
 };
 
@@ -135,7 +136,8 @@ function toEn(v) {
     .replace(/^проверено (\d+) · с замечаниями (\d+)$/, "checked $1 · issues $2")
     .replace(/^вещей (\d+)$/, "items $1")
     .replace(/^(\d+) из (\d+) адресов$/, "$1 of $2 addresses")
-    .replace(/^(\d+) из (\d+) · последняя (.*)$/, "$1 of $2 · latest $3");
+    .replace(/^(\d+) из (\d+) · последняя (.*)$/, "$1 of $2 · latest $3")
+    .replace(/^слов (\d+) · страницы RU и EN · лента (есть|нет)$/, "words $1 · pages RU and EN · feed $2");
 }
 
 function writePageEn(rows, bad) {
@@ -296,6 +298,25 @@ function main() {
     name: "карта сайта",
     href: "site-index.html",
     val: `${mapLinks} из ${sitemapUrls} адресов`,
+  });
+
+  // словарь: сколько слов и живы ли обе страницы
+  let glWords = 0, glRu = false, glEn = false, glFeed = false;
+  try {
+    const src = fs.readFileSync(path.join(ROOT, "life", "glossary.js"), "utf-8");
+    const ruBlock = src.slice(src.indexOf("const WORDS = ["), src.indexOf("const WORDS_EN"));
+    glWords = (ruBlock.match(/\{ w: "/g) || []).length;
+    const ruHtml = fs.readFileSync(path.join(ROOT, "output", "glossary.html"), "utf-8");
+    const enHtml = fs.readFileSync(path.join(ROOT, "output", "glossary-en.html"), "utf-8");
+    glRu = ruHtml.length > 2000;
+    glEn = enHtml.length > 2000;
+    glFeed = ruHtml.includes("feed.xml") && enHtml.includes("feed.xml");
+  } catch (e) {}
+  rows.push({
+    ok: glWords > 0 && glRu && glEn && glFeed,
+    name: "словарь",
+    href: "glossary.html",
+    val: `слов ${glWords} · страницы RU и EN · лента ${glFeed ? "есть" : "нет"}`,
   });
 
   // лента: записи в ленте против журнала
