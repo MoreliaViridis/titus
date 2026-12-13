@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://moreliaviridis.github.io/titus</loc><lastmod>2026-12-13</lastmod><priority>1</priority></url>
   <url><loc>https://moreliaviridis.github.io/titus/output/status.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://moreliaviridis.github.io/titus/output/site-index.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://moreliaviridis.github.io/titus/output/glossary.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://moreliaviridis.github.io/titus/output/glossary-en.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://moreliaviridis.github.io/titus/output/smoke.html</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>

@@ -237,6 +237,7 @@ function stats() {
 const SITEMAP_ALWAYS = [
   ["", 1.0],
   ["output/status.html", 0.7],
+  ["output/site-index.html", 0.6],
   ["output/glossary.html", 0.7],
   ["output/glossary-en.html", 0.7],
   ["output/smoke.html", 0.6],
@@ -478,6 +479,7 @@ function build() {
     ["инструменты дома", "life/instruments.js"],
     ["прогон (страница)", "life/smoke-page.js"],
     ["самопроверка сервера", "life/deploy-page.js"],
+    ["карта сайта для людей", "life/site-index.js"],
     ["словарь дома", "life/glossary.js"],
     ["состояние дома", "life/house-status.js"],
     ["плакат пары", "life/pair-poster.js"],

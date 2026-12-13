@@ -152,6 +152,7 @@ ${cards}
       <a href="deploy.html">Самопроверка сервера</a>
       <a href="glossary.html">Словарь дома</a>
       <a href="status.html">Состояние дома</a>
+      <a href="site-index.html">Карта сайта</a>
     </nav>
   </main>
 
