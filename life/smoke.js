@@ -86,11 +86,13 @@ function run(file, args) {
 
 function main() {
   const full = process.argv.includes("--full");
-  const list = full ? FAST.concat(FULL) : FAST;
+  const net = process.argv.includes("--net");
+  let list = full ? FAST.concat(FULL) : FAST;
+  if (net) list = list.concat([["live-check.js", []]]);
   const fails = [];
   const results = [];
 
-  console.log(`ПРОГОН МЕХАНИЗМОВ · ${list.length} инструментов${full ? " (полный)" : ""}`);
+  console.log(`ПРОГОН МЕХАНИЗМОВ · ${list.length} инструментов${full ? " (полный)" : ""}${net ? " (сеть)" : ""}`);
   console.log("---------------------------------------------------");
   for (const [file, args] of list) {
     const r = run(file, args);
