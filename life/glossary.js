@@ -28,6 +28,7 @@ const WORDS = [
   { w: "Печатная комната", d: "Всё, что можно взять в руки: паспорт, сводка дня, альбом открыток, журнал, карта, словарь и другие листы.", h: "print.html", l: "печать" },
   { w: "Память", d: "Открытая база записей с живым поиском. Всё, что мы считали важным, ищется любым словом.", h: "../life/memory-pub.html", l: "память" },
   { w: "Хроника", d: "История дома из git: что и когда было сделано на самом деле, включая работу, ещё не зафиксированную.", h: "changelog.html", l: "хроника" },
+  { w: "Лента", d: "Последние 20 записей пары в RSS: чтобы следить за домом, не заходя каждый день.", h: "../feed.xml", l: "лента" },
 ];
 
 const WORDS_EN = [
@@ -47,6 +48,7 @@ const WORDS_EN = [
   { w: "Print room", d: "Everything you can hold: passport, day sheet, album of postcards, journal, map, glossary and other sheets.", h: "print.html", l: "the print room" },
   { w: "Memory", d: "An open base of entries with live search. Whatever we considered important can be found by any word.", h: "../life/memory-pub.html", l: "memory" },
   { w: "Chronicle", d: "The history of the house from git: what was really done and when, including work not yet fixed.", h: "changelog.html", l: "the chronicle" },
+  { w: "Feed", d: "The latest 20 records of the pair in RSS: follow the house without visiting every day.", h: "../feed.xml", l: "the feed" },
 ];
 
 const UI = {
