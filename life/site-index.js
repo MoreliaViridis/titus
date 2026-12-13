@@ -12,6 +12,14 @@ function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function plural(n, one, few, many) {
+  const a = n % 100, b = n % 10;
+  if (a > 10 && a < 20) return many;
+  if (b === 1) return one;
+  if (b >= 2 && b <= 4) return few;
+  return many;
+}
+
 function localPath(url) {
   const m = url.match(/^https:\/\/moreliaviridis\.github\.io\/titus\/?(.*)$/);
   return m ? m[1] : null;
@@ -127,7 +135,7 @@ ${rows}
     <div class="eyebrow">карта сайта</div>
     <h1>ВСЕ АДРЕСА ДОМА</h1>
     <div class="band"></div>
-    <p class="count">${total} адресов · ${tools} инструментов · ${prints} печатных вещей · ${records} записей на двоих</p>
+    <p class="count">${total} ${plural(total, "адрес", "адреса", "адресов")} · ${tools} ${plural(tools, "инструмент", "инструмента", "инструментов")} · ${prints} ${plural(prints, "печатная вещь", "печатные вещи", "печатных вещей")} · ${records} ${plural(records, "запись", "записи", "записей")} на двоих</p>
   </header>
   <input id="q" type="search" placeholder="найти адрес или заголовок…" aria-label="Поиск по карте сайта" autocomplete="off">
   <div id="hint" class="hint" aria-live="polite"></div>
