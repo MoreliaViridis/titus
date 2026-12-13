@@ -27,6 +27,8 @@ function pages() {
     ["output/rooms.html", "архив комнат"],
     ["output/instruments.html", "витрина инструментов"],
     ["output/smoke.html", "прогон механизмов"],
+    ["output/glossary.html", "словарь дома"],
+    ["output/status.html", "состояние дома"],
     ["output/search.html", "поиск"],
     ["output/house-map.html", "карта дома"],
     ["output/print.html", "печатная комната"],
