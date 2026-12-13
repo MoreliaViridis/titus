@@ -4,10 +4,24 @@
 // Запуск: node life/print-all.js
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { renderPdf } = require("./print-pdf.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const date = new Date().toISOString().slice(0, 10);
+const MANIFEST = path.join(ROOT, "life", "print-hashes.json");
+
+function readManifest() {
+  try {
+    return JSON.parse(fs.readFileSync(MANIFEST, "utf-8"));
+  } catch (e) {
+    return {};
+  }
+}
+
+function hashOf(p) {
+  return crypto.createHash("sha1").update(fs.readFileSync(p)).digest("hex");
+}
 
 const JOBS = [
   ["output/pair-album.html", "output/pair-album.pdf"],
@@ -43,25 +57,44 @@ const DAY_JOBS = (() => {
 })();
 
 function main() {
-  let ok = 0;
+  const force = process.argv.includes("--all");
+  const manifest = readManifest();
+  let printed = 0;
+  let fresh = 0;
   let failed = 0;
+
   for (const [pageRel, pdfRel] of JOBS.concat(DAY_JOBS)) {
     const page = path.join(ROOT, pageRel);
+    const pdf = path.join(ROOT, pdfRel);
     if (!fs.existsSync(page)) {
       console.log(`  пропуск: нет ${pageRel}`);
       failed++;
       continue;
     }
+    const hash = hashOf(page);
+    if (!force && manifest[pageRel] === hash && fs.existsSync(pdf)) {
+      console.log(`  OK  ${pdfRel} · свежо`);
+      // Лист не перепечатан, но он соответствует странице — отмечаем его свежим
+      try {
+        const now = new Date();
+        fs.utimesSync(pdf, now, now);
+      } catch (e) {}
+      fresh++;
+      continue;
+    }
     try {
-      const { size, pages } = renderPdf(page, path.join(ROOT, pdfRel));
+      const { size, pages } = renderPdf(page, pdf);
       console.log(`  OK  ${pdfRel} · ${(size / 1024).toFixed(0)} КБ · листов ${pages || "?"}`);
-      ok++;
+      manifest[pageRel] = hash;
+      printed++;
     } catch (e) {
       console.log(`  ЖДЁТ ${pdfRel}: ${String(e.message).slice(0, 120)}`);
       failed++;
     }
   }
-  console.log(`Напечатано: ${ok} · не удалось: ${failed}`);
+
+  fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + "\n", "utf-8");
+  console.log(`Напечатано: ${printed} · свежо: ${fresh} · не удалось: ${failed}`);
   process.exit(failed ? 1 : 0);
 }
 

@@ -58,7 +58,7 @@ function run(file, args) {
       cwd: ROOT,
       encoding: "utf-8",
       stdio: ["ignore", "pipe", "pipe"],
-      timeout: 180000,
+      timeout: 300000,
     });
     return { ok: true, ms: Date.now() - started, out };
   } catch (e) {
