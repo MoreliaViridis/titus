@@ -76,6 +76,9 @@ function main() {
   .row.none .mark{color:#6a5570}
   .file{font-family:monospace;font-size:13px;color:#cbb9a2}
   .ms{margin-left:auto;font-size:12px;color:#8f7a6a}
+  #q{width:100%;margin:18px 0 6px;padding:12px 16px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:#0d0a26;color:var(--ink);font-family:inherit}
+  #q:focus{outline:none;border-color:#8f7a6a}
+  .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
   .foot{text-align:center;margin-top:36px;color:#6a5570;font-size:12px;letter-spacing:3px;line-height:2}
   .foot a{color:#b8a48c;text-decoration:none}
 </style>
@@ -89,6 +92,8 @@ function main() {
     <div class="band"></div>
   </header>
 
+  <input id="q" type="search" placeholder="найти механизм…" aria-label="Поиск по прогону" autocomplete="off">
+  <div id="hint" class="hint" aria-live="polite"></div>
   <ul>
 ${rows}
   </ul>
@@ -102,6 +107,23 @@ ${rows}
     <a href="../index.html">дверь</a>
   </div>
 </main>
+<script>
+(function () {
+  var q = document.getElementById("q"), hint = document.getElementById("hint");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("ul .row"));
+  function apply() {
+    var term = (q.value || "").trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (r) {
+      var ok = !term || r.textContent.toLowerCase().indexOf(term) !== -1;
+      r.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    hint.textContent = term ? "найдено: " + shown + " из " + rows.length : "механизмов: " + rows.length;
+  }
+  if (q) { q.addEventListener("input", apply); apply(); }
+})();
+</script>
 </body>
 </html>`;
 
