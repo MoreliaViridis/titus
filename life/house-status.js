@@ -237,6 +237,7 @@ function main() {
   rows.push({
     ok: tk.ok,
     name: "счётчики, ссылки, сироты-ссылки, sitemap",
+    href: "counters.html",
     val: firstLine(tk.out) || "молчит",
   });
 
