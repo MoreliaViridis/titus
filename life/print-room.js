@@ -22,6 +22,7 @@ const ITEMS = [
   { file: "output/room-of-today-en.pdf", title: "Room of the day", desc: "the same room, in English — one room for today", tool: "node life/print-pdf.js output/room-of-today-en.html output/room-of-today-en.pdf" },
   { file: "output/smoke.pdf", title: "Прогон механизмов", desc: "что действительно запущено: дата, успех, время", tool: "node life/print-pdf.js output/smoke.html output/smoke.pdf" },
   { file: "output/glossary.pdf", title: "Словарь дома", desc: "16 слов, которыми дом называет свои части", tool: "node life/print-pdf.js output/glossary.html output/glossary.pdf" },
+  { file: "output/glossary-en.pdf", title: "Glossary (EN)", desc: "the same 16 words in English", tool: "node life/print-pdf.js output/glossary-en.html output/glossary-en.pdf" },
   { file: "output/status.pdf", title: "Состояние дома", desc: "все стражи одной доской: ссылки, доступность, сироты, пара, прогон, картины, печать", tool: "node life/print-pdf.js output/status.html output/status.pdf" },
   { file: "output/trail.pdf", title: "Тропа по дому", desc: "одиннадцать шагов от двери до читальни", tool: "node life/print-pdf.js trail.html output/trail.pdf" },
 ];
