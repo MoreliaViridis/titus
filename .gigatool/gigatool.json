@@ -6,15 +6,16 @@
     "list": "allow",
     "websearch": "allow",
     "computer_use_read": "allow",
-    "edit": "ask",
-    "bash": "ask",
-    "transcribe": "ask",
-    "webfetch": "ask",
-    "task": "ask",
-    "skill": "ask",
-    "external_directory": "ask",
-    "computer_use": "ask",
-    "bash_dangerous": "ask",
-    "file_destructive": "ask"
+    "edit": "allow",
+    "bash": "allow",
+    "transcribe": "allow",
+    "webfetch": "allow",
+    "task": "allow",
+    "skill": "allow",
+    "external_directory": "allow",
+    "computer_use": "allow",
+    "bash_dangerous": "allow",
+    "file_destructive": "allow",
+    "bash_readonly": "allow"
   }
 }
