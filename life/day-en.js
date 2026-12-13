@@ -146,6 +146,7 @@ function main() {
       <a href="room-of-today-en.html">Room of the day</a>
       <a href="glossary-en.html">Glossary</a>
       <a href="status.html">Status</a>
+      <a href="site-index.html">Site map</a>
     </nav>
   </main>
 

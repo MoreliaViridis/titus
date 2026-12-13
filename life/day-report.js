@@ -193,6 +193,7 @@ function main() {
       <a href="smoke.html">Прогон</a>
       <a href="status.html">Состояние дома</a>
       <a href="glossary.html">Словарь</a>
+      <a href="site-index.html">Карта сайта</a>
       <a href="day-${date}.pdf">Этот лист в PDF</a>
     </nav>
 
