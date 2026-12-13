@@ -470,6 +470,7 @@ function build() {
     ["инструменты дома", "life/instruments.js"],
     ["прогон (страница)", "life/smoke-page.js"],
     ["самопроверка сервера", "life/deploy-page.js"],
+    ["словарь дома", "life/glossary.js"],
     ["плакат пары", "life/pair-poster.js"],
     ["поиск по дому", "life/site-search.js"],
     ["комната дня", "life/room-of-today.js"],

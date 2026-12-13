@@ -147,6 +147,7 @@ ${cards}
       <a href="print.html">Печатная комната</a>
       <a href="day.html">Сводка дня</a>
       <a href="deploy.html">Самопроверка сервера</a>
+      <a href="glossary.html">Словарь дома</a>
     </nav>
   </main>
 

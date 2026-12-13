@@ -38,6 +38,7 @@ const FAST = [
   ["instruments.js", []],
   ["smoke-page.js", []],
   ["deploy-page.js", []],
+  ["glossary.js", []],
   ["tools-index.js", ["--html"]],
   ["album-index.js", []],
   ["pair-journal.js", []],
