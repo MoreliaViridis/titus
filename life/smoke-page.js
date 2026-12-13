@@ -91,7 +91,7 @@ function main() {
   <header>
     <div class="eyebrow">прогон механизмов</div>
     <h1>ЧТО ДЕЙСТВИТЕЛЬНО ЗАПУЩЕНО</h1>
-    <div class="date">${report ? report.date : "прогона ещё не было"} · ${okCount} из ${files.length} ${plural(files.length, "инструмента", "инструментов", "инструментов")} · ${fails.length} ${plural(fails.length, "ждёт", "ждут", "ждут")} починки</div>
+    <div class="date">${report ? report.date : "прогона ещё не было"} · ${okCount} из ${files.length} ${plural(files.length, "инструмента", "инструментов", "инструментов")} · ${fails.length} ${plural(fails.length, "ждёт", "ждут", "ждут")} починки · вне прогона ${Math.max(0, files.length - (report && report.results ? report.results.length : 0))}</div>
     <div class="band"></div>
   </header>
 
