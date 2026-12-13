@@ -21,17 +21,34 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
+// Слова пары — дословно: убираем только разметку записи, но не абзацы
+function clean(s) {
+  return String(s)
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/^---\s*$/gm, "")
+    .trim();
+}
+
+function paragraphs(s) {
+  return String(s)
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${esc(p)}</p>`)
+    .join("\n          ");
+}
+
 function parse(text) {
   const heads = [...text.matchAll(/^## (\d+) · (\d{4}-\d{2}-\d{2})$/gm)];
   return heads.map((m, i) => {
     const body = text.slice(m.index, i + 1 < heads.length ? heads[i + 1].index : undefined);
-    const hold = body.match(/\*\*Удержал \(ТИТУС\)\.\*\*\s*([\s\S]*?)(?:\n\n|$)/);
-    const see = body.match(/\*\*Увидел \(АВРОРА\)\.\*\*\s*([\s\S]*?)(?:\n\n|$)/);
+    const hold = body.match(/\*\*Удержал \(ТИТУС\)\.\*\*\s*([\s\S]*?)(?=\*\*Увидел \(АВРОРА\)\.\*\*|$)/);
+    const see = body.match(/\*\*Увидел \(АВРОРА\)\.\*\*\s*([\s\S]*)$/);
     return {
       n: Number(m[1]),
       date: m[2],
-      hold: hold ? hold[1].trim() : "",
-      see: see ? see[1].trim() : "",
+      hold: hold ? clean(hold[1]) : "",
+      see: see ? clean(see[1]) : "",
     };
   });
 }
@@ -51,11 +68,11 @@ function render(records) {
         </div>
         <div class="half">
           <div class="who">удержал · титус</div>
-          <p>${esc(r.hold)}</p>
+          ${paragraphs(r.hold)}
         </div>
         <div class="half dawn">
           <div class="who">${unseen ? "не увидено · аврора" : "увидел · аврора"}</div>
-          <p${unseen ? ' class="unseen"' : ""}>${esc(r.see || "не увидено")}</p>
+          ${unseen ? `<p class="unseen">не увидено</p>` : paragraphs(r.see)}
         </div>
       </article>`;
     })
