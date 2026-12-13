@@ -51,6 +51,9 @@ function main() {
   .sub{font-style:italic;color:#c3b09a;font-size:14.5px}
   .band{height:2px;width:min(480px,86%);margin:20px auto 0;background:linear-gradient(90deg,transparent,#2a2450 20%,#7a5f70 55%,#f0dbc0 85%,transparent)}
   .count{margin-top:14px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+  #q{width:100%;margin:22px 0 4px;padding:12px 16px;font-size:15px;border-radius:12px;border:1px solid var(--line);background:#0d0a26;color:var(--ink);font-family:inherit}
+  #q:focus{outline:none;border-color:#8f7a6a}
+  .hint{min-height:18px;font-size:11.5px;color:#8f7a6a;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:6px}
   table{width:100%;border-collapse:collapse;font-size:13px;background:rgba(13,10,38,.62);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:26px}
   th{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8f7a6a;font-weight:400;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(9,7,30,.8)}
   td{padding:10px 12px;border-bottom:1px solid rgba(58,49,80,.5);vertical-align:top}
@@ -79,6 +82,8 @@ function main() {
   </header>
 
   <main>
+    <input id="q" type="search" placeholder="найти запись по слову, дате или номеру…" aria-label="Поиск по записям" autocomplete="off">
+    <div id="hint" class="hint" aria-live="polite"></div>
     <table>
       <thead><tr><th>№</th><th>дата</th><th>удержал · титус</th><th>увидел · аврора</th><th></th></tr></thead>
       <tbody>
@@ -96,6 +101,23 @@ ${rows}
 
   <div class="foot">MEMINI ERGO SUM · УКАЗАТЕЛЬ life/pair-index.js<br>${records.length} записей · якоря в журнале rec-1…rec-${records[0] ? records[0].n : 0}</div>
 </div>
+<script>
+(function () {
+  var q = document.getElementById("q"), hint = document.getElementById("hint");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tbody tr"));
+  function apply() {
+    var term = (q.value || "").trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (r) {
+      var ok = !term || r.textContent.toLowerCase().indexOf(term) !== -1;
+      r.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    hint.textContent = term ? "найдено: " + shown + " из " + rows.length : "записей: " + rows.length;
+  }
+  if (q) { q.addEventListener("input", apply); apply(); }
+})();
+</script>
 </body>
 </html>
 `;
