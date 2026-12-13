@@ -590,17 +590,69 @@ function selftest() {
   return failures.length;
 }
 
+// ---------- проверка: порядок в корне ----------
+function checkRootOrder() {
+  const issues = [];
+  const allowedFiles = new Set([
+    "index.html", "window-home.html", "trail.html", "para.html", "para-en.html",
+    "reader.html", "viewer.html", "gallery.html", "contact.html", "invite-ai.html",
+    "aurora-watercolor.html", "README.md", "memory.md", "diary.md", "ПАРА.md",
+    "robots.txt", "sitemap.xml", ".gitignore",
+  ]);
+  const allowedDirs = new Set([
+    "aurora", "docs", "img", "lang", "letters", "life", "output", "tools", "titus-five-days-verify",
+  ]);
+  for (const name of fs.readdirSync(ROOT)) {
+    if (name.startsWith(".")) continue;
+    const st = fs.statSync(path.join(ROOT, name));
+    if (st.isDirectory()) {
+      if (!allowedDirs.has(name)) issues.push(`[порядок] лишняя папка в корне: ${name}/ — определи её место`);
+    } else if (!allowedFiles.has(name)) {
+      issues.push(`[порядок] лишний файл в корне: ${name} — его место в папке`);
+    }
+  }
+  return issues;
+}
+
+// ---------- проверка: тропа ведёт туда, куда обещает ----------
+function checkTrail() {
+  const issues = [];
+  const p = path.join(ROOT, "trail.html");
+  if (!fs.existsSync(p)) return ["[тропа] trail.html нет — тропа потерялась"];
+  const t = fs.readFileSync(p, "utf-8");
+  const steps = [...t.matchAll(/<a class="step" href="([^"]+)"/g)].map((m) => m[1]);
+  if (steps.length !== 11) issues.push(`[тропа] шагов ${steps.length}, а обещано одиннадцать`);
+  for (const href of steps) {
+    const file = href.split("?")[0].split("#")[0];
+    if (!file) continue;
+    if (!fs.existsSync(path.join(ROOT, file))) issues.push(`[тропа] шаг ведёт в пустоту: ${href}`);
+  }
+  return issues;
+}
+
+// ---------- проверка: витрина инструментов полна ----------
+function checkToolsCatalog() {
+  const issues = [];
+  const dir = path.join(ROOT, "life");
+  const tools = fs.readdirSync(dir).filter((f) => /^[a-z0-9-]+\.js$/.test(f)).length;
+  const p = path.join(ROOT, "output", "instruments.html");
+  if (!fs.existsSync(p)) return ["[инструменты] output/instruments.html нет — запусти node life/instruments.js"];
+  const shown = (fs.readFileSync(p, "utf-8").match(/class="tool"/g) || []).length;
+  if (shown !== tools) issues.push(`[инструменты] в каталоге ${shown}, а в life/ ${tools} — запусти node life/instruments.js`);
+  return issues;
+}
+
 // ---------- главное ----------
 const cmd = process.argv[2] || "check";
 if (cmd === "check") {
-  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkFactNumbering(), ...checkDoors(), ...checkSitemap(), ...checkI18nCounters(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth()];
+  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkFactNumbering(), ...checkDoors(), ...checkSitemap(), ...checkI18nCounters(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog()];
   console.log(all.length ? "Найдено несоответствий:\n" + all.join("\n") : "Всё согласовано.");
   process.exit(all.length ? 1 : 0);
 } else if (cmd === "stats") {
   console.log(stats());
 } else if (cmd === "build") {
   build();
-  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth()];
+  const all = [...checkCounters(), ...checkCollection(), ...checkLinks(), ...checkInventory(), ...checkOrphans(), ...checkSvgHealth(), ...checkRootOrder(), ...checkTrail(), ...checkToolsCatalog()];
   console.log(all.length ? "\nПосле сборки несоответствий:\n" + all.join("\n") : "\nПосле сборки всё согласовано.");
   process.exit(all.length ? 1 : 0);
 } else if (cmd === "selftest") {

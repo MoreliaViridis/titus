@@ -10,12 +10,7 @@ const root = path.resolve(__dirname, "..");
 // Живые числа для карточек дверей: инструменты и печатные вещи.
 function countTools() {
   const dir = path.join(root, "life");
-  let n = 0;
-  for (const f of fs.readdirSync(dir)) {
-    if (!/^[a-z-]+\.js$/.test(f)) continue;
-    if (/^\/\/\s*Запуск:/m.test(fs.readFileSync(path.join(dir, f), "utf-8"))) n++;
-  }
-  return n;
+  return fs.readdirSync(dir).filter((f) => /^[a-z0-9-]+\.js$/.test(f)).length;
 }
 function countPrints() {
   try {

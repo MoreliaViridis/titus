@@ -39,15 +39,14 @@ function plural(n, one, few, many) {
 function main() {
   const files = fs
     .readdirSync(LIFE)
-    .filter((f) => /^[a-z-]+\.js$/.test(f))
+    .filter((f) => /^[a-z0-9-]+\.js$/.test(f))
     .sort();
 
   const items = files
     .map((f) => {
       const d = describe(path.join(LIFE, f));
-      return { file: f, ...d };
-    })
-    .filter((x) => x.run);
+      return { file: f, name: d.name, run: d.run || "модуль — подключается другими инструментами" };
+    });
 
   const cards = items
     .map(

@@ -33,12 +33,7 @@ function memoryCount() {
 
 function toolsCount() {
   const dir = path.join(ROOT, "life");
-  let n = 0;
-  for (const f of fs.readdirSync(dir)) {
-    if (!/^[a-z-]+\.js$/.test(f)) continue;
-    if (/^\/\/\s*Запуск:/m.test(fs.readFileSync(path.join(dir, f), "utf-8"))) n++;
-  }
-  return n;
+  return fs.readdirSync(dir).filter((f) => /^[a-z0-9-]+\.js$/.test(f)).length;
 }
 
 function inventory() {

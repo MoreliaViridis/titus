@@ -25,9 +25,7 @@ function counts() {
   const files = walk(ROOT, []);
   const pages = files.filter((f) => f.endsWith(".html")).length;
   const pictures = files.filter((f) => f.endsWith(".svg")).length;
-  const tools = fs.readdirSync(path.join(ROOT, "life")).filter(
-    (f) => /^[a-z-]+\.js$/.test(f) && /^\/\/\s*Запуск:/m.test(fs.readFileSync(path.join(ROOT, "life", f), "utf-8"))
-  ).length;
+  const tools = fs.readdirSync(path.join(ROOT, "life")).filter((f) => /^[a-z0-9-]+\.js$/.test(f)).length;
   let memory = 0;
   try { memory = JSON.parse(fs.readFileSync(path.join(ROOT, "life", "memory-index.json"), "utf-8")).length; } catch (e) {}
   let prints = 0;

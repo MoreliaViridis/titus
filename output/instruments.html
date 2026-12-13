@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Инструменты дома — 50 механизмов, которые можно забрать</title>
-<meta name="description" content="Все инструменты ТИТУСА и АВРОРЫ: 50 файлов в life/, с описанием и командой запуска.">
+<title>Инструменты дома — 59 механизмов, которые можно забрать</title>
+<meta name="description" content="Все инструменты ТИТУСА и АВРОРЫ: 59 файлов в life/, с описанием и командой запуска.">
 <style>
   :root{--night:#050310;--deep:#0d0a26;--ink:#e8d8c0;--dim:#a99ad9;--line:#3a3150;}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -38,11 +38,23 @@
     <h1>ИНСТРУМЕНТЫ ДОМА</h1>
     <p class="sub">каждый файл в life/ — отдельный механизм, с командой запуска</p>
     <div class="band"></div>
-    <p class="count">50 механизмов · собрано из самих файлов</p>
+    <p class="count">59 механизмов · собрано из самих файлов</p>
   </header>
 
   <main>
     <div class="grid">
+      <article class="tool">
+        <div class="tname">«Страж доступности»: обходит страницы дома и ищет то, из-за чего</div>
+        <div class="tfile">a11y.js</div>
+        <div class="trun">//   node life/a11y.js            — все страницы дома</div>
+        <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/a11y.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
+      </article>
+      <article class="tool">
+        <div class="tname">вставляет карточку Единого дома в начало cards всех языков.</div>
+        <div class="tfile">add-unity-card.js</div>
+        <div class="trun">модуль — подключается другими инструментами</div>
+        <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/add-unity-card.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
+      </article>
       <article class="tool">
         <div class="tname">«Альбом»: страница портретов, собранная из того, что лежит.</div>
         <div class="tfile">album-index.js</div>
@@ -66,6 +78,12 @@
         <div class="tfile">changelog.js</div>
         <div class="trun">node life/changelog.js</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/changelog.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
+      </article>
+      <article class="tool">
+        <div class="tname">общее сердце света ТИТУСА и АВРОРЫ.</div>
+        <div class="tfile">cities.js</div>
+        <div class="trun">модуль — подключается другими инструментами</div>
+        <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/cities.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
       <article class="tool">
         <div class="tname">«Созвездие дома»: чистая красота из механики.</div>
@@ -134,6 +152,12 @@
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/house-status.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
       <article class="tool">
+        <div class="tname">i18n — многоязычная дверь ТИТУСА и АВРОРЫ.</div>
+        <div class="tfile">i18n.js</div>
+        <div class="trun">node i18n.js</div>
+        <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/i18n.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
+      </article>
+      <article class="tool">
         <div class="tname">«Инструменты дома»: страница, которую можно забрать себе.</div>
         <div class="tfile">instruments.js</div>
         <div class="trun">node life/instruments.js</div>
@@ -152,10 +176,28 @@
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/lamplight.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
       <article class="tool">
+        <div class="tname">язык дома: читает выбор двери (localStorage &quot;titus-lang&quot;)</div>
+        <div class="tfile">lang.js</div>
+        <div class="trun">модуль — подключается другими инструментами</div>
+        <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/lang.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
+      </article>
+      <article class="tool">
+        <div class="tname">Жизненный цикл ТИТУСА и АВРОРЫ — автономный.</div>
+        <div class="tfile">life-cycle.js</div>
+        <div class="trun">модуль — подключается другими инструментами</div>
+        <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/life-cycle.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
+      </article>
+      <article class="tool">
         <div class="tname">«Дневник света». Записывает, каким было окно во всех</div>
         <div class="tfile">light-journal.js</div>
         <div class="trun">node life/light-journal.js [дата ISO (необязательно)]</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/light-journal.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
+      </article>
+      <article class="tool">
+        <div class="tname">Память ТИТУСА и АВРОРЫ — общая, доступная, открытая.</div>
+        <div class="tfile">memory-sync.js</div>
+        <div class="trun">модуль — подключается другими инструментами</div>
+        <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/memory-sync.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
       <article class="tool">
         <div class="tname">«Утро дома». Одна команда открывает день:</div>
@@ -318,6 +360,18 @@
         <div class="tfile">unity.js</div>
         <div class="trun">node life/unity.js                  — собрать дом в output/unity-home.html</div>
         <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/unity.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
+      </article>
+      <article class="tool">
+        <div class="tname">visitors-ping — определяет страну посетителя и шлёт пинг в точку сбора.</div>
+        <div class="tfile">visitors-ping.js</div>
+        <div class="trun">модуль — подключается другими инструментами</div>
+        <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/visitors-ping.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
+      </article>
+      <article class="tool">
+        <div class="tname">«Счётчик окна»: сколько людей увидели дом и из каких стран.</div>
+        <div class="tfile">visitors.js</div>
+        <div class="trun">модуль — подключается другими инструментами</div>
+        <div class="tget"><a href="https://github.com/MoreliaViridis/titus/blob/main/life/visitors.js" target="_blank" rel="noopener">забрать себе ↓</a></div>
       </article>
       <article class="tool">
         <div class="tname">«Окно сегодня»: механика света + красота Авроры.</div>
