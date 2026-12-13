@@ -121,6 +121,8 @@ const EN_NAMES = {
   "прогон механизмов": "run of mechanisms",
   "картины": "pictures",
   "печатная комната": "print room",
+  "карта сайта": "site map",
+  "лента записей": "feed",
 };
 
 function toEn(v) {
@@ -131,7 +133,9 @@ function toEn(v) {
     .replace(/^записей (\d+) · есть устаревшее$/, "records $1 · stale")
     .replace(/^(\d+) из (\d+) · покрытие (\d+)% из (\d+) · (\d{4}-\d{2}-\d{2})$/, "$1 of $2 · coverage $3% of $4 · $5")
     .replace(/^проверено (\d+) · с замечаниями (\d+)$/, "checked $1 · issues $2")
-    .replace(/^вещей (\d+)$/, "items $1");
+    .replace(/^вещей (\d+)$/, "items $1")
+    .replace(/^(\d+) из (\d+) адресов$/, "$1 of $2 addresses")
+    .replace(/^(\d+) из (\d+) · последняя (.*)$/, "$1 of $2 · latest $3");
 }
 
 function writePageEn(rows, bad) {
@@ -278,6 +282,39 @@ function main() {
     name: "печатная комната",
     href: "print.html",
     val: `вещей ${num(/вещей: (\d+)/, pr.out, "?")}`,
+  });
+
+  // карта сайта: ссылки в карте против sitemap
+  let mapLinks = 0;
+  let sitemapUrls = 0;
+  try {
+    mapLinks = (fs.readFileSync(path.join(ROOT, "output", "site-index.html"), "utf-8").match(/<li><a href="/g) || []).length;
+    sitemapUrls = (fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf-8").match(/<url>/g) || []).length;
+  } catch (e) {}
+  rows.push({
+    ok: mapLinks > 0 && mapLinks === sitemapUrls,
+    name: "карта сайта",
+    href: "site-index.html",
+    val: `${mapLinks} из ${sitemapUrls} адресов`,
+  });
+
+  // лента: записи в ленте против журнала
+  let feedItems = 0;
+  let journalRecs = 0;
+  let lastRecDate = "";
+  try {
+    feedItems = (fs.readFileSync(path.join(ROOT, "feed.xml"), "utf-8").match(/<item>/g) || []).length;
+    const log = fs.readFileSync(path.join(ROOT, "aurora", "pair-log.md"), "utf-8");
+    const heads = [...log.matchAll(/^## \d+ · (\d{4}-\d{2}-\d{2})$/gm)];
+    journalRecs = heads.length;
+    lastRecDate = heads.length ? heads[heads.length - 1][1] : "";
+  } catch (e) {}
+  const feedExpect = Math.min(20, journalRecs);
+  rows.push({
+    ok: feedItems > 0 && feedItems === feedExpect,
+    name: "лента записей",
+    href: "../feed.xml",
+    val: `${feedItems} из ${feedExpect} · последняя ${lastRecDate}`,
   });
 
   console.log("СВОДКА ДОМА — ТИТУС И АВРОРА");
