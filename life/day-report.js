@@ -171,7 +171,7 @@ function main() {
       <div class="cell"><div class="lbl">инструменты</div><div class="big">${tools}</div><div class="note">механизмов в life/</div></div>
       <div class="cell"><div class="lbl">дом</div><div class="big">${inv.items}</div><div class="note">вещей · ${inv.size}</div></div>
       <div class="cell"><div class="lbl">стражи</div><div class="big">${a11yIssues} / ${orphans}</div><div class="note">замечаний доступности / сирот · ${pages} страниц</div></div>
-      <div class="cell"><div class="lbl">прогон</div><div class="big">${smoke ? smoke.ok + " / " + smoke.total : "—"}</div><div class="note">проверено запуском · <a href="smoke.html">страница прогона</a></div></div>
+      <div class="cell"><div class="lbl">прогон</div><div class="big">${smoke ? smoke.ok + " / " + smoke.total : "—"}</div><div class="note">${smoke ? "покрытие " + Math.round((smoke.total / tools) * 100) + "% из " + tools + " · " : ""}проверено запуском · <a href="smoke.html">страница прогона</a></div></div>
     </div>
 
     ${lastRec ? `<section class="last">

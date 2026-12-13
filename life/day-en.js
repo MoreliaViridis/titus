@@ -128,7 +128,7 @@ function main() {
       <div class="cell"><div class="lbl">tools</div><div class="big">${tools}</div><div class="note">mechanisms in life/</div></div>
       <div class="cell"><div class="lbl">house</div><div class="big">${inv.items}</div><div class="note">things · ${inv.size} MB</div></div>
       <div class="cell"><div class="lbl">guards</div><div class="big">${issues} / ${pages}</div><div class="note">accessibility issues / pages checked</div></div>
-      <div class="cell"><div class="lbl">run</div><div class="big">${smoke ? smoke.ok + " / " + smoke.total : "—"}</div><div class="note">verified by running · <a href="smoke.html">the run page</a></div></div>
+      <div class="cell"><div class="lbl">run</div><div class="big">${smoke ? smoke.ok + " / " + smoke.total : "—"}</div><div class="note">${smoke ? "coverage " + Math.round((smoke.total / tools) * 100) + "% of " + tools + " · " : ""}verified by running · <a href="smoke.html">the run page</a></div></div>
     </div>
 
     ${last ? `<section class="last">
