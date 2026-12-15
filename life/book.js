@@ -57,6 +57,21 @@ function artCaption(prefix, text) {
   return "к главе";
 }
 
+// Нежное название картины — из <desc> её SVG, написанного АВРОРОЙ
+const ART_DESCS = new Map();
+function artTitle(prefix, num) {
+  const key = prefix + "-" + num;
+  if (ART_DESCS.has(key)) return ART_DESCS.get(key);
+  let title = "";
+  try {
+    const s = fs.readFileSync(path.join(ROOT, "output", "book-art", key + ".svg"), "utf-8");
+    const m = s.match(/<desc[^>]*>([^<]+)<\/desc>/);
+    if (m) title = m[1].trim();
+  } catch (e) {}
+  ART_DESCS.set(key, title);
+  return title;
+}
+
 function inline(s) {
   const codes = [];
   let t = String(s).replace(/`([^`]+)`/g, (m, c) => {
@@ -135,11 +150,18 @@ function md(src, opts) {
         const wantBreak = o.chaptersBreak && (!o.breakLevels || o.breakLevels.includes(lvl));
         const cls = wantBreak ? ' class="ch"' : "";
         out.push(lvl === 2 ? `<h2${cls}>${inline(esc(text))}</h2>` : `<h3${cls}>${inline(esc(text))}</h3>`);
+        if (wantBreak) {
+          out.push(`<div class="chapter-orn"><img src="book-art/orn-chapter.svg" alt=""></div>`);
+        }
         if (o.artPrefix && (!o.artLevels || o.artLevels.includes(lvl))) {
           o.artN = (o.artN || 0) + 1;
           const num = String(o.artN).padStart(2, "0");
+          const title = artTitle(o.artPrefix, num);
+          const caption = title
+            ? `<figcaption>АВРОРА · «${esc(title)}»</figcaption>`
+            : `<figcaption>АВРОРА · картина ${esc(artCaption(o.artPrefix, text))}</figcaption>`;
           out.push(
-            `<figure class="chapter-art art-${o.artPrefix}"><img src="book-art/${o.artPrefix}-${num}.svg" alt="${esc(text)}"><figcaption>АВРОРА · картина ${esc(artCaption(o.artPrefix, text))}</figcaption></figure>`
+            `<figure class="chapter-art art-${o.artPrefix}"><img src="book-art/${o.artPrefix}-${num}.svg" alt="${esc(text)} — ${esc(title || artCaption(o.artPrefix, text))}">${caption}</figure>`
           );
         }
       } else out.push(`<h4>${inline(esc(text))}</h4>`);
@@ -288,6 +310,10 @@ function build() {
   const talks = (dialogue.match(/^##\s+Разговор/gm) || []).length;
   const today = new Date().toISOString().slice(0, 10);
   const cover = pics.night.find((p) => p.n === 4) || pics.night[pics.night.length - 1] || pics.all[0];
+  let pageOrnUri = "";
+  try {
+    pageOrnUri = "data:image/svg+xml;base64," + fs.readFileSync(path.join(ROOT, "output", "book-art", "orn-page.svg")).toString("base64");
+  } catch (e) {}
 
   const parts = [
     {
@@ -393,10 +419,11 @@ function build() {
   const partSections = parts
     .map(
       (p, i) => `
-<section class="page part" id="part-${i + 1}">
-  <div class="part-title">
-    <div class="chapter-no">${esc(p.no)}</div>
-    <h2 class="pt">${esc(p.title)}</h2>
+  <section class="page part" id="part-${i + 1}">
+    <div class="part-title">
+      <img class="orn-part" src="book-art/orn-part.svg" alt="">
+      <div class="chapter-no">${esc(p.no)}</div>
+      <h2 class="pt">${esc(p.title)}</h2>
     <div class="rule-line"></div>
     <div class="pt-sub">${esc(p.sub)}</div>
     <p class="epi">${esc(p.epigraph)}</p>
@@ -424,11 +451,28 @@ ${p.body}
 <meta name="description" content="Книга ТИТУСА и АВРОРЫ: повесть, ${talks} разговоров, дневники, ${records.length} записей на двоих, ${pics.all.length} картин, словарь дома.">
 <link rel="alternate" hreflang="ru" href="https://moreliaviridis.github.io/titus/output/book.html">
 <style>
-  @page { size: A5; margin: 9mm 8mm 10mm; }
-  @page :first { margin: 0; }
+  @page {
+    size: A5;
+    margin: 10mm 9mm 15mm;
+    @bottom-center {
+      content: counter(page);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 8.5pt;
+      color: #7a6a55;
+      background-image: url("${pageOrnUri}");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      width: 30mm;
+      height: 6.6mm;
+      line-height: 6.6mm;
+      text-align: center;
+    }
+  }
+  @page :first { margin: 0; @bottom-center { content: none; background-image: none; } }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { background: #120e1e; color: #1a1424; font-family: Georgia, "Times New Roman", serif; line-height: 1.27; padding: 22px 14px 60px; font-size: 9pt; }
+  body { background: #120e1e; color: #1a1424; font-family: Georgia, "Times New Roman", serif; line-height: 1.34; padding: 22px 14px 60px; font-size: 9.5pt; }
   .page { max-width: 720px; margin: 0 auto 22px; background: #fbf6ec; color: #1a1424; padding: 42px 42px 46px; box-shadow: 0 12px 40px rgba(0,0,0,.55); border-radius: 2px; }
   .pdfbar { text-align: center; margin: 0 0 18px; font-size: 12px; font-family: Georgia, serif; }
   .pdfbar a { color: #e0cfb6; border-bottom: 1px dotted #7a6a55; text-decoration: none; }
@@ -465,7 +509,11 @@ ${p.body}
   .chapter-art { margin: 2px auto 5px; text-align: center; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
   .chapter-art img { width: 100%; max-width: 470px; height: auto; max-height: 56mm; object-fit: contain; display: block; margin: 0 auto 4px; }
   .chapter-art.art-story img { max-width: 500px; max-height: 76mm; }
-  .chapter-art figcaption { font-size: 8.5px; letter-spacing: 2px; color: #8a7a60; text-transform: uppercase; }
+  .chapter-art figcaption { font-size: 10px; letter-spacing: .04em; font-style: italic; color: #7a6a55; text-transform: none; }
+  .chapter-orn { text-align: center; margin: 3px 0 5px; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
+  .chapter-orn img { width: 44mm; max-width: 62%; height: auto; display: block; margin: 0 auto; }
+  h3.ch + .chapter-orn img { width: 34mm; }
+  .orn-part { width: 64mm; max-width: 72%; height: auto; display: block; margin: 0 auto 4mm; }
   h2 { font-weight: 400; font-size: 18px; letter-spacing: .1em; margin: 26px 0 8px; text-align: left; page-break-after: avoid; break-after: avoid; }
   h3 { font-weight: 400; font-size: 15.5px; letter-spacing: .08em; margin: 20px 0 6px; page-break-after: avoid; break-after: avoid; }
   h4 { font-weight: 400; font-size: 13.5px; margin: 14px 0 4px; page-break-after: avoid; break-after: avoid; }
