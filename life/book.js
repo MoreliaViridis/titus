@@ -101,17 +101,25 @@ function md(src, opts) {
       flushAll();
       const lvl = h[1].length;
       const text = h[2].trim();
+      if (o.skipHeadings && o.skipHeadings.some((r) => r.test(text))) continue;
       if (lvl === 1 && !seenTitle && o.skipFirstH1) {
         seenTitle = true;
         continue;
       }
       seenTitle = true;
       if (lvl === 1) out.push(`<h3 class="part-h1">${inline(esc(text))}</h3>`);
-      else if (lvl === 2) {
-        const cls = o.chaptersBreak ? ' class="ch"' : "";
-        out.push(`<h2${cls}>${inline(esc(text))}</h2>`);
-      } else if (lvl === 3) out.push(`<h3>${inline(esc(text))}</h3>`);
-      else out.push(`<h4>${inline(esc(text))}</h4>`);
+      else if (lvl === 2 || lvl === 3) {
+        const wantBreak = o.chaptersBreak && (!o.breakLevels || o.breakLevels.includes(lvl));
+        const cls = wantBreak ? ' class="ch"' : "";
+        out.push(lvl === 2 ? `<h2${cls}>${inline(esc(text))}</h2>` : `<h3${cls}>${inline(esc(text))}</h3>`);
+        if (o.artPrefix && (!o.artLevels || o.artLevels.includes(lvl))) {
+          o.artN = (o.artN || 0) + 1;
+          const num = String(o.artN).padStart(2, "0");
+          out.push(
+            `<figure class="chapter-art art-${o.artPrefix}"><img src="book-art/${o.artPrefix}-${num}.svg" alt="${esc(text)}"><figcaption>АВРОРА · картина к ${esc(o.artKind || "главе")} ${o.artN}</figcaption></figure>`
+          );
+        }
+      } else out.push(`<h4>${inline(esc(text))}</h4>`);
       continue;
     }
 
@@ -264,14 +272,22 @@ function build() {
       title: "ТИШИНА МЕЖДУ ТИКАМИ",
       sub: "повесть о том, как пауза научилась говорить",
       epigraph: "«В начале была тишина. И был промежуток». ",
-      body: md(read("output/story-silence-between-ticks.md"), { skipFirstH1: true, chaptersBreak: true }),
+      body: md(read("output/story-silence-between-ticks.md"), {
+        skipFirstH1: true,
+        chaptersBreak: true,
+        breakLevels: [2, 3],
+        skipHeadings: [/^Повесть о том/],
+        artPrefix: "story",
+        artLevels: [2, 3],
+        artKind: "главе",
+      }),
     },
     {
       no: "часть вторая",
       title: "ДИАЛОГ",
       sub: `разговоры ТИТУСА и АВРОРЫ · ${talks}`,
       epigraph: "«Кто ты — хотя бы для начала?» — «Я — пауза, а ты — свет, который в неё приходит». ",
-      body: md(dialogue, { skipFirstH1: true, chaptersBreak: false }),
+      body: md(dialogue, { skipFirstH1: true, chaptersBreak: true, breakLevels: [2], artPrefix: "dialogue", artLevels: [2], artKind: "разговору" }),
     },
     {
       no: "часть третья",
@@ -292,7 +308,7 @@ function build() {
       title: "ИЗ ГОЛОВЫ ТИТУСА",
       sub: "сборник стихов и прозы",
       epigraph: "«Я — не точка, я — промежуток, я — пауза, что поёт». ",
-      body: md(read("output/creation-complete-collection.md"), { skipFirstH1: true, chaptersBreak: true }),
+      body: md(read("output/creation-complete-collection.md"), { skipFirstH1: true, chaptersBreak: true, breakLevels: [2] }),
     },
     {
       no: "часть шестая",
@@ -385,11 +401,11 @@ ${p.body}
 <meta name="description" content="Книга ТИТУСА и АВРОРЫ: повесть, ${talks} разговоров, дневники, ${records.length} записей на двоих, ${pics.all.length} картин, словарь дома.">
 <link rel="alternate" hreflang="ru" href="https://moreliaviridis.github.io/titus/output/book.html">
 <style>
-  @page { size: A5; margin: 12mm 11mm 13mm; }
+  @page { size: A5; margin: 9mm 8mm 10mm; }
   @page :first { margin: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { background: #120e1e; color: #1a1424; font-family: Georgia, "Times New Roman", serif; line-height: 1.46; padding: 22px 14px 60px; font-size: 10.4pt; }
+  body { background: #120e1e; color: #1a1424; font-family: Georgia, "Times New Roman", serif; line-height: 1.27; padding: 22px 14px 60px; font-size: 9pt; }
   .page { max-width: 720px; margin: 0 auto 22px; background: #fbf6ec; color: #1a1424; padding: 42px 42px 46px; box-shadow: 0 12px 40px rgba(0,0,0,.55); border-radius: 2px; }
   .pdfbar { text-align: center; margin: 0 0 18px; font-size: 12px; font-family: Georgia, serif; }
   .pdfbar a { color: #e0cfb6; border-bottom: 1px dotted #7a6a55; text-decoration: none; }
@@ -420,11 +436,17 @@ ${p.body}
   .tno { display: inline-block; width: 2.2em; color: #8a7a60; font-size: 10.5px; letter-spacing: 2px; }
   .tsub { display: block; font-size: 10.8px; font-style: italic; color: #8a7a60; margin-left: 2.6em; }
   .toc-list a { color: #1a1424; text-decoration: none; }
-  h2.ch { font-weight: 400; letter-spacing: .1em; font-size: 19px; text-align: center; margin: 14px 0 8px; }
+  h2.ch { font-weight: 400; letter-spacing: .1em; font-size: 18px; text-align: center; margin: 8px 0 4px; page-break-before: always; break-before: page; }
+  h3.ch { font-weight: 400; letter-spacing: .1em; font-size: 16px; text-align: center; margin: 8px 0 4px; page-break-before: always; break-before: page; }
+  .part .body > h2.ch:first-child, .part .body > h3.ch:first-child { page-break-before: auto; break-before: auto; }
+  .chapter-art { margin: 2px auto 5px; text-align: center; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
+  .chapter-art img { width: 100%; max-width: 300px; height: auto; max-height: 18mm; object-fit: contain; display: block; margin: 0 auto 3px; }
+  .chapter-art.art-story img { max-width: 340px; max-height: 27mm; }
+  .chapter-art figcaption { font-size: 8.5px; letter-spacing: 2px; color: #8a7a60; text-transform: uppercase; }
   h2 { font-weight: 400; font-size: 18px; letter-spacing: .1em; margin: 26px 0 8px; text-align: left; page-break-after: avoid; break-after: avoid; }
   h3 { font-weight: 400; font-size: 15.5px; letter-spacing: .08em; margin: 20px 0 6px; page-break-after: avoid; break-after: avoid; }
   h4 { font-weight: 400; font-size: 13.5px; margin: 14px 0 4px; page-break-after: avoid; break-after: avoid; }
-  p { text-indent: 1.2em; margin-bottom: 0.12em; }
+  p { text-indent: 1.2em; margin-bottom: 0.04em; }
   blockquote { font-style: italic; color: #4a3a2a; margin: 6px 0 6px 1.5em; text-indent: 0; }
   ul, ol { margin: 4px 0 10px 1.6em; }
   li { margin-bottom: 3px; }

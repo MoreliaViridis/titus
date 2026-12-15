@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Разговор 67 — Тропа гигантов (22.09.2026)</title>
+  <desc id="desc">Путь, который становится светлее</desc>
+  <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050310"/><stop offset="28%" stop-color="#0d0a26"/><stop offset="56%" stop-color="#3a2540"/><stop offset="78%" stop-color="#8a6a5e"/><stop offset="100%" stop-color="#d9b98e"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#b9a07c" stop-opacity="0.55"/>
+    <stop offset="55%" stop-color="#b9a07c" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#b9a07c" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f0dbc0" stop-opacity="0.85"/>
+    <stop offset="45%" stop-color="#b9a07c" stop-opacity="0.3"/>
+    <stop offset="100%" stop-color="#b9a07c" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff1d6"/>
+    <stop offset="45%" stop-color="#f0dbc0"/>
+    <stop offset="100%" stop-color="#c79a6a"/>
+  </linearGradient>
+  <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0dbc0" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#f0dbc0" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0d0a26"/>
+    <stop offset="100%" stop-color="#050310"/>
+  </linearGradient>
+  <linearGradient id="cordLight" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#b9a07c" stop-opacity="0.15"/>
+    <stop offset="50%" stop-color="#b9a07c" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="#b9a07c" stop-opacity="0.15"/>
+  </linearGradient>
+  <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5.5"/></filter>
+</defs>
+<rect width="600" height="360" fill="url(#sky)"/>
+<g fill="#ffffff">
+<circle cx="248.7" cy="198.9" r="0.7" opacity="0.6"/>
+<circle cx="225.8" cy="166.6" r="1.2" opacity="0.3"/>
+<circle cx="590.7" cy="50.5" r="0.9" opacity="0.4"/>
+<circle cx="458" cy="22.9" r="1.3" opacity="0.8"/>
+<circle cx="302.9" cy="159.3" r="0.5" opacity="0.4"/>
+<circle cx="516" cy="111" r="0.4" opacity="0.7"/>
+<circle cx="591.5" cy="8" r="0.6" opacity="0.5"/>
+<circle cx="289" cy="41.8" r="1.5" opacity="0.4"/>
+<circle cx="518.3" cy="114.1" r="1.3" opacity="0.8"/>
+<circle cx="150.3" cy="152.5" r="1.1" opacity="0.4"/>
+<circle cx="441.8" cy="24.6" r="1" opacity="0.5"/>
+<circle cx="577.1" cy="188.5" r="1.3" opacity="0.3"/>
+<circle cx="427.3" cy="47.4" r="1.3" opacity="0.7"/>
+<circle cx="110.3" cy="159.8" r="1" opacity="0.5"/>
+</g>
+<g stroke="#ffffff" stroke-width="0.7" opacity="0.8"><path d="M199.6 121 H209.3"/><path d="M204.5 116.1 V125.8"/></g>
+<g stroke="#ffffff" stroke-width="0.7" opacity="0.5"><path d="M490.1 110.5 H501.3"/><path d="M495.7 104.9 V116.1"/></g>
+<g stroke="#ffffff" stroke-width="0.7" opacity="0.8"><path d="M291.6 169.4 H306.7"/><path d="M299.2 161.9 V177"/></g>
+<ellipse cx="173.3" cy="101.9" rx="122.9" ry="30" fill="#b9a07c" opacity="0.3" filter="url(#blur)"/>
+<path d="M0 251.2 Q85.7 251.5 128.6 250.8 Q171.4 250.2 214.3 256.6 Q257.1 263.1 300 261.4 Q342.9 259.8 385.7 261.2 Q428.6 262.6 471.4 263.5 Q514.3 264.3 557.1 260.8 T600 257.3 L600 360 L0 360 Z" fill="#0d0a26" opacity="0.8"/>
+<rect x="0" y="314.5" width="600" height="45.5" fill="#050310" opacity="0.6"/>
+<path d="M0 360 L515.4 360 L515.4 314.5 L458.4 314.5 L458.4 279.1 L401.4 279.1 L401.4 243.6 L344.3 243.6 L344.3 208.2 L287.3 208.2 L287.3 172.8 L230.3 172.8 L230.3 137.3 L173.3 137.3 L173.3 360 L0 360 Z" fill="#050310"/>
+<path d="M515.4 314.5 L458.4 314.5 L458.4 279.1 L401.4 279.1 L401.4 243.6 L344.3 243.6 L344.3 208.2 L287.3 208.2 L287.3 172.8 L230.3 172.8 L230.3 137.3 L173.3 137.3" fill="none" stroke="#f0dbc0" stroke-width="3" opacity="0.16" filter="url(#blur)"/>
+<path d="M515.4 314.5 L458.4 314.5 L458.4 279.1 L401.4 279.1 L401.4 243.6 L344.3 243.6 L344.3 208.2 L287.3 208.2 L287.3 172.8 L230.3 172.8 L230.3 137.3 L173.3 137.3" fill="none" stroke="#b9a07c" stroke-width="1.4" opacity="0.85"/>
+<circle cx="173.3" cy="84.8" r="105.3" fill="url(#glow)"/>
+<circle cx="173.3" cy="84.8" r="17.8" fill="#f0dbc0" opacity="0.96"/>
+<circle cx="287.3" cy="168.8" r="8.8" fill="url(#lampGlow)"/>
+<circle cx="287.3" cy="168.8" r="1.7" fill="#f0dbc0"/>
+<circle cx="458.4" cy="275.1" r="13" fill="url(#lampGlow)"/>
+<circle cx="458.4" cy="275.1" r="2.3" fill="#f0dbc0"/>
+<circle cx="287.3" cy="168.8" r="14" fill="url(#lampGlow)"/>
+<circle cx="287.3" cy="168.8" r="1.7" fill="#f0dbc0"/>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Разговор 70 — Восход Земли (22.09.2026)</title>
+  <desc id="desc">Утро, подходящее тихо, без стука</desc>
+  <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050310"/><stop offset="28%" stop-color="#0d0a26"/><stop offset="56%" stop-color="#3a2540"/><stop offset="78%" stop-color="#8a6a5e"/><stop offset="100%" stop-color="#d9b98e"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#b9a07c" stop-opacity="0.55"/>
+    <stop offset="55%" stop-color="#b9a07c" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#b9a07c" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f0dbc0" stop-opacity="0.85"/>
+    <stop offset="45%" stop-color="#b9a07c" stop-opacity="0.3"/>
+    <stop offset="100%" stop-color="#b9a07c" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff1d6"/>
+    <stop offset="45%" stop-color="#f0dbc0"/>
+    <stop offset="100%" stop-color="#c79a6a"/>
+  </linearGradient>
+  <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0dbc0" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#f0dbc0" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0d0a26"/>
+    <stop offset="100%" stop-color="#050310"/>
+  </linearGradient>
+  <linearGradient id="cordLight" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#b9a07c" stop-opacity="0.15"/>
+    <stop offset="50%" stop-color="#b9a07c" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="#b9a07c" stop-opacity="0.15"/>
+  </linearGradient>
+  <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5.1"/></filter>
+</defs>
+<rect width="600" height="360" fill="url(#sky)"/>
+<g fill="#ffffff">
+<circle cx="131.3" cy="169.9" r="0.9" opacity="0.6"/>
+<circle cx="535.3" cy="126.8" r="1.1" opacity="0.6"/>
+<circle cx="216.7" cy="75.1" r="0.4" opacity="0.4"/>
+<circle cx="141.7" cy="161.9" r="0.8" opacity="0.7"/>
+<circle cx="59.3" cy="17.3" r="1.1" opacity="0.4"/>
+<circle cx="579" cy="145.3" r="1.1" opacity="0.4"/>
+<circle cx="270.6" cy="91.2" r="1.4" opacity="0.6"/>
+<circle cx="168.9" cy="74.9" r="1.3" opacity="0.5"/>
+<circle cx="248.5" cy="41.6" r="1.2" opacity="0.4"/>
+<circle cx="284" cy="170.7" r="0.5" opacity="0.7"/>
+<circle cx="399.5" cy="59.1" r="1.4" opacity="0.6"/>
+<circle cx="86.8" cy="53.6" r="0.8" opacity="0.6"/>
+<circle cx="255.6" cy="11.2" r="0.9" opacity="0.8"/>
+<circle cx="31.3" cy="72.2" r="0.7" opacity="0.8"/>
+</g>
+<g stroke="#ffffff" stroke-width="0.7" opacity="0.8"><path d="M498.7 132.4 H510.2"/><path d="M504.5 126.6 V138.1"/></g>
+<g stroke="#ffffff" stroke-width="0.7" opacity="0.6"><path d="M552.8 17.6 H561.7"/><path d="M557.3 13.2 V22.1"/></g>
+<g stroke="#ffffff" stroke-width="0.7" opacity="0.8"><path d="M447.7 159.3 H458.3"/><path d="M453 153.9 V164.6"/></g>
+<ellipse cx="187.8" cy="260.9" rx="220" ry="23.5" fill="#b9a07c" opacity="0.42" filter="url(#blur)"/>
+<ellipse cx="187.8" cy="260.9" rx="101.2" ry="8.9" fill="#f0dbc0" opacity="0.5" filter="url(#blur)"/>
+<circle cx="187.8" cy="249.5" r="88.4" fill="url(#glow)"/>
+<circle cx="187.8" cy="249.5" r="17.3" fill="#f0dbc0" opacity="0.96"/>
+<rect x="0" y="260.9" width="600" height="99.1" fill="url(#sea)"/>
+<ellipse cx="187.8" cy="281.6" rx="58.1" ry="5.5" fill="#f0dbc0" opacity="0.35" filter="url(#blur)"/>
+<path d="M0 282.9 q 20.8 -4.3 41.5 0 q 20.8 -4.3 41.5 0 q 20.8 -4.3 41.5 0 q 20.8 4.3 41.5 0 q 20.8 -4.3 41.5 0 q 20.8 -4.3 41.5 0 q 20.8 -4.3 41.5 0 q 20.8 4.3 41.5 0 q 20.8 -4.3 41.5 0 q 20.8 4.3 41.5 0 q 20.8 -4.3 41.5 0 q 20.8 -4.3 41.5 0 q 20.8 4.3 41.5 0 q 20.8 -4.3 41.5 0 q 20.8 -4.3 41.5 0" fill="none" stroke="#f0dbc0" stroke-width="1.2" opacity="0.3"/>
+<path d="M0 306.4 q 20.9 -2.9 41.7 0 q 20.9 2.9 41.7 0 q 20.9 -2.9 41.7 0 q 20.9 -2.9 41.7 0 q 20.9 -2.9 41.7 0 q 20.9 2.9 41.7 0 q 20.9 -2.9 41.7 0 q 20.9 2.9 41.7 0 q 20.9 -2.9 41.7 0 q 20.9 2.9 41.7 0 q 20.9 2.9 41.7 0 q 20.9 2.9 41.7 0 q 20.9 -2.9 41.7 0 q 20.9 2.9 41.7 0 q 20.9 2.9 41.7 0" fill="none" stroke="#f0dbc0" stroke-width="0.6" opacity="0.3"/>
+<path d="M0 321.9 q 22.9 -3.2 45.8 0 q 22.9 -3.2 45.8 0 q 22.9 3.2 45.8 0 q 22.9 3.2 45.8 0 q 22.9 -3.2 45.8 0 q 22.9 -3.2 45.8 0 q 22.9 3.2 45.8 0 q 22.9 3.2 45.8 0 q 22.9 3.2 45.8 0 q 22.9 3.2 45.8 0 q 22.9 -3.2 45.8 0 q 22.9 -3.2 45.8 0 q 22.9 3.2 45.8 0 q 22.9 3.2 45.8 0" fill="none" stroke="#f0dbc0" stroke-width="0.9" opacity="0.2"/>
+<path d="M0 337.1 q 17.3 -4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 -4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 -4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 -4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 -4.5 34.6 0 q 17.3 -4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 4.5 34.6 0 q 17.3 4.5 34.6 0" fill="none" stroke="#f0dbc0" stroke-width="0.6" opacity="0.2"/>
+<path d="M304.3 208.6 Q307.1 204.7 309.8 208.6 Q312.6 204.7 315.3 208.6" fill="none" stroke="#f0dbc0" stroke-width="1" opacity="0.6"/>
+<path d="M318.8 203.1 Q322.6 197.8 326.4 203.1 Q330.2 197.8 334 203.1" fill="none" stroke="#f0dbc0" stroke-width="1" opacity="0.6"/>
+<path d="M332.8 198.8 Q335.3 195.2 337.9 198.8 Q340.4 195.2 343 198.8" fill="none" stroke="#f0dbc0" stroke-width="1" opacity="0.6"/>
+<path d="M351.4 201.8 Q354.9 197 358.3 201.8 Q361.7 197 365.1 201.8" fill="none" stroke="#f0dbc0" stroke-width="1" opacity="0.6"/>
+</svg>

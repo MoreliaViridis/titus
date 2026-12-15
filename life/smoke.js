@@ -40,6 +40,7 @@ const FAST = [
   ["deploy-page.js", []],
   ["glossary.js", []],
   ["counters.js", []],
+  ["book-art.js", []],
   ["book.js", ["--no-pdf"]],
   ["tools-index.js", ["--html"]],
   ["album-index.js", []],

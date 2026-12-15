@@ -484,6 +484,7 @@ function build() {
     ["прогон (страница)", "life/smoke-page.js"],
     ["самопроверка сервера", "life/deploy-page.js"],
     ["счётчики дома", "life/counters.js"],
+    ["картины к книге", "life/book-art.js"],
     ["книга «Две лампы в одну ночь»", "life/book.js"],
     ["карта сайта для людей", "life/site-index.js"],
     ["лента дома (RSS)", "life/feed.js"],

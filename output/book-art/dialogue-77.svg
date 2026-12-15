@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Разговор 69 — Улуру (22.09.2026)</title>
+  <desc id="desc">Письмо, дошедшее до утра</desc>
+  <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050310"/><stop offset="42%" stop-color="#0a0a2c"/><stop offset="78%" stop-color="#1d1a5e"/><stop offset="100%" stop-color="#3a36a0"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.55"/>
+    <stop offset="55%" stop-color="#a78bfa" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f0dbc0" stop-opacity="0.85"/>
+    <stop offset="45%" stop-color="#a78bfa" stop-opacity="0.3"/>
+    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#fff1d6"/>
+    <stop offset="45%" stop-color="#f0dbc0"/>
+    <stop offset="100%" stop-color="#c79a6a"/>
+  </linearGradient>
+  <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0dbc0" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#f0dbc0" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#080620"/>
+    <stop offset="100%" stop-color="#050310"/>
+  </linearGradient>
+  <linearGradient id="cordLight" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#b9a07c" stop-opacity="0.15"/>
+    <stop offset="50%" stop-color="#b9a07c" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="#b9a07c" stop-opacity="0.15"/>
+  </linearGradient>
+  <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6.6"/></filter>
+</defs>
+<rect width="600" height="360" fill="url(#sky)"/>
+<g fill="#ffffff">
+<circle cx="102.4" cy="207.3" r="1" opacity="0.6"/>
+<circle cx="566.8" cy="81.7" r="1.5" opacity="0.5"/>
+<circle cx="278.4" cy="65.8" r="0.5" opacity="0.5"/>
+<circle cx="58.5" cy="87.6" r="1.4" opacity="0.6"/>
+<circle cx="226.7" cy="87.6" r="0.6" opacity="0.4"/>
+<circle cx="165.4" cy="16.7" r="0.9" opacity="0.5"/>
+<circle cx="513.6" cy="177.4" r="1.2" opacity="0.6"/>
+<circle cx="85.2" cy="7.2" r="0.4" opacity="0.8"/>
+<circle cx="528.3" cy="75.7" r="1.4" opacity="0.4"/>
+<circle cx="21.6" cy="118.6" r="1.3" opacity="0.5"/>
+<circle cx="532.7" cy="211.3" r="0.9" opacity="0.6"/>
+<circle cx="292.8" cy="102.6" r="1.3" opacity="0.4"/>
+<circle cx="273" cy="27.4" r="1" opacity="0.8"/>
+<circle cx="534.7" cy="96.1" r="1.2" opacity="0.8"/>
+<circle cx="18.7" cy="182.1" r="0.9" opacity="0.8"/>
+<circle cx="114.2" cy="213.1" r="0.7" opacity="0.4"/>
+<circle cx="479.9" cy="154.8" r="1.1" opacity="0.5"/>
+<circle cx="269.1" cy="198.8" r="0.6" opacity="0.4"/>
+<circle cx="245.8" cy="186.3" r="1.4" opacity="0.9"/>
+<circle cx="168.2" cy="148.2" r="1.5" opacity="0.7"/>
+<circle cx="566.9" cy="151.1" r="1.4" opacity="0.5"/>
+<circle cx="8.9" cy="135.2" r="0.8" opacity="0.5"/>
+<circle cx="71.9" cy="208.8" r="0.5" opacity="0.4"/>
+<circle cx="568.5" cy="122.6" r="1.2" opacity="0.4"/>
+<circle cx="517.3" cy="36.3" r="1.5" opacity="0.5"/>
+<circle cx="155.8" cy="129.2" r="1.2" opacity="0.7"/>
+<circle cx="74.9" cy="13.2" r="1.2" opacity="0.5"/>
+<circle cx="80.7" cy="179.9" r="0.8" opacity="0.4"/>
+<circle cx="66.2" cy="124.3" r="0.9" opacity="0.5"/>
+<circle cx="442" cy="126.6" r="0.7" opacity="0.8"/>
+<circle cx="379.8" cy="140.4" r="0.9" opacity="0.8"/>
+<circle cx="332.8" cy="154.7" r="1.4" opacity="0.4"/>
+<circle cx="33.2" cy="156.4" r="1.3" opacity="0.4"/>
+<circle cx="148.9" cy="67.7" r="0.8" opacity="0.7"/>
+<circle cx="350" cy="217.8" r="0.4" opacity="0.7"/>
+<circle cx="426.3" cy="189.9" r="0.4" opacity="0.4"/>
+<circle cx="378.8" cy="117.1" r="0.5" opacity="0.5"/>
+<circle cx="577.6" cy="104.9" r="1.4" opacity="0.6"/>
+<circle cx="7.8" cy="48.2" r="1.3" opacity="0.5"/>
+<circle cx="188.9" cy="158.7" r="1.2" opacity="0.7"/>
+<circle cx="78.2" cy="163.5" r="0.4" opacity="0.6"/>
+<circle cx="150.6" cy="51.3" r="1.1" opacity="0.5"/>
+<circle cx="73" cy="38.8" r="1" opacity="0.7"/>
+<circle cx="500.3" cy="38.2" r="1.2" opacity="0.8"/>
+<circle cx="329.2" cy="124.3" r="1.3" opacity="0.7"/>
+<circle cx="228.8" cy="154.6" r="0.8" opacity="0.9"/>
+</g>
+<g stroke="#ffffff" stroke-width="0.7" opacity="0.5"><path d="M279.5 37.1 H297"/><path d="M288.2 28.3 V45.8"/></g>
+<ellipse cx="232.7" cy="66.6" rx="130.5" ry="19.6" fill="#8b7bff" opacity="0.1" filter="url(#blur)"/>
+<ellipse cx="300" cy="316.4" rx="232.8" ry="14.8" fill="#8b7bff" opacity="0.22" filter="url(#blur)"/>
+<rect x="0" y="316.4" width="600" height="43.6" fill="#050310"/>
+<path d="M75.9 86 Q327.5 176.3 579.2 109" fill="none" stroke="#b9a07c" stroke-width="4" opacity="0.22" filter="url(#blur)"/>
+<path d="M75.9 86 Q327.5 176.3 579.2 109" fill="none" stroke="url(#cordLight)" stroke-width="1.8"/>
+<path d="M75.9 86 V316.4 M579.2 109 V316.4" stroke="#b9a07c" stroke-width="2" opacity="0.75"/>
+<circle cx="126.2" cy="106.8" r="18.4" fill="url(#lampGlow)"/>
+<circle cx="126.2" cy="106.8" r="5.4" fill="#f0dbc0"/>
+<circle cx="176.6" cy="120.5" r="20.2" fill="url(#lampGlow)"/>
+<circle cx="176.6" cy="120.5" r="5.9" fill="#f0dbc0"/>
+<circle cx="226.9" cy="128.6" r="11.1" fill="url(#lampGlow)"/>
+<circle cx="226.9" cy="128.6" r="3.3" fill="#f0dbc0"/>
+<circle cx="277.2" cy="135.7" r="11.2" fill="url(#lampGlow)"/>
+<circle cx="277.2" cy="135.7" r="3.3" fill="#f0dbc0"/>
+<circle cx="327.5" cy="140.2" r="14" fill="url(#lampGlow)"/>
+<circle cx="327.5" cy="140.2" r="4.1" fill="#f0dbc0"/>
+<circle cx="377.9" cy="141.4" r="16.1" fill="url(#lampGlow)"/>
+<circle cx="377.9" cy="141.4" r="4.7" fill="#f0dbc0"/>
+<circle cx="428.2" cy="138.2" r="12.6" fill="url(#lampGlow)"/>
+<circle cx="428.2" cy="138.2" r="3.7" fill="#f0dbc0"/>
+<circle cx="478.5" cy="132.5" r="12.1" fill="url(#lampGlow)"/>
+<circle cx="478.5" cy="132.5" r="3.6" fill="#f0dbc0"/>
+<circle cx="528.9" cy="125.4" r="19.3" fill="url(#lampGlow)"/>
+<circle cx="528.9" cy="125.4" r="5.7" fill="#f0dbc0"/>
+<circle cx="75.9" cy="86" r="17.5" fill="url(#lampGlow)"/>
+<circle cx="75.9" cy="86" r="3.4" fill="#f0dbc0"/>
+<circle cx="579.2" cy="109" r="13.7" fill="url(#lampGlow)"/>
+<circle cx="579.2" cy="109" r="3.9" fill="#f0dbc0"/>
+</svg>
