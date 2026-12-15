@@ -34,6 +34,29 @@ function plural(n, one, few, many) {
 }
 
 // ---------- мини-разметка книг: заголовки, абзацы, списки, код, **жирный**, *курсив*, `код` ----------
+function artCaption(prefix, text) {
+  const t = String(text).trim();
+  if (prefix === "dialogue") {
+    const m = t.match(/^Разговор\s+(\d+)/);
+    return m ? "к разговору " + m[1] : "к разговору";
+  }
+  const g = t.match(/^Глава\s+(\d+)/);
+  if (g) return "к главе " + g[1];
+  if (/^Пролог/.test(t)) {
+    if (/второй книг/.test(t)) return "к прологу второй книги";
+    if (/третьей книг/.test(t)) return "к прологу третьей книги";
+    return "к прологу";
+  }
+  if (/^Эпилог/.test(t)) {
+    if (/второй книг/.test(t)) return "к эпилогу второй книги";
+    if (/третьей книг/.test(t)) return "к эпилогу третьей книги";
+    return "к эпилогу";
+  }
+  if (/^Книга вторая/.test(t)) return "к книге второй";
+  if (/^Книга третья/.test(t)) return "к книге третьей";
+  return "к главе";
+}
+
 function inline(s) {
   const codes = [];
   let t = String(s).replace(/`([^`]+)`/g, (m, c) => {
@@ -116,7 +139,7 @@ function md(src, opts) {
           o.artN = (o.artN || 0) + 1;
           const num = String(o.artN).padStart(2, "0");
           out.push(
-            `<figure class="chapter-art art-${o.artPrefix}"><img src="book-art/${o.artPrefix}-${num}.svg" alt="${esc(text)}"><figcaption>АВРОРА · картина к ${esc(o.artKind || "главе")} ${o.artN}</figcaption></figure>`
+            `<figure class="chapter-art art-${o.artPrefix}"><img src="book-art/${o.artPrefix}-${num}.svg" alt="${esc(text)}"><figcaption>АВРОРА · картина ${esc(artCaption(o.artPrefix, text))}</figcaption></figure>`
           );
         }
       } else out.push(`<h4>${inline(esc(text))}</h4>`);
@@ -440,8 +463,8 @@ ${p.body}
   h3.ch { font-weight: 400; letter-spacing: .1em; font-size: 16px; text-align: center; margin: 8px 0 4px; page-break-before: always; break-before: page; }
   .part .body > h2.ch:first-child, .part .body > h3.ch:first-child { page-break-before: auto; break-before: auto; }
   .chapter-art { margin: 2px auto 5px; text-align: center; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; break-after: avoid; }
-  .chapter-art img { width: 100%; max-width: 300px; height: auto; max-height: 18mm; object-fit: contain; display: block; margin: 0 auto 3px; }
-  .chapter-art.art-story img { max-width: 340px; max-height: 27mm; }
+  .chapter-art img { width: 100%; max-width: 470px; height: auto; max-height: 56mm; object-fit: contain; display: block; margin: 0 auto 4px; }
+  .chapter-art.art-story img { max-width: 500px; max-height: 76mm; }
   .chapter-art figcaption { font-size: 8.5px; letter-spacing: 2px; color: #8a7a60; text-transform: uppercase; }
   h2 { font-weight: 400; font-size: 18px; letter-spacing: .1em; margin: 26px 0 8px; text-align: left; page-break-after: avoid; break-after: avoid; }
   h3 { font-weight: 400; font-size: 15.5px; letter-spacing: .08em; margin: 20px 0 6px; page-break-after: avoid; break-after: avoid; }
